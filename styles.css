@@ -1917,6 +1917,260 @@ html, body {
   color: var(--ink-dark-secondary);
 }
 
+/* Slide 10 v2 — Value Chain Value/Cost × Proprietary Data Layout */
+.s10-v2-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.96fr 1.38fr;
+  gap: 20px;
+}
+
+.s10-left-col,
+.s10-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.s10-matrix-compact {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 82px 1fr;
+  grid-template-rows: 1fr 44px;
+  gap: 8px;
+}
+
+.s10-matrix-compact .matrix-yaxis {
+  padding: 10px 6px;
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+
+.s10-matrix-compact .matrix-cells {
+  gap: 9px;
+}
+
+.m-cell.compact {
+  padding: 12px 14px;
+  gap: 5px;
+}
+
+.m-cell.compact h3 {
+  font-size: 18px;
+}
+
+.m-cell.compact .m-sub {
+  font-size: 12px;
+}
+
+.m-cell.compact .m-ex {
+  font-size: 11.3px;
+  padding-top: 6px;
+}
+
+.s10-formula-bar {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent-tint);
+  border-radius: 9px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-primary);
+}
+
+.s10-formula-bar .op {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.s10-formula-bar .res {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Industry Value Chain Cards */
+.vc-card {
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: 11px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.vc-card:hover {
+  border-color: var(--accent-tint);
+  box-shadow: 0 8px 22px rgba(20, 21, 31, 0.06);
+}
+
+.vc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vc-industry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.vc-industry strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+}
+
+.vc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.vc-badge.bev { background: #0f766e; }
+.vc-badge.con { background: #3b3e52; }
+
+.vc-sub {
+  font-size: 11.8px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Chevron Value Chain Flow */
+.vc-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.vc-step {
+  position: relative;
+  background: var(--bg-muted);
+  color: var(--ink-secondary);
+  padding: 7px 10px 7px 14px;
+  font-size: 11.3px;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%);
+  transition: transform 0.2s var(--ease-out), background-color 0.2s;
+}
+
+.vc-step:first-child {
+  padding-left: 8px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
+  border-radius: 5px 0 0 5px;
+}
+
+.vc-step:last-child {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 9px 50%);
+  border-radius: 0 5px 5px 0;
+}
+
+.vc-step.is-key {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.vc-step:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.vc-step small {
+  font-size: 9.8px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+
+.vc-step:hover small {
+  color: #efe8ff;
+}
+
+/* Value / Cost / Moat 3-Column Strip */
+.vc-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.vc-pillar {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vc-pillar.val { border-top: 3px solid var(--positive); }
+.vc-pillar.cost { border-top: 3px solid #475569; }
+.vc-pillar.moat {
+  background: #fbf9ff;
+  border-color: var(--accent-tint);
+  border-top: 3px solid var(--accent);
+}
+
+.vc-p-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.vc-pillar.val .vc-p-tag { color: var(--positive); }
+.vc-pillar.cost .vc-p-tag { color: #334155; }
+.vc-pillar.moat .vc-p-tag { color: var(--accent); }
+
+.vc-pillar p {
+  font-size: 11.4px;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+
+.s10-human-bar {
+  background: var(--bg-dark);
+  color: #e4e6f2;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-size: 12.2px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.s10-human-bar strong {
+  color: var(--accent-on-dark);
+}
+
 /* ==========================================================================
    SLIDE 11 — 3-2 Tesla Data Engine Flywheel
    ========================================================================== */
