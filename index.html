@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지능은 빌리고, 노하우는 쌓는다 — KAIST AIC 50기 IBE 2반 1팀</title>
+  <meta name="description" content="AI 시대, 기업과 개인은 어떻게 대응해야 하는가? KAIST AIC 50기 IBE 2반 1팀 동적 인터랙티브 발표자료" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181926'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c4b5f5' stroke-width='2.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%237d3ed5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Progress Bar -->
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Main Presentation Shell -->
+  <main class="deck-shell theme-dark" id="deckShell">
+    <div class="stage-viewport" id="stageViewport">
+
+      <!-- =================================================================
+           SLIDE 1 — Cover
+           ================================================================= -->
+      <section class="slide slide--dark is-active" data-slide="1" data-theme="dark" data-title="표지 — 지능은 빌리고, 노하우는 쌓는다">
+        <div class="cover-ambient"></div>
+        <div class="cover-grid">
+          <div>
+            <p class="cover-eyebrow reveal" style="--d:60ms">KAIST AIC 50기 &nbsp;·&nbsp; IBE 2반 1팀</p>
+            <h1 class="cover-title reveal" style="--d:140ms">
+              지능은 빌리고,<br />노하우는 쌓는다
+            </h1>
+            <p class="cover-subtitle reveal" style="--d:240ms">
+              AI 시대, 기업과 개인은<br />어떻게 대응해야 하는가?
+            </p>
+            <div class="cover-authors reveal" style="--d:340ms">
+              박경제 &nbsp;·&nbsp; 박현수 &nbsp;·&nbsp; 안세현 &nbsp;·&nbsp; 윤상혁 &nbsp;·&nbsp; 황규민
+            </div>
+          </div>
+
+          <div class="cover-orbit-wrap reveal-scale" style="--d:220ms" aria-label="Database · Skill 순환 구조도">
+            <svg class="cover-orbit-svg" viewBox="0 0 440 440">
+              <circle cx="220" cy="220" r="144" fill="none" stroke="rgba(196,181,245,0.65)" stroke-width="3.5" stroke-dasharray="10 10" class="orbit-ring-spin" />
+              <circle cx="220" cy="220" r="185" fill="none" stroke="rgba(196,181,245,0.12)" stroke-width="1" />
+              <!-- 4 Orbit Nodes -->
+              <g class="orbit-node-pulse">
+                <circle cx="220" cy="76" r="22" fill="rgba(196,181,245,0.2)" />
+              </g>
+              <circle cx="220" cy="76" r="15" fill="#181926" stroke="#ffffff" stroke-width="3.5" />
+              <circle cx="220" cy="76" r="6" fill="#c4b5f5" />
+
+              <circle cx="364" cy="220" r="10" fill="#c4b5f5" />
+              <circle cx="220" cy="364" r="10" fill="#c4b5f5" />
+              <circle cx="76" cy="220" r="10" fill="#c4b5f5" />
+            </svg>
+            <div class="orbit-core">
+              <span>Database</span>
+              <span>· Skill</span>
+            </div>
+            <span class="orbit-label top">R&amp;D</span>
+            <span class="orbit-label right">SW 개발</span>
+            <span class="orbit-label bottom">생산</span>
+            <span class="orbit-label left">영업·마케팅</span>
+          </div>
+        </div>
+        <div class="cover-hint">
+          <span class="kbd">→</span> / <span class="kbd">Space</span> 다음 &nbsp;·&nbsp;
+          <span class="kbd">N</span> 발표 노트 &nbsp;·&nbsp;
+          <span class="kbd">G</span> 전체 목차 &nbsp;·&nbsp;
+          <span class="kbd">F</span> 전체화면
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2 — Chapter 1 Divider
+           ================================================================= -->
+      <section class="slide slide--dark" data-slide="2" data-theme="dark" data-chapter="1" data-title="1장 · AI는 어디까지 왔고, 무엇으로 강해지나?">
+        <div class="cover-ambient"></div>
+        <div class="chapter-grid">
+          <div>
+            <div class="chapter-kicker reveal" style="--d:60ms">1장 &nbsp;·&nbsp; AI 시대를 어떻게 받아들일까</div>
+            <h2 class="chapter-title reveal" style="--d:140ms">
+              AI는 어디까지<br />왔고, 무엇으로<br />강해지나?
+            </h2>
+            <div class="chapter-divider-line reveal" style="--d:220ms"></div>
+            <div class="reveal" style="--d:280ms">
+              <span class="chapter-hyp-label">가설</span>
+              <p class="chapter-hyp-text">
+                AI는 전문가의 판단을 사서 배우고 손발을 달아 로봇까지 역할을 넓히며,<br />
+                그 지능은 누구나 빌릴 수 있다
+              </p>
+            </div>
+          </div>
+          <div class="chapter-compass reveal-scale" style="--d:180ms" data-compass="1"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3 — 1-1 AI Role Expansion
+           ================================================================= -->
+      <section class="slide" data-slide="3" data-theme="light" data-title="1-1. AI가 맡는 역할의 확대 — 급격한 지능의 확장">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>1-1. AI가 맡는 역할의 확대 — 급격한 지능의 확장</span>
+            </div>
+            <h2 class="slide-headline">
+              AI의 지능이 급격히 확장되면서 맡는 역할이 한 계단씩 넓어졌고 ’26년엔 <span class="em">그 속도가 7배 빨라졌음</span> —<br />
+              대화 · 번역에서 시작해 이제는 코드 · 보안 · 수학 연구처럼 전문가의 일까지 맡기 시작함
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s3-subbanner reveal" style="--d:60ms">
+              <div class="s3-subnote">다음 단어 맞히기 점수(Perplexity, 낮을수록 잘 맞힘)가 내려갈 때마다 AI가 맡는 역할이 한 계단씩 넓어짐</div>
+              <div class="s3-pill-badge">지능의 확장 = 역할의 확대</div>
+            </div>
+
+            <!-- 6-Step Ascending Staircase -->
+            <div class="s3-stair-stage">
+              <div class="s3-yaxis">AI가<br />맡는<br />역할</div>
+
+              <div class="stair-col reveal" style="--d:100ms">
+                <div class="stair-top">
+                  <div class="stair-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <div class="stair-role">말 상대</div>
+                  <div class="stair-desc">대화 · 번역 · 요약</div>
+                </div>
+                <div class="stair-bar b1" style="--d:120ms">GPT-3.5 · 0.99</div>
+                <div class="stair-year">’22</div>
+              </div>
+
+              <div class="stair-col reveal" style="--d:160ms">
+                <div class="stair-top">
+                  <div class="stair-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r=".7" fill="currentColor"/></svg>
+                  </div>
+                  <div class="stair-role">생각하는 조수</div>
+                  <div class="stair-desc">답하기 전에 추론</div>
+                </div>
+                <div class="stair-bar b2" style="--d:180ms">GPT-4 · 0.91</div>
+                <div class="stair-year">’23</div>
+              </div>
+
+              <div class="stair-col reveal" style="--d:220ms">
+                <div class="stair-top">
+                  <div class="stair-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </div>
+                  <div class="stair-role">코더</div>
+                  <div class="stair-desc">코드를 짜고 고침</div>
+                </div>
+                <div class="stair-bar b3" style="--d:240ms">’26 모델 · 0.8 아래</div>
+                <div class="stair-year">’26 초</div>
+              </div>
+
+              <div class="stair-col reveal" style="--d:280ms">
+                <div class="stair-top">
+                  <div class="stair-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <div class="stair-role">보안 전문가</div>
+                  <div class="stair-desc">취약점을 찾고 막음</div>
+                </div>
+                <div class="stair-bar b4" style="--d:300ms">’26 모델 · 0.8 아래</div>
+                <div class="stair-year">’26</div>
+              </div>
+
+              <div class="stair-col is-highlight reveal" style="--d:340ms">
+                <div class="stair-top">
+                  <div class="stair-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 15l4-10 4 10M8.5 11.5h5"/></svg>
+                  </div>
+                  <div class="stair-role">수학 연구자</div>
+                  <div class="stair-desc">미해결 문제에서 돌파</div>
+                </div>
+                <div class="stair-bar b5" style="--d:360ms">’26 말 모델 · 0.76</div>
+                <div class="stair-year" style="color:var(--accent)">’26 말</div>
+              </div>
+
+              <div class="stair-col is-future reveal" style="--d:400ms">
+                <div class="stair-top">
+                  <div class="stair-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+                  </div>
+                  <div class="stair-role">?</div>
+                  <div class="stair-desc">만드는 쪽도 모름</div>
+                </div>
+                <div class="stair-bar b6" style="--d:420ms">예상 0.68~0.70</div>
+                <div class="stair-year">다음</div>
+              </div>
+            </div>
+
+            <!-- Pace Row -->
+            <div class="s3-pace-row reveal" style="--d:440ms">
+              <div></div>
+              <div class="pace-span slow">’22 ~ ’25 · 3년 넘게 2계단</div>
+              <div class="pace-span fast">’26 한 해에 3계단 — ’26.2부터 점수 하락 속도 7배</div>
+              <div class="pace-span unknown">언제, 무엇이 될지</div>
+            </div>
+
+            <!-- Current Roles Row -->
+            <div class="s3-now-row reveal" style="--d:500ms">
+              <div class="s3-now-label">지금<br />맡는<br />역할</div>
+
+              <div class="now-card">
+                <div class="now-tag"><span>일상</span></div>
+                <div class="now-metric">94.7%</div>
+                <div class="now-roles">개인 교사 · 통역사 · 상담원</div>
+                <div class="now-foot">서울 중·고생이 생성형 AI 사용</div>
+              </div>
+
+              <div class="now-card">
+                <div class="now-tag"><span>확산</span></div>
+                <div class="now-metric">61.8%</div>
+                <div class="now-roles">변호사 · 세무사 · 주치의 · 자산관리사</div>
+                <div class="now-foot">20~50대가 법률 정보를 AI로 · 하루 4천만 명 건강 질문</div>
+              </div>
+
+              <div class="now-card">
+                <div class="now-tag"><span>업무 투입</span></div>
+                <div class="now-metric">Critical</div>
+                <div class="now-roles">개발자 · 데이터 분석가 · 보안 점검 · 업무 자동화</div>
+                <div class="now-foot">말로 설명하면 코드를 짬 · 최신 모델의 사이버 능력이 최고 위험 등급(’26.11)</div>
+              </div>
+
+              <div class="now-card highlight">
+                <div class="now-tag"><span>돌파 시작</span><span>’26.11.20~25, 엿새 동안</span></div>
+                <div class="breakthrough-grid">
+                  <div>
+                    <div class="now-metric">167년</div>
+                    <div class="now-roles">리만 가설 증명</div>
+                    <div class="now-foot">Claude와 함께<br />Lean 공식 인증</div>
+                  </div>
+                  <ul class="bt-list">
+                    <li><b>47년 VP≠VNP</b> — Anthropic · OpenAI</li>
+                    <li><b>행렬곱 ω=9/4</b> 등 OpenAI 9편, 구글 6편</li>
+                    <li><b>양자 계산 비용 1/12</b> — Gemini (추정치)</li>
+                  </ul>
+                </div>
+                <div class="now-foot" style="margin-top:2px">※ 리만 가설 외에는 아직 사람 검토 전인 공개 주장</div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">3 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4 — 1-2 Head & Hands/Feet
+           ================================================================= -->
+      <section class="slide" data-slide="4" data-theme="light" data-title="1-2. AI를 만드는 쪽이 하는 일 — 머리와 손발">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>1-2. AI를 만드는 쪽이 하는 일 — 전문가 데이터로 가르치고, 손발을 달아 줌</span>
+            </div>
+            <h2 class="slide-headline">
+              AI를 만드는 쪽은 <span class="em">전문가의 판단을 시간당 $60~250에 사서 머리를 가르치는 동시에</span>,<br />
+              연결을 넓혀 AI의 손발이 메일에서 그림 · 금융 · 공장을 거쳐 로봇까지 이어지게 하고 있음
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s4-main">
+              <!-- Left: Head -->
+              <div class="s4-col reveal" style="--d:80ms">
+                <div class="section-bar">① 머리 — 전문가의 판단을 산다</div>
+                <div class="pyramid-box">
+                  <div class="pyramid-cap">AI가 배우는 데이터 — 위로 갈수록 적고 값짐</div>
+                  <div class="pyr-tier pyr-t1">전문가 데이터 — 돈 주고 삼</div>
+                  <div class="pyr-tier pyr-t2">사용자 교정 — 쓸수록 좋아짐</div>
+                  <div class="pyr-tier pyr-t3">라이선스 — 출판 · 언론 계약</div>
+                  <div class="pyr-tier pyr-t4">공개 기록 — ’26~’28 고갈 전망</div>
+                </div>
+
+                <div style="font-size:12px;font-weight:700;color:var(--ink-muted)">몸값 &nbsp;·&nbsp; 전문가 데이터를 모으는 기업</div>
+                <div class="val-cards">
+                  <div class="val-card">
+                    <div class="val-num">$200억</div>
+                    <div class="val-name">Mercor</div>
+                    <div class="val-sub">’26.11 투자 유치 · 연환산 총매출 $30억</div>
+                  </div>
+                  <div class="val-card">
+                    <div class="val-num">$290억</div>
+                    <div class="val-name">Scale AI</div>
+                    <div class="val-sub">Meta가 지분 49%를 $143억에 매입(’25.6)</div>
+                  </div>
+                </div>
+
+                <div style="font-size:11.8px;color:var(--ink-secondary);background:var(--bg-subtle);padding:8px 11px;border-radius:7px;line-height:1.4">
+                  <b>프로젝트</b> OpenAI ‘머큐리’ — 전직 투자은행가 100여 명이 주 1건 재무모델을 작성
+                </div>
+
+                <div class="wage-box">
+                  <div style="font-size:11.5px;font-weight:700;color:var(--accent)">시급 · 전문가에게 주는 값</div>
+                  <div class="wage-num">$60~250 / 시간</div>
+                  <div style="font-size:11.5px;color:var(--ink-secondary);margin-top:2px">Mercor 금융 전문가 $80~120 · 머큐리 $150</div>
+                </div>
+              </div>
+
+              <!-- Right: Hands & Feet -->
+              <div class="s4-col reveal" style="--d:160ms">
+                <div class="section-bar">② 손발을 달아 준다 — 연결할수록 AI가 직접 하는 일이 화면 밖으로 넓어짐</div>
+                <div class="s4-spectrum">
+                  <span>화면 안</span>
+                  <div class="s4-spectrum-line"></div>
+                  <span style="color:var(--accent)">실제 세상</span>
+                </div>
+
+                <div class="s4-stages">
+                  <div class="stage-card active-stage">
+                    <div>
+                      <div class="stage-head">① 읽고 쓴다</div>
+                      <div class="stage-desc">메일을 읽고, 답장을 고치고, 시키지 않아도 먼저 반응함</div>
+                    </div>
+                    <div class="stage-stat">
+                      <div class="stage-stat-num">약 6.5만</div>
+                      <div class="stage-stat-txt">등록된 MCP 서버(’26.11) — 앱 연결이 표준이 됨</div>
+                    </div>
+                    <div class="stage-status status-live">가동 중</div>
+                  </div>
+
+                  <div class="stage-card active-stage">
+                    <div>
+                      <div class="stage-head">② 만든다</div>
+                      <div class="stage-desc">그림 · 코드(실행까지) · 음악을 직접 만듦</div>
+                    </div>
+                    <div class="stage-stat">
+                      <div class="stage-stat-num">700만 곡</div>
+                      <div class="stage-stat-txt">하루에 만들어지는 노래 — 음악 앱 Suno(’26.6)</div>
+                    </div>
+                    <div class="stage-status status-live">가동 중</div>
+                  </div>
+
+                  <div class="stage-card mid-stage">
+                    <div>
+                      <div class="stage-head">③ 금융 · 마케팅</div>
+                      <div class="stage-desc">결제 · 광고처럼 돈이 오가는 업무를 직접 실행함</div>
+                    </div>
+                    <div class="stage-stat">
+                      <div class="stage-stat-num">’26 말</div>
+                      <div class="stage-stat-txt">Meta 목표: 제품 사진과 예산만으로 광고 제작 · 타기팅 자동화(WSJ)<br />Stripe: 에이전트가 클릭 없이 결제</div>
+                    </div>
+                    <div class="stage-status status-start">시작 단계</div>
+                  </div>
+
+                  <div class="stage-card early-stage">
+                    <div>
+                      <div class="stage-head">④ 공장과 연결</div>
+                      <div class="stage-desc">생산 · 공급망 시스템에 연결돼 공장 업무를 자동화함</div>
+                    </div>
+                    <div class="stage-stat">
+                      <div class="stage-stat-num">−25%</div>
+                      <div class="stage-stat-txt">GE Appliances: 공급사 600여 곳과 소통하는 에이전트로 백오더 감소(Google Cloud 소개)</div>
+                    </div>
+                    <div class="stage-status status-start">일부 가동</div>
+                  </div>
+
+                  <div class="stage-card early-stage">
+                    <div>
+                      <div class="stage-head">⑤ 몸을 얻는다</div>
+                      <div class="stage-desc">로봇 안에 들어가 사람 곁에서 실제 세상을 움직임</div>
+                    </div>
+                    <div class="stage-stat">
+                      <div class="stage-stat-num">3만 대+</div>
+                      <div class="stage-stat-txt">BMW 미국 공장: Figure 02가 11개월간 부품 9만 개 이상을 적재, X3 생산에 기여</div>
+                    </div>
+                    <div class="stage-status status-pilot">시험 가동</div>
+                  </div>
+                </div>
+
+                <div class="trl-callout">
+                  <b>④·⑤는 아직 시작 단계</b> — 산업 현장용 AI 에이전트 연구의 <b>75%</b>는 시험 단계(TRL 4~6), 현장 배치 근거는 <b>9.1%</b>뿐임 (2025 서베이)
+                </div>
+              </div>
+            </div>
+
+            <div class="takeaway-bar reveal" style="--d:240ms">
+              <span>머리도 손발도 만드는 쪽이 채움 — <strong>지능과 연결은 누구나 같은 조건으로 빌릴 수 있음</strong></span>
+              <span class="pill pill--accent">핵심 전환점</span>
+            </div>
+          </div>
+          <span class="slide-footer-meta">4 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5 — Chapter 2 Divider
+           ================================================================= -->
+      <section class="slide slide--dark" data-slide="5" data-theme="dark" data-chapter="2" data-title="2장 · 모두가 AI를 쓰면 어떤 기업이 가치를 지키나?">
+        <div class="cover-ambient"></div>
+        <div class="chapter-grid">
+          <div>
+            <div class="chapter-kicker reveal" style="--d:60ms">2장 &nbsp;·&nbsp; 모두가 AI를 쓰면</div>
+            <h2 class="chapter-title reveal" style="--d:140ms">
+              모두가 AI를 쓰면<br />어떤 기업이<br />가치를 지키나?
+            </h2>
+            <div class="chapter-divider-line reveal" style="--d:220ms"></div>
+            <div class="reveal" style="--d:280ms">
+              <span class="chapter-hyp-label">가설</span>
+              <p class="chapter-hyp-text">
+                같은 AI를 쓰면 평균이 되고 아낀 몫은 새지만,<br />
+                무엇을 연결해 두고 먼저 쌓았느냐가 격차를 만든다
+              </p>
+            </div>
+          </div>
+          <div class="chapter-compass reveal-scale" style="--d:180ms" data-compass="2"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6 — 2-1 Average, Leak, Replacement
+           ================================================================= -->
+      <section class="slide" data-slide="6" data-theme="light" data-title="2-1. AI를 도입한 기업에서 생기는 일 — 평균이 되고, 새고, 대체됨">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>2-1. AI를 도입한 기업에서 생기는 일 — 평균이 되고, 새고, 대체됨</span>
+            </div>
+            <h2 class="slide-headline">
+              AI를 도입한 기업은 같은 AI를 쓰는 만큼 <span class="em">경쟁사와 평균이 되고 아낀 몫은 고객과 벤더로 새며</span>,<br />
+              지능을 파는 쪽이 직접 들어오면 공개된 지식만으로 하던 사업은 대체됨
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s6-grid">
+              <!-- Col 1 -->
+              <div class="s6-card reveal" style="--d:80ms">
+                <div class="section-bar neutral">① 써도 평균이 됨</div>
+                <div>
+                  <div class="s6-big-num accent">7.5%</div>
+                  <div class="s6-sub">AI로 큰 가치를 내는 기업 — 대부분은 써도 평균 (BCG ’26.9)</div>
+                </div>
+                <div class="s6-chart-box">
+                  <div class="s6-chart-title">같은 AI를 주면 격차가 좁혀짐</div>
+                  <div class="s6-chart-cap">컨설턴트 실험 — 못하던 쪽이 더 많이 오름 (개념도)</div>
+                  <div class="gap-group">
+                    <div class="gap-group-label">AI 전 (격차 큼)</div>
+                    <div class="hbar-row"><span>상위</span><div class="hbar-track"><div class="hbar-fill" style="--w:80%;background:#7c8096;--d:160ms"></div></div><span>상</span></div>
+                    <div class="hbar-row"><span>하위</span><div class="hbar-track"><div class="hbar-fill" style="--w:38%;background:#b9bccb;--d:220ms"></div></div><span>하</span></div>
+                  </div>
+                  <div class="gap-group" style="margin-top:4px">
+                    <div class="gap-group-label" style="color:var(--accent)">AI 후 (하위가 급상승 → 평균 수렴)</div>
+                    <div class="hbar-row"><span>상위</span><div class="hbar-track"><div class="hbar-fill" style="--w:94%;background:#52566b;--d:280ms"></div></div><span>상+</span></div>
+                    <div class="hbar-row"><span style="color:var(--accent)">하위</span><div class="hbar-track"><div class="hbar-fill" style="--w:78%;background:var(--accent);--d:340ms"></div></div><span style="color:var(--accent)">급등</span></div>
+                  </div>
+                </div>
+                <div class="s6-card-foot">정해진 일에서 AI는 앞서는 수단이 아니라 모두의 기준선</div>
+              </div>
+
+              <!-- Col 2 -->
+              <div class="s6-card reveal" style="--d:160ms">
+                <div class="section-bar neutral">② 아낀 몫은 밖으로 샘</div>
+                <div>
+                  <div class="s6-big-num">25~30%</div>
+                  <div class="s6-sub">고객이 같은 일을 그만큼 싸게 해 달라고 함 (인도 IT)</div>
+                </div>
+                <div class="s6-chart-box">
+                  <div class="s6-chart-title">AI로 아낀 몫은 어디로 가나</div>
+                  <div class="leak-row">
+                    <span class="leak-who">고객에게</span>
+                    <span class="leak-desc">가격 인하 · 계약은 투입 시간에서 성과 연동으로</span>
+                  </div>
+                  <div class="leak-row">
+                    <span class="leak-who">AI 벤더에게</span>
+                    <span class="leak-desc">토큰 · 라이선스 사용료</span>
+                  </div>
+                  <div class="leak-row ours">
+                    <span class="leak-who">우리 회사에</span>
+                    <span class="leak-desc">≈ 0 — 경쟁사도 같은 AI를 씀</span>
+                  </div>
+                </div>
+                <div class="s6-card-foot">수익이 투입 시간이 아니라 AI 기준으로 다시 매겨짐</div>
+              </div>
+
+              <!-- Col 3 -->
+              <div class="s6-card reveal" style="--d:240ms">
+                <div class="section-bar">③ 지능을 파는 쪽이 직접 들어옴</div>
+                <div>
+                  <div class="s6-big-num neg">−18%</div>
+                  <div class="s6-sub">Thomson Reuters — 사상 최대 일일 하락</div>
+                </div>
+                <div class="s6-chart-box">
+                  <div class="s6-chart-title">AI 회사가 법률 플러그인을 낸 다음 날</div>
+                  <div class="s6-chart-cap">’26.2.3 Claude Cowork 출시 직후 하루 주가</div>
+                  <div class="drop-row">
+                    <span>LegalZoom</span>
+                    <div class="hbar-track"><div class="hbar-fill" style="--w:100%;background:#595c70;--d:180ms"></div></div>
+                    <span class="drop-val">−20%</span>
+                  </div>
+                  <div class="drop-row highlight">
+                    <span style="color:var(--accent-deep);font-weight:800">Thomson Reuters</span>
+                    <div class="hbar-track"><div class="hbar-fill" style="--w:90%;background:var(--accent);--d:240ms"></div></div>
+                    <span class="drop-val">−18%</span>
+                  </div>
+                  <div class="drop-row">
+                    <span>RELX</span>
+                    <div class="hbar-track"><div class="hbar-fill" style="--w:70%;background:#6b6f85;--d:300ms"></div></div>
+                    <span class="drop-val">−14%</span>
+                  </div>
+                  <div class="drop-row">
+                    <span>Wolters Kluwer</span>
+                    <div class="hbar-track"><div class="hbar-fill" style="--w:65%;background:#808499;--d:360ms"></div></div>
+                    <span class="drop-val">−13%</span>
+                  </div>
+                </div>
+                <div class="s6-card-foot">‘아는 것’을 팔던 사업은 공급자의 기능 하나로 대체될 수 있음</div>
+              </div>
+            </div>
+
+            <div class="takeaway-bar soft reveal" style="--d:320ms">
+              <span>그렇다면 같은 AI를 쓰고도 <strong>가치를 지킨 기업은 무엇이 달랐을까?</strong></span>
+              <span>두 회사로 확인 (Stripe · Morgan Stanley) →</span>
+            </div>
+          </div>
+          <span class="slide-footer-meta">6 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7 — 2-2 Case Study: Stripe vs PayPal
+           ================================================================= -->
+      <section class="slide" data-slide="7" data-theme="light" data-title="2-2. 가치를 지킨 기업(결제) — Stripe">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>2-2. 가치를 지킨 기업(결제) — Stripe</span>
+            </div>
+            <h2 class="slide-headline">
+              같은 AI를 빌려도 <span class="em">연결이 재설계를 정함</span> — Stripe는 데이터와 사내 도구를 한곳에 묶어 에이전트에 개발을 맡겼고,<br />
+              PayPal은 같은 AI 코딩 도구를 쓰면서도 흩어진 데이터부터 합쳐야 했음
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="case-grid">
+              <div class="case-left">
+                <div class="section-bar reveal" style="--d:60ms">
+                  <span>① 위층 · 재설계 — 연결이 정함: 같은 AI 코딩, 다른 연결 구조</span>
+                  <span class="pill pill--soft">→ 연결된 곳만 일을 통째로 맡김</span>
+                </div>
+
+                <table class="comp-table reveal" style="--d:120ms">
+                  <thead>
+                    <tr>
+                      <th style="width:102px"></th>
+                      <th class="col-win">Stripe — 연결해 두고 맡김</th>
+                      <th class="col-other">PayPal — 흩어진 채로 빌려 씀</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="row-label">데이터</td>
+                      <td class="cell-win">결제가 한 네트워크에 모임 — <b>카드의 92%</b>는 Stripe가 이미 본 카드</td>
+                      <td class="cell-other">인수한 회사마다 따로 — 약 <b>400PB</b>가 10여 개 시스템에 흩어짐 (Venmo · Braintree 등)</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">도구 연결</td>
+                      <td class="cell-win">사내 도구 <b>약 500개</b>를 서버 하나로 — 모든 에이전트가 같은 창구(Toolshed)로 호출</td>
+                      <td class="cell-other">팀마다 AI를 따로 구축 — 중복, 데이터 통합(300PB+ 이전) 발표는 ’26년 2월</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">개발 도구</td>
+                      <td class="cell-win">자체 에이전트 <b>Minions</b> — 사람과 같은 개발환경에서 사람 없이 실행</td>
+                      <td class="cell-other">상용 도구를 개발자에게 보급 — Cursor · Claude Code를 개발자가 직접 씀</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">바뀐 일</td>
+                      <td class="cell-win"><b>주 1,300건+</b> 코드를 사람 손 없이 — 사람은 리뷰 · 판단만</td>
+                      <td class="cell-other">개발자 한 명 한 명이 빨라짐 — Java 앱 3,000개 업그레이드 6배 (’26.5)</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="section-bar reveal" style="--d:200ms">
+                  <span>② 아래층 · 쌓이는 데이터 — 연결할 재료: 무엇이 쌓여 있었나</span>
+                  <span class="pill pill--soft">→ 연결할 재료 · 먼저 쌓여 있어야 함</span>
+                </div>
+
+                <div class="pipe-strip reveal" style="--d:260ms">
+                  <div class="pipe-card">
+                    <div class="pipe-head"><span class="pipe-num">1</span>결제 기록</div>
+                    <div class="pipe-body">수백억 건 · 연 1.9조 달러</div>
+                  </div>
+                  <div class="pipe-card">
+                    <div class="pipe-head"><span class="pipe-num">2</span>결과 라벨</div>
+                    <div class="pipe-body">사기 · 분쟁으로 끝난 거래</div>
+                  </div>
+                  <div class="pipe-card">
+                    <div class="pipe-head"><span class="pipe-num">3</span>네트워크 이력</div>
+                    <div class="pipe-body">카드 92% 이미 봄</div>
+                  </div>
+                  <div class="pipe-card final">
+                    <div class="pipe-head"><span class="pipe-num">4</span>결제 기초 모델</div>
+                    <div class="pipe-metric">탐지율 59% → 97%</div>
+                  </div>
+                </div>
+
+                <div class="takeaway-bar soft reveal" style="--d:320ms;padding:9px 14px;font-size:13.5px">
+                  <span>네 가지가 한 네트워크에 쌓여 → <strong>범용 AI가 볼 수 없는 자체 결제 모델</strong></span>
+                </div>
+              </div>
+
+              <!-- Right: Valuation -->
+              <div class="case-right reveal" style="--d:180ms">
+                <div class="section-bar">③ 기업가치 — 같은 결제업, 1년 변화</div>
+                <div class="val-chart-area">
+                  <div class="diverging-bars">
+                    <div class="zero-line"></div>
+                    <div class="div-col">
+                      <div class="div-bar-up"><span class="div-val-top">+74%</span></div>
+                      <div class="div-label-below">
+                        <strong style="color:var(--accent-deep)">Stripe</strong><br />
+                        비상장 텐더 기업가치<br />
+                        <span style="color:var(--ink-muted)">’25.2 → ’26.2.24</span>
+                      </div>
+                    </div>
+                    <div class="div-col">
+                      <div class="div-label-above">
+                        <strong>PayPal</strong><br />
+                        주가<br />
+                        <span style="color:var(--ink-muted)">’25.2 → ’26.2</span>
+                      </div>
+                      <div class="div-bar-down"><span class="div-val-bot">−47%</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="interp-box">
+                  <h4>왜 차이가 났나 (팀 해석)</h4>
+                  <p>둘 다 AI를 빌려 씀 — 차이는 AI가 아니라 <b>무엇에 연결돼 있었나</b></p>
+                  <p><b style="color:var(--accent)">Stripe</b> 데이터 · 도구가 이미 한곳에 → 에이전트에게 개발을 맡김</p>
+                  <p><b>PayPal</b> 통합을 마친 시점이 비교 기간의 끝(’26.2)</p>
+                </div>
+                <div class="footnote-sm">※ Stripe는 비상장 텐더 가격 · PayPal 하락은 실행 부진 등 복합 요인</div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">7 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 8 — 2-3 Case Study: Morgan Stanley vs JPMorgan
+           ================================================================= -->
+      <section class="slide" data-slide="8" data-theme="light" data-title="2-3. 가치를 지킨 기업(자산관리) — Morgan Stanley">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>2-3. 가치를 지킨 기업(자산관리) — Morgan Stanley</span>
+            </div>
+            <h2 class="slide-headline">
+              재설계는 같았음 — JPMorgan도 같은 OpenAI 모델로 일을 다시 짰지만,<br />
+              <span class="em">약 16개월 먼저 쌓기 시작해 매일 채점한 기록</span>이 쉽게 따라잡기 어려운 시간의 격차로 남음
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="case-grid">
+              <div class="case-left">
+                <div class="section-bar neutral reveal" style="--d:60ms">
+                  <span>① 위층 · 재설계 — 지능은 빌림: 같은 모델로 같은 일을 다시 짬</span>
+                  <span class="pill pill--borrow">→ 같은 재설계 · JPMorgan도 함</span>
+                </div>
+
+                <table class="comp-table reveal" style="--d:110ms">
+                  <thead>
+                    <tr>
+                      <th style="width:94px"></th>
+                      <th class="col-win">Morgan Stanley</th>
+                      <th class="col-other">JPMorgan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="row-label">모델</td>
+                      <td class="cell-win">OpenAI GPT-4</td>
+                      <td class="cell-other">OpenAI 모델로 시작(LLM Suite)</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">자료 찾기</td>
+                      <td class="cell-win">질문하면 AI가 문서 10만 건에서 답</td>
+                      <td class="cell-other">Coach AI — 자료 찾기 최대 95% 빨라짐</td>
+                    </tr>
+                    <tr>
+                      <td class="row-label">사람 역할</td>
+                      <td class="cell-win">AI 초안 → 어드바이저가 검토 후 발송</td>
+                      <td class="cell-other">AI 결과 → 어드바이저가 검토 후 전달</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="section-bar reveal" style="--d:170ms">
+                  <span>② 아래층 · 쌓이는 데이터 — 노하우는 쌓음: 누가 먼저, 매일 쌓았나</span>
+                  <span class="pill pill--accent">→ 격차 · 시작 시점이 정함</span>
+                </div>
+
+                <!-- Dual Timeline Highlighting 16-Month Head Start -->
+                <div class="ms-timeline reveal" style="--d:220ms">
+                  <div class="tl-track">
+                    <div class="tl-name" style="color:var(--accent-deep)">Morgan Stanley</div>
+                    <div class="tl-rail">
+                      <div class="tl-gap-band">← 약 16개월 먼저 쌓기 시작 →</div>
+                      <div class="tl-dot above" style="left:10%"><span>’23.3 OpenAI 파트너</span></div>
+                      <div class="tl-dot above" style="left:32%"><span>’23.9 배포 · 매일 채점</span></div>
+                      <div class="tl-dot above" style="left:58%"><span>’24.6 98% 팀 사용</span></div>
+                    </div>
+                  </div>
+                  <div class="tl-track">
+                    <div class="tl-name" style="color:var(--ink-secondary)">JPMorgan</div>
+                    <div class="tl-rail">
+                      <div class="tl-dot other below" style="left:8%"><span>’23.2 ChatGPT 사용 금지</span></div>
+                      <div class="tl-dot other below" style="left:54%"><span>’24.7 LLM Suite 배포 시작</span></div>
+                      <div class="tl-dot other below" style="left:82%"><span>’25 Coach AI 자문 지원</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pipe-strip reveal" style="--d:280ms">
+                  <div class="pipe-card">
+                    <div class="pipe-head"><span class="pipe-num">1</span>사내 지식 문서</div>
+                    <div class="pipe-body">리서치 보고서 · 상품 설명 · 업무 절차</div>
+                    <div class="pipe-metric">약 10만 건</div>
+                  </div>
+                  <div class="pipe-card">
+                    <div class="pipe-head"><span class="pipe-num">2</span>어드바이저 질문</div>
+                    <div class="pipe-body">상담 중 실제로 나온 질문과 AI의 답</div>
+                    <div class="pipe-metric">98% 팀이 매일 사용</div>
+                  </div>
+                  <div class="pipe-card">
+                    <div class="pipe-head"><span class="pipe-num">3</span>전문가 채점</div>
+                    <div class="pipe-body">답마다 정확도 채점, ‘좋은 답’ 예시 부착</div>
+                    <div class="pipe-metric">어드바이저·프롬프트팀</div>
+                  </div>
+                  <div class="pipe-card final">
+                    <div class="pipe-head"><span class="pipe-num">4</span>평가셋 (시험 문제)</div>
+                    <div class="pipe-body">실제 질문 기반 문항과 정답 기준</div>
+                    <div class="pipe-metric">매일 회귀 테스트</div>
+                  </div>
+                </div>
+
+                <div class="takeaway-bar soft reveal" style="--d:340ms;padding:8px 14px;font-size:13px">
+                  <span>네 가지가 매일 쌓여 → <strong>남이 빌릴 수 없는 평가 체계</strong></span>
+                  <span style="font-size:12px">외부 학습 금지로 남의 재료가 되지 않음</span>
+                </div>
+              </div>
+
+              <!-- Right: Valuation -->
+              <div class="case-right reveal" style="--d:180ms">
+                <div class="section-bar">③ 기업가치 — 같은 금융업, 1년 주가 변화</div>
+                <div class="val-chart-area">
+                  <div class="three-bars">
+                    <div class="vbar-col">
+                      <div class="vbar-num" style="color:var(--accent)">+31%</div>
+                      <div class="vbar-rect" style="--h:136px;background:linear-gradient(180deg,var(--accent-bright),var(--accent-deep));--d:160ms"></div>
+                      <div class="vbar-meta"><strong>Morgan Stanley</strong>고유 지식 + AI<br />’25.2 → ’26.2.2</div>
+                    </div>
+                    <div class="vbar-col">
+                      <div class="vbar-num" style="color:var(--ink-muted)">+6%</div>
+                      <div class="vbar-rect" style="--h:28px;background:#b4b7c7;--d:240ms"></div>
+                      <div class="vbar-meta"><strong>금융업 평균</strong>금융 서비스 ETF<br />’25.3 → ’26.3.19</div>
+                    </div>
+                    <div class="vbar-col">
+                      <div class="vbar-num" style="color:var(--ink-secondary)">+15%</div>
+                      <div class="vbar-rect" style="--h:68px;background:#5b5f73;--d:320ms"></div>
+                      <div class="vbar-meta"><strong>JPMorgan</strong>범용 AI 도구<br />’25.1.31 → ’26.2.2</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="interp-box">
+                  <h4>왜 차이가 났나 (팀 해석)</h4>
+                  <p>같은 모델 · 같은 재설계 — 차이는 <b>언제 시작해 매일 무엇을 쌓았나</b></p>
+                  <p><b>’18</b> 자체 AI(Next Best Action)로 데이터를 다뤄 온 경험</p>
+                  <p><b>주의</b> JPMorgan도 자산관리 매출 +20%(’23→’24), 일부를 AI 덕으로 봄 — 따라잡는 중</p>
+                  <p style="color:var(--accent-deep);font-weight:700">→ 먼저 시작해 매일 채점한 기록은 돈으로 바로 살 수 없음</p>
+                </div>
+                <div class="footnote-sm">※ 금융업 평균은 금융 서비스 ETF(IYG) · 사업 구성이 달라 AI만의 효과 아님</div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">8 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 9 — Chapter 3 Divider
+           ================================================================= -->
+      <section class="slide slide--dark" data-slide="9" data-theme="dark" data-chapter="3" data-title="3장 · 무엇을, 어떻게 쌓나?">
+        <div class="cover-ambient"></div>
+        <div class="chapter-grid">
+          <div>
+            <div class="chapter-kicker reveal" style="--d:60ms">3장 &nbsp;·&nbsp; 노하우를 쌓는다</div>
+            <h2 class="chapter-title reveal" style="--d:140ms">
+              무엇을, 어떻게<br />쌓나?
+            </h2>
+            <div class="chapter-divider-line reveal" style="--d:220ms"></div>
+            <div class="reveal" style="--d:280ms">
+              <span class="chapter-hyp-label">가설</span>
+              <p class="chapter-hyp-text">
+                나의 일에서 쌓을 가치가 높은 노하우를 저비용으로 쌓는다
+              </p>
+            </div>
+          </div>
+          <div class="chapter-compass reveal-scale" style="--d:180ms" data-compass="3"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 10 — 3-1 What to Accumulate (2x2 Matrix)
+           ================================================================= -->
+      <section class="slide" data-slide="10" data-theme="light" data-title="3-1. 무엇을 쌓을 것인가 — 빌릴 수 없는 노하우의 두 조건">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>3-1. 무엇을 쌓을 것인가 — 빌릴 수 없는 노하우의 두 조건</span>
+            </div>
+            <h2 class="slide-headline">
+              쌓을 노하우는 <span class="em">결과 차이에 고객이 돈을 내고, 공개되면 가치가 사라지는 판단의 기록</span>이며,<br />
+              무엇이 값진지 고르는 것은 사람의 몫
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s10-grid">
+              <!-- Left 2x2 Matrix -->
+              <div class="matrix-wrap reveal" style="--d:80ms">
+                <div class="matrix-yaxis">
+                  <span class="pill pill--accent">① 값</span>
+                  <span>결과 차이에<br />고객이 돈을<br />내는가</span>
+                  <div style="margin-top:auto;font-size:11px;color:var(--accent)">▲ 예</div>
+                  <div style="font-size:11px;color:var(--ink-muted)">▼ 아니오</div>
+                </div>
+
+                <div class="matrix-cells">
+                  <div class="m-cell">
+                    <span class="m-cell-tag">값 있음 × 공개 지식</span>
+                    <h3>빌리면 끝</h3>
+                    <div class="m-sub">값은 있지만 공개된 지식</div>
+                    <div class="m-ex">법률 · 세무 일반 지식, 코드 문법<br /><b>→ 빌린 AI가 이미 앎</b></div>
+                  </div>
+
+                  <div class="m-cell target">
+                    <span class="m-cell-tag">★ 두 조건 모두 통과</span>
+                    <h3>쌓을 노하우</h3>
+                    <div class="m-sub">결과에 돈이 걸리고, 남이 모름</div>
+                    <div class="m-ex">가격 · 영업 · 협상 판단, 사기 패턴<br /><b style="color:var(--accent-deep)">최고 성과자의 판단과 그 결과</b></div>
+                  </div>
+
+                  <div class="m-cell">
+                    <span class="m-cell-tag">값 낮음 × 공개 가능</span>
+                    <h3>붙이면 끝</h3>
+                    <div class="m-sub">공개돼도 상관없는 내부 기준</div>
+                    <div class="m-ex">사내 규정 · 매뉴얼<br /><b>→ 빌린 AI에 붙여 쓰면 됨</b></div>
+                  </div>
+
+                  <div class="m-cell">
+                    <span class="m-cell-tag">값 낮음 × 비공개</span>
+                    <h3>쌓아도 돈이 안 됨</h3>
+                    <div class="m-sub">남은 모르지만 결과 차이 없음</div>
+                    <div class="m-ex">내부 만족 · 보고 요령<br /><b>→ 기록 부담만 늘어남</b></div>
+                  </div>
+                </div>
+
+                <div class="matrix-xaxis">
+                  <div class="matrix-xaxis-sub">
+                    <span>아니오 — 공개돼도 그대로</span>
+                    <span style="color:var(--accent);font-weight:800">예 — 공개되면 사라짐</span>
+                  </div>
+                  <div style="margin-top:3px">② 비공개 — 공개되면 가치가 사라지는가</div>
+                </div>
+              </div>
+
+              <!-- Right Insight Cards -->
+              <div class="s10-right">
+                <div class="insight-card reveal" style="--d:160ms">
+                  <h4><span class="pill pill--accent">① 값</span> 가장 값진 것은 최고 성과자의 판단</h4>
+                  <p>
+                    최고 상담원의 방식을 배운 AI → <b>신입 +34%, 숙련자 ≈ 0</b><br />
+                    <span style="color:var(--ink-muted);font-size:12.5px">고객 상담원 5,179명 (NBER)</span>
+                  </p>
+                  <p style="color:var(--accent-deep);font-weight:700">→ 잘하는 사람의 판단이 결과 차이를 만듦</p>
+                </div>
+
+                <div class="insight-card reveal" style="--d:240ms">
+                  <h4><span class="pill pill--accent">② 비공개</span> 특허는 열어도 데이터는 닫음</h4>
+                  <p>테슬라는 ’14년 특허를 공개했지만 주행 데이터는 닫아 둠</p>
+                  <p style="color:var(--accent-deep);font-weight:700">→ 판단의 이유까지 기록하고, 외부 AI 학습에 넣지 않음</p>
+                </div>
+
+                <div class="insight-card dark reveal" style="--d:320ms">
+                  <h4 style="color:var(--accent-on-dark)">고르는 것은 사람</h4>
+                  <p style="color:#ffffff;font-size:16px;font-weight:700">무엇이 값진지 아는 사람이 AI를 그쪽으로 씀</p>
+                  <p style="margin-top:4px">→ 이렇게 고른 노하우를 어떻게 저절로 쌓나 (다음 장: Tesla 데이터 엔진)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">10 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 11 — 3-2 Tesla Data Engine Flywheel
+           ================================================================= -->
+      <section class="slide" data-slide="11" data-theme="light" data-title="3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진</span>
+            </div>
+            <h2 class="slide-headline">
+              테슬라는 <span class="em">AI가 틀린 순간을 스스로 골라 모으고, 현실이 채점하고, 고친 모델이 다시 도는 루프</span>로<br />
+              사람 손 없이도 고객이 운전할수록 남이 가질 수 없는 운전 노하우가 쌓임
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s11-grid">
+              <!-- Left Animated Flywheel -->
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+                <div class="section-bar reveal" style="--d:60ms">Tesla 데이터 엔진 — 고객이 운전할수록 사람 손 없이 도는 네 단계</div>
+                <div class="flywheel-stage reveal" style="--d:140ms" id="teslaFlywheel">
+                  <!-- Animated SVG Loop Arrows -->
+                  <svg class="flywheel-svg" viewBox="0 0 800 420" preserveAspectRatio="none">
+                    <defs>
+                      <marker id="arrV" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#7d3ed5" />
+                      </marker>
+                    </defs>
+                    <!-- 1 -> 2 (Top) -->
+                    <path d="M 355 95 L 445 95" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    <!-- 2 -> 3 (Right) -->
+                    <path d="M 610 192 L 610 232" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    <!-- 3 -> 4 (Bottom) -->
+                    <path d="M 445 325 L 355 325" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    <!-- 4 -> 1 (Left) -->
+                    <path d="M 190 232 L 190 192" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                  </svg>
+
+                  <div class="flywheel-hub">쓸수록<br />똑똑해짐</div>
+                  <div class="fw-redesign-tag">①·④ = 재설계<br />일·제품을 다시 짜야 생김</div>
+
+                  <!-- Step 1 -->
+                  <div class="fw-node" data-fw="1">
+                    <div class="fw-node-head">
+                      <div class="fw-node-title"><span class="pipe-num">1</span>저절로 쌓임</div>
+                      <span class="pill pill--soft">자동</span>
+                    </div>
+                    <div class="fw-node-lead">고객이 운전하는 것 자체가 데이터</div>
+                    <div class="fw-node-body">차량 수백만 대 · 하루 2,900만 마일<br />FSD 누적 100억 마일 · 수집 비용 ≈ 0</div>
+                  </div>
+
+                  <!-- Step 2 -->
+                  <div class="fw-node" data-fw="2">
+                    <div class="fw-node-head">
+                      <div class="fw-node-title"><span class="pipe-num">2</span>AI가 고름</div>
+                      <span class="pill pill--soft">자동</span>
+                    </div>
+                    <div class="fw-node-lead">AI가 틀린 순간만 자동으로 골라 올림</div>
+                    <div class="fw-node-body">운전자가 핸들을 넘겨받은 순간 · AI 판단이 사람과 다른 순간(섀도 모드) = 트리거</div>
+                  </div>
+
+                  <!-- Step 4 (bottom-left) -->
+                  <div class="fw-node" data-fw="4">
+                    <div class="fw-node-head">
+                      <div class="fw-node-title"><span class="pipe-num">4</span>다시 돌아감</div>
+                      <span class="pill pill--soft">자동</span>
+                    </div>
+                    <div class="fw-node-lead">다시 학습한 모델을 OTA로 모든 차에 배포</div>
+                    <div class="fw-node-body">새 버전이 다시 달리며 다음 틀린 순간을 찾음 → ①로</div>
+                  </div>
+
+                  <!-- Step 3 (bottom-right) -->
+                  <div class="fw-node" data-fw="3">
+                    <div class="fw-node-head">
+                      <div class="fw-node-title"><span class="pipe-num">3</span>현실이 채점</div>
+                      <span class="pill pill--soft">자동</span>
+                    </div>
+                    <div class="fw-node-lead">운전자의 실제 행동이 곧 정답 라벨</div>
+                    <div class="fw-node-body">사람이 따로 라벨을 달지 않음 —<br />고친 운전 = AI가 배울 답</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: 4 Diagnostic Questions -->
+              <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+                <div class="section-bar reveal" style="--d:100ms">인사이트 — 우리 일에 옮기면</div>
+                <div style="font-size:12.5px;color:var(--ink-muted)">AI가 노하우를 자동으로 쌓으려면 네 가지를 물어야 함 (항목에 마우스를 올리면 좌측 루프와 연결됨)</div>
+
+                <div class="diag-list reveal" style="--d:180ms">
+                  <div class="diag-item" data-fw="1">
+                    <span class="pipe-num">1</span>
+                    <div>
+                      <div class="diag-q">일하면 기록이 저절로 남는가</div>
+                      <div class="diag-sub">따로 입력하는 기록은 쌓이다 멈춤</div>
+                    </div>
+                  </div>
+                  <div class="diag-item" data-fw="2">
+                    <span class="pipe-num">2</span>
+                    <div>
+                      <div class="diag-q">AI가 틀린 곳을 골라 모으는가</div>
+                      <div class="diag-sub">사람이 AI 결과를 고친 순간이 가장 값짐</div>
+                    </div>
+                  </div>
+                  <div class="diag-item" data-fw="3">
+                    <span class="pipe-num">3</span>
+                    <div>
+                      <div class="diag-q">현실의 결과가 채점하는가</div>
+                      <div class="diag-sub">매출 · 재주문 · 수율 · 성공률</div>
+                    </div>
+                  </div>
+                  <div class="diag-item" data-fw="4">
+                    <span class="pipe-num">4</span>
+                    <div>
+                      <div class="diag-q">고친 AI가 다시 현장에 쓰이는가</div>
+                      <div class="diag-sub">한 번 정리로 끝나면 루프가 아님</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="background:var(--accent-soft);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--accent-deep);font-weight:700;line-height:1.5">
+                  → ①·④는 일을 다시 짜야 생김 — 재설계가 쌓기의 통로 (2-2)<br />
+                  → 4장 세 사례에서 이 네 기준으로 우리가 쌓을 자리를 찾음
+                </div>
+              </div>
+            </div>
+
+            <div class="takeaway-bar reveal" style="--d:280ms">
+              <span><strong>쓸수록 격차</strong> — 같은 모델을 빌려도 따라잡기 어려움</span>
+              <span style="font-size:13px;color:var(--ink-dark-secondary)">루프의 속도는 검증이 정함 — 사무 즉시 → 영업 몇 주 → R&amp;D·생산 가장 느림, 노하우가 가장 오래 남음</span>
+            </div>
+          </div>
+          <span class="slide-footer-meta">11 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 12 — 3-3 Interactive 63 -> 18 -> 7 Funnel Matrix
+           ================================================================= -->
+      <section class="slide" data-slide="12" data-theme="light" data-steps="3" data-title="3-3. 어디부터 쌓을 것인가 — 63 → 18 → 7 필터">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>3-3. 어디부터 쌓을 것인가 — 모든 일을 다시 짤 수 있지만, 쌓을 일은 따로 있다</span>
+              <span style="font-size:12px;color:var(--ink-muted);font-weight:600">개념도 · 팀 정리 예시 — 산업별 일 9개씩</span>
+            </div>
+            <h2 class="slide-headline">
+              산업마다 AI로 다시 짤 수 있는 일은 무수히 많지만 그 효율은 누구나 얻으므로,<br />
+              <span class="em">값 × 비공개를 통과하고 루프가 도는 일부터 먼저 쌓아야 함</span> — 3-1 · 3-2 기준
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s12-controls">
+              <div style="font-size:13px;font-weight:800;color:var(--ink-secondary)">WORK &nbsp;·&nbsp; 아래 단계를 클릭하거나 Space 키로 필터링 진행</div>
+              <div class="s12-tabs" id="s12Tabs">
+                <button class="s12-tab is-active" data-set-stage="0">1단계: 전체 일 <span class="cnt">63</span></button>
+                <button class="s12-tab" data-set-stage="1">2단계: 값 × 비공개 <span class="cnt">18</span></button>
+                <button class="s12-tab" data-set-stage="2">3단계: ★ 먼저 쌓을 일 <span class="cnt">7</span></button>
+              </div>
+            </div>
+
+            <!-- 7 Industries x 9 Tasks -->
+            <div class="s12-matrix" id="s12Matrix" data-stage="0">
+              <div class="ind-col">
+                <div class="ind-head">유통 영업</div>
+                <div class="task-chip is-pass is-star">★ 재주문 · 거래처 관계 <span class="case-ref">4-1</span></div>
+                <div class="task-chip is-pass">가격 · 할인 결정</div>
+                <div class="task-chip is-pass">진열 · 행사 제안</div>
+                <div class="task-chip">영업 일지 작성</div>
+                <div class="task-chip">주문 입력</div>
+                <div class="task-chip">재고 현황 보고</div>
+                <div class="task-chip">판촉 문구 작성</div>
+                <div class="task-chip">경쟁사 가격 수집</div>
+                <div class="task-chip">고객 문의 분류</div>
+              </div>
+
+              <div class="ind-col">
+                <div class="ind-head">R&amp;D</div>
+                <div class="task-chip is-pass is-star">★ 배합 · 실험 결과 예측 <span class="case-ref">4-2</span></div>
+                <div class="task-chip is-pass">실패한 실험 기록</div>
+                <div class="task-chip">원가 · 스펙 계산</div>
+                <div class="task-chip">논문 · 특허 조사</div>
+                <div class="task-chip">실험 보고서 작성</div>
+                <div class="task-chip">시료 · 일정 관리</div>
+                <div class="task-chip">표시 기준 확인</div>
+                <div class="task-chip">관능 평가 집계</div>
+                <div class="task-chip">회의록 정리</div>
+              </div>
+
+              <div class="ind-col">
+                <div class="ind-head">생산 / 물류</div>
+                <div class="task-chip is-pass is-star">★ 로봇 실패 · 사람 개입 <span class="case-ref">4-3</span></div>
+                <div class="task-chip is-pass is-star">★ 킬른 불 조절 판단</div>
+                <div class="task-chip is-pass">설비 이상 징후 판정</div>
+                <div class="task-chip is-pass">불량 원인 분석</div>
+                <div class="task-chip is-pass">숙련자 작업 동작</div>
+                <div class="task-chip">작업 지시서 작성</div>
+                <div class="task-chip">설비 매뉴얼 검색</div>
+                <div class="task-chip">생산 일일 보고</div>
+                <div class="task-chip">자재 발주</div>
+              </div>
+
+              <div class="ind-col">
+                <div class="ind-head">금융</div>
+                <div class="task-chip is-pass is-star">★ 사기 거래 탐지</div>
+                <div class="task-chip is-pass">여신 심사 판단</div>
+                <div class="task-chip">투자 리포트 요약</div>
+                <div class="task-chip">고객 문의 응대</div>
+                <div class="task-chip">규정 준수 점검</div>
+                <div class="task-chip">서류 확인</div>
+                <div class="task-chip">시장 뉴스 정리</div>
+                <div class="task-chip">상품 설명서 작성</div>
+                <div class="task-chip">내부 감사 보고</div>
+              </div>
+
+              <div class="ind-col">
+                <div class="ind-head">법무 · 계약</div>
+                <div class="task-chip is-pass is-star">★ 협상 · 계약 조건 판단</div>
+                <div class="task-chip is-pass">분쟁 결과 · 이유 기록</div>
+                <div class="task-chip">계약서 초안 작성</div>
+                <div class="task-chip">판례 검색</div>
+                <div class="task-chip">조항 비교</div>
+                <div class="task-chip">법령 개정 확인</div>
+                <div class="task-chip">NDA 검토</div>
+                <div class="task-chip">계약서 번역</div>
+                <div class="task-chip">소송 일정 관리</div>
+              </div>
+
+              <div class="ind-col">
+                <div class="ind-head">의료</div>
+                <div class="task-chip is-pass">판독 소견 · 경과 기록</div>
+                <div class="task-chip is-pass">청구 심사 판단</div>
+                <div class="task-chip">진료 기록 요약</div>
+                <div class="task-chip">예약 관리</div>
+                <div class="task-chip">환자 안내문</div>
+                <div class="task-chip">약물 상호작용 확인</div>
+                <div class="task-chip">장비 점검 기록</div>
+                <div class="task-chip">교육 자료 작성</div>
+                <div class="task-chip">보험 서류 작성</div>
+              </div>
+
+              <div class="ind-col">
+                <div class="ind-head">마케팅 · 미디어</div>
+                <div class="task-chip is-pass is-star">★ 광고 성과 · 고객 반응</div>
+                <div class="task-chip is-pass">고객 이탈 신호 판단</div>
+                <div class="task-chip">카피 초안</div>
+                <div class="task-chip">번역 · 현지화</div>
+                <div class="task-chip">보도자료 작성</div>
+                <div class="task-chip">SNS 일정 관리</div>
+                <div class="task-chip">이미지 생성</div>
+                <div class="task-chip">시장 조사 요약</div>
+                <div class="task-chip">보고서 작성</div>
+              </div>
+            </div>
+
+            <!-- 3 Funnel Summary Cards -->
+            <div class="s12-funnel-summary" id="s12Summary">
+              <div class="funnel-card is-current" data-set-stage="0">
+                <div class="funnel-num">63</div>
+                <div class="funnel-txt">
+                  <h4>AI로 다시 짤 수 있는 일</h4>
+                  <p>빌림 — 효율은 누구나 · 곧 평균 (예시 63개, 실제로는 산업마다 끝이 없음)</p>
+                </div>
+              </div>
+              <div class="funnel-card" data-set-stage="1">
+                <div class="funnel-num">18</div>
+                <div class="funnel-txt">
+                  <h4>① 값 × ② 비공개 통과 (3-1)</h4>
+                  <p>결과 차이에 돈이 걸리고 공개되면 가치가 사라지는 판단</p>
+                </div>
+              </div>
+              <div class="funnel-card" data-set-stage="2">
+                <div class="funnel-num">7</div>
+                <div class="funnel-txt">
+                  <h4>★ 먼저 쌓을 일 — 루프가 도는 일 (3-2)</h4>
+                  <p>기록이 저절로 남고 현실이 채점함 — 4장 세 사례(4-1~4-3)도 여기</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">12 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 13 — Chapter 4 Divider
+           ================================================================= -->
+      <section class="slide slide--dark" data-slide="13" data-theme="dark" data-chapter="4" data-title="4장 · 먼저 쌓을 일 3가지, 실제로 어떻게 돌리나?">
+        <div class="cover-ambient"></div>
+        <div class="chapter-grid">
+          <div>
+            <div class="chapter-kicker reveal" style="--d:60ms">4장 &nbsp;·&nbsp; 먼저 쌓을 일 3가지</div>
+            <h2 class="chapter-title reveal" style="--d:140ms">
+              먼저 쌓을 일 3가지,<br />실제로 어떻게 돌리나?
+            </h2>
+            <div class="chapter-divider-line reveal" style="--d:220ms"></div>
+            <div class="reveal" style="--d:280ms">
+              <span class="chapter-hyp-label">가설</span>
+              <p class="chapter-hyp-text">
+                AI로 일을 다시 짜 기록이 저절로 남게 하고,<br />
+                사람이 고친 판단을 결과와 함께 쌓으면 세 일 모두 루프가 돈다
+              </p>
+            </div>
+          </div>
+          <div class="chapter-compass reveal-scale" style="--d:180ms" data-compass="4"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 14 — 4-1 Sales: Lumen
+           ================================================================= -->
+      <section class="slide" data-slide="14" data-theme="light" data-title="4-1. 영업 — Lumen 영업사원의 일은 어떻게 재설계됐나">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>4-1. 영업 — Lumen 영업사원의 일은 어떻게 재설계됐나</span>
+            </div>
+            <h2 class="slide-headline">
+              Lumen은 <span class="em">도구 → 영업 전용 → 영업 방식 → 전사 지표</span> 순으로 재설계의 단위를 키웠고,<br />
+              단계마다 앞의 병목을 풀며 사내 고객 데이터를 AI에 연결해 쓸모를 키움
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="redesign-grid">
+              <div class="rg-row-labels">
+                <div class="rg-label top">재설계의 단위 →</div>
+                <div class="rg-label">개념도</div>
+                <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
+                <div class="rg-label">성과 · 규모<br />(Lumen 발표)</div>
+                <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+              </div>
+
+              <!-- Step 1 -->
+              <div class="rg-col reveal" style="--d:80ms">
+                <div class="rg-step-head"><span class="yr">’23 봄</span> 전사 도구부터</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">메일 · 회의를 AI가 요약</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="8" y="14" width="60" height="34" rx="6" fill="#fff" stroke="#c8cade" />
+                    <text x="38" y="35" text-anchor="middle" font-size="11" fill="#3f4152" font-weight="700">메일·회의</text>
+                    <path d="M72 31 H94" stroke="#7d3ed5" stroke-width="2" />
+                    <circle cx="106" cy="31" r="14" fill="#6e35c8" />
+                    <text x="106" y="35" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">AI</text>
+                    <path d="M122 31 H142" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="144" y="14" width="58" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                    <text x="173" y="35" text-anchor="middle" font-size="11" fill="#4e2296" font-weight="700">AI 요약</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>사무 도구</strong>Copilot 조기 도입 — 영업 · 고객 팀이 메일 맥락을 보강하고 실행 항목을 요약</div>
+                <div class="rg-metric"><div class="rg-metric-val">전 부서</div><div class="rg-metric-sub">엔지니어링 · 영업까지 확대</div></div>
+                <div class="rg-bottleneck">범용 도구라 우리 고객 · 상품 정보를 모름</div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="rg-col reveal" style="--d:140ms">
+                <div class="rg-step-head"><span class="yr">’24</span> 영업 전용으로</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">고객 조사 → 후속 메일</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="6" y="12" width="56" height="38" rx="6" fill="#e9ebf5" stroke="#989ab0" />
+                    <text x="34" y="35" text-anchor="middle" font-size="10.5" fill="#3f4152" font-weight="700">사내 CRM</text>
+                    <path d="M64 31 H82" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="84" y="14" width="50" height="34" rx="6" fill="#6e35c8" />
+                    <text x="109" y="35" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">고객조사</text>
+                    <path d="M136 31 H150" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="152" y="14" width="52" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                    <text x="178" y="35" text-anchor="middle" font-size="10.5" fill="#4e2296" font-weight="700">후속메일</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>영업 전 과정</strong>영업용 Copilot을 수천 명에게 도입, 사내 데이터를 연결해 고객 파악 · 미팅 요약 · 후속 메시지까지</div>
+                <div class="rg-metric"><div class="rg-metric-val">4시간 → 15분</div><div class="rg-metric-sub">고객 조사 시간 (Lumen 발표)</div></div>
+                <div class="rg-bottleneck">시간은 줄었지만 영업 방식은 그대로</div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="rg-col step-3 reveal" style="--d:200ms">
+                <div class="rg-step-head"><span class="yr">’24~</span> 영업 방식을 바꾼다</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">거래 중심 → 고객 이해 중심</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <circle cx="44" cy="31" r="20" fill="#eceef5" stroke="#989ab0" />
+                    <text x="44" y="35" text-anchor="middle" font-size="14" fill="#52566b" font-weight="800">$</text>
+                    <path d="M72 31 H118" stroke="#7d3ed5" stroke-width="2.5" stroke-dasharray="4 3" />
+                    <polygon points="118,26 126,31 118,36" fill="#7d3ed5" />
+                    <rect x="132" y="12" width="70" height="38" rx="19" fill="#6e35c8" />
+                    <text x="167" y="35" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">고객 이해</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>영업 방식</strong>아낀 시간으로 거래 판매 중심에서 고객 이해 중심 영업으로 전환 (Microsoft 소개)</div>
+                <div class="rg-metric"><div class="rg-metric-val">연 $5,000만</div><div class="rg-metric-sub">회수 시간의 매출 가치 (추산)</div></div>
+                <div class="rg-bottleneck">효과가 개인 단위 — 전사 지표로 모아야 함</div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="rg-col step-4 reveal" style="--d:260ms">
+                <div class="rg-step-head"><span class="yr">’25</span> 전사 지표로 관리</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">AI 효과를 수치로 추적</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="26" y="38" width="22" height="16" rx="3" fill="#c4b5f5" />
+                    <rect x="58" y="28" width="22" height="26" rx="3" fill="#9a7be8" />
+                    <rect x="90" y="18" width="22" height="36" rx="3" fill="#7d3ed5" />
+                    <rect x="122" y="10" width="22" height="44" rx="3" fill="#4e2296" />
+                    <rect x="154" y="14" width="42" height="22" rx="5" fill="#181926" />
+                    <text x="175" y="29" text-anchor="middle" font-size="10.5" fill="#c4b5f5" font-weight="800">KPI</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>전사 지표</strong>영업 밖으로 확대하고 효과를 KPI로 관리 — 장애 감소, 고객 질문 응답 시간 단축</div>
+                <div class="rg-metric"><div class="rg-metric-val">연 $3.5억</div><div class="rg-metric-sub">’25 전사 AI 절감 · ’27 목표 $10억</div></div>
+                <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">같은 도구는 경쟁사도 삼 — 관계 기록은 못 삼</div>
+              </div>
+            </div>
+
+            <!-- Know-how Blueprint -->
+            <div class="blueprint-bar reveal" style="--d:320ms">
+              <div class="bp-title">
+                <h4>우리가 노하우를<br />쌓을 자리</h4>
+                <span>팀 정리</span>
+              </div>
+              <div>
+                <div class="bp-block-label">선택한 데이터 · 3-1 기준 (값 × 비공개)</div>
+                <div class="bp-data-main">담당자가 AI 제안을 고친 곳과 그 이유, 그 제안의 계약 · 재주문 결과</div>
+                <div class="bp-data-crit">① 값: 계약 · 재주문으로 매출 차이가 바로 남 &nbsp;|&nbsp; ② 비공개: 고객 관계 기록 — 경쟁사가 볼 수 없음</div>
+              </div>
+              <div class="bp-arrow">→</div>
+              <div>
+                <div class="bp-block-label">어떻게 자동화하나 · 3-2 기준 (사람 손 없이 도는 네 고리)</div>
+                <div class="bp-loop-list">
+                  <div><b>① 저절로 쌓임</b> 미팅·통화 녹음 AI 요약 자동 저장 · 고친 이유는 음성 한마디</div>
+                  <div><b>② AI가 고름</b> AI 초안과 실제 발송본 자동 비교 → 고친 곳만 수집</div>
+                  <div><b>③ 현실이 채점</b> CRM의 계약 · 재주문 결과로 고친 제안을 자동 채점</div>
+                  <div><b>④ 다시 돌아감</b> 다음 미팅 브리핑에 이 기록이 먼저 뜨고, 매월 모델 갱신</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">14 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 15 — 4-2 R&D: Kraft Heinz x NotCo
+           ================================================================= -->
+      <section class="slide" data-slide="15" data-theme="light" data-title="4-2. R&D — Kraft Heinz × NotCo 신제품 배합 재설계">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>4-2. R&amp;D — Kraft Heinz × NotCo 신제품 배합은 어떻게 재설계됐나</span>
+            </div>
+            <h2 class="slide-headline">
+              NotCo는 <span class="em">시행착오 → 배합 예측 → 시식 평가 되먹임 → 합작 · 개방</span> 순으로 키웠고,<br />
+              시식 결과를 다시 학습시켜 AI의 예측을 점점 실제 맛에 가깝게 다듬음
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="redesign-grid">
+              <div class="rg-row-labels">
+                <div class="rg-label top">재설계의 단위 →</div>
+                <div class="rg-label">개념도</div>
+                <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
+                <div class="rg-label">성과 · 규모<br />(회사 측 발표)</div>
+                <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+              </div>
+
+              <!-- Step 1 -->
+              <div class="rg-col reveal" style="--d:80ms">
+                <div class="rg-step-head"><span class="yr">’15~</span> 시행착오에서 데이터로</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">성분 · 맛 요소 데이터베이스</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="12" y="14" width="64" height="34" rx="6" fill="#eceef5" stroke="#989ab0" />
+                    <text x="44" y="35" text-anchor="middle" font-size="11" fill="#52566b" font-weight="700">시행착오</text>
+                    <path d="M82 31 H108" stroke="#7d3ed5" stroke-width="2" />
+                    <polygon points="108,26 116,31 108,36" fill="#7d3ed5" />
+                    <rect x="120" y="12" width="80" height="38" rx="6" fill="#6e35c8" />
+                    <text x="160" y="35" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">성분·맛 DB</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>개발 방식</strong>소수 연구원의 시행착오 대신, 맛 · 식감을 만드는 성분 데이터베이스부터 구축</div>
+                <div class="rg-metric"><div class="rg-metric-val">성분 DB</div><div class="rg-metric-sub">맛 · 식감 요소 데이터</div></div>
+                <div class="rg-bottleneck">데이터만으론 배합이 나오지 않음</div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="rg-col reveal" style="--d:140ms">
+                <div class="rg-step-head"><span class="yr">’20</span> AI가 배합을 예측</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">목표 제품 성분 → 식물성 조합</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="6" y="14" width="60" height="34" rx="6" fill="#fff" stroke="#989ab0" />
+                    <text x="36" y="35" text-anchor="middle" font-size="10" fill="#3f4152" font-weight="700">동물성목표</text>
+                    <path d="M68 31 H84" stroke="#7d3ed5" stroke-width="2" />
+                    <circle cx="102" cy="31" r="16" fill="#6e35c8" />
+                    <text x="102" y="35" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">AI</text>
+                    <path d="M120 31 H136" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="138" y="14" width="66" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                    <text x="171" y="35" text-anchor="middle" font-size="10" fill="#4e2296" font-weight="700">식물성조합</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>배합 설계</strong>동물성 제품의 성분을 분석해 닮은 식물성 조합을 AI(Giuseppe)가 제안</div>
+                <div class="rg-metric"><div class="rg-metric-val">NotMilk</div><div class="rg-metric-sub">’20 미국 출시 · AI가 고른 조합</div></div>
+                <div class="rg-bottleneck">예측은 맛과 어긋나 셰프가 다듬어야 함</div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="rg-col step-3 reveal" style="--d:200ms">
+                <div class="rg-step-head"><span class="yr">’21~</span> 시식 평가를 다시 학습</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">셰프 → 패널 → 모델 (↺ 되먹임)</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="10" y="10" width="44" height="26" rx="6" fill="#6e35c8" />
+                    <text x="32" y="27" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">AI</text>
+                    <path d="M56 23 H74" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="76" y="10" width="48" height="26" rx="6" fill="#fff" stroke="#7d3ed5" />
+                    <text x="100" y="27" text-anchor="middle" font-size="10.5" fill="#14151f" font-weight="700">셰프</text>
+                    <path d="M126 23 H144" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="146" y="10" width="52" height="26" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                    <text x="172" y="27" text-anchor="middle" font-size="10.5" fill="#4e2296" font-weight="700">패널평가</text>
+                    <path d="M172 38 V52 H32 V40" fill="none" stroke="#7d3ed5" stroke-width="2" stroke-dasharray="4 3" />
+                    <polygon points="28,42 32,36 36,42" fill="#7d3ed5" />
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>시험 · 평가</strong>AI 시험 주방에서 셰프가 만들고 훈련된 패널이 평가, 결과를 다시 모델에 되먹임</div>
+                <div class="rg-metric"><div class="rg-metric-val">월 100개+</div><div class="rg-metric-sub">시험하는 레시피 (’21 보도)</div></div>
+                <div class="rg-bottleneck">자체 제품 중심 — 대기업 생산 · 판로가 필요</div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="rg-col step-4 reveal" style="--d:260ms">
+                <div class="rg-step-head"><span class="yr">’22~</span> 합작 · 플랫폼 개방</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">합작 → 시제품 → 라이선스</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="8" y="8" width="48" height="20" rx="5" fill="#3b3e52" />
+                    <text x="32" y="22" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">대기업</text>
+                    <rect x="8" y="34" width="48" height="20" rx="5" fill="#6e35c8" />
+                    <text x="32" y="48" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">NotCo AI</text>
+                    <path d="M58 31 H78" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="80" y="14" width="52" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                    <text x="106" y="35" text-anchor="middle" font-size="10.5" fill="#4e2296" font-weight="700">합작품</text>
+                    <path d="M134 31 H148" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="150" y="14" width="54" height="34" rx="6" fill="#181926" />
+                    <text x="177" y="35" text-anchor="middle" font-size="10" fill="#c4b5f5" font-weight="700">라이선스</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>사업 구조</strong>Kraft Heinz와 합작(’22), NotMac&amp;Cheese 출시(’23), 플랫폼 라이선스 개방(’25)</div>
+                <div class="rg-metric"><div class="rg-metric-val">24 → 8~10개월</div><div class="rg-metric-sub">맥앤치즈 개발 기간 (회사 주장)</div></div>
+                <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">맛의 최종 판단은 여전히 사람의 시식</div>
+              </div>
+            </div>
+
+            <!-- Know-how Blueprint -->
+            <div class="blueprint-bar reveal" style="--d:320ms">
+              <div class="bp-title">
+                <h4>우리가 노하우를<br />쌓을 자리</h4>
+                <span>팀 정리</span>
+              </div>
+              <div>
+                <div class="bp-block-label">선택한 데이터 · 3-1 기준 (값 × 비공개)</div>
+                <div class="bp-data-main">빌린 AI의 예측이 우리 제품에서 빗나간 배합과 실측값, 시식 · 관능 평가 결과</div>
+                <div class="bp-data-crit">① 값: 실험 횟수 · 개발 기간이 출시 속도와 원가를 가름 &nbsp;|&nbsp; ② 비공개: 우리 원료 · 공정에서만 나오는 실패 기록</div>
+              </div>
+              <div class="bp-arrow">→</div>
+              <div>
+                <div class="bp-block-label">어떻게 자동화하나 · 3-2 기준 (사람 손 없이 도는 네 고리)</div>
+                <div class="bp-loop-list">
+                  <div><b>① 저절로 쌓임</b> 실험 장비의 분석치를 배합 번호로 자동 저장</div>
+                  <div><b>② AI가 고름</b> 예측과 실측 차이가 큰 배합을 자동 표시해 모음</div>
+                  <div><b>③ 현실이 채점</b> 시식 · 관능 평가를 점수 양식으로 받아 채점</div>
+                  <div><b>④ 다시 돌아감</b> 묶음마다 모델 재학습 → 다음 실험 후보 추천</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">15 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 16 — 4-3 Production / Logistics: Amazon Robotics
+           ================================================================= -->
+      <section class="slide" data-slide="16" data-theme="light" data-title="4-3. 생산 / 물류 — Amazon 물류로봇 재설계">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>4-3. 생산 / 물류 — Amazon 물류로봇은 어떻게 재설계해 왔나</span>
+            </div>
+            <h2 class="slide-headline">
+              Amazon은 2012년부터 <span class="em">로봇 → 작업 흐름 → 건물 → 전체 관제</span> 순으로 재설계의 단위를 키웠고,<br />
+              단계마다 앞의 병목을 풀며 자기 현장의 데이터를 쌓아 다음 단계의 AI를 학습시킴
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="redesign-grid">
+              <div class="rg-row-labels">
+                <div class="rg-label top">재설계의 단위 →</div>
+                <div class="rg-label">개념도</div>
+                <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
+                <div class="rg-label">성과 · 규모<br />(Amazon 발표)</div>
+                <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+              </div>
+
+              <!-- Step 1 -->
+              <div class="rg-col reveal" style="--d:80ms">
+                <div class="rg-step-head"><span class="yr">’12~</span> 선반이 사람에게 온다</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">선반이 로봇을 타고 온다</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="20" y="10" width="44" height="30" rx="4" fill="#fff" stroke="#52566b" stroke-width="1.8" />
+                    <rect x="24" y="42" width="36" height="10" rx="5" fill="#6e35c8" />
+                    <path d="M74 32 H126" stroke="#7d3ed5" stroke-width="2.5" stroke-dasharray="4 3" />
+                    <polygon points="126,27 134,32 126,37" fill="#7d3ed5" />
+                    <circle cx="164" cy="20" r="8" fill="#3b3e52" />
+                    <rect x="152" y="30" width="24" height="22" rx="6" fill="#3b3e52" />
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>이동</strong>로봇이 선반(포드)을 작업자 앞으로 운반 — 기존 흐름에 끼워 넣기</div>
+                <div class="rg-metric"><div class="rg-metric-val">$7.75억</div><div class="rg-metric-sub">Kiva Systems 인수(’12)</div></div>
+                <div class="rg-bottleneck">집고 쌓는 손동작은 여전히 사람이 함</div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="rg-col reveal" style="--d:140ms">
+                <div class="rg-step-head"><span class="yr">’22~’23</span> 작업 흐름을 다시 짠다</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">통 · 팔 · 작업대(파워존) 한 흐름</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="12" y="18" width="42" height="28" rx="5" fill="#f2ecfc" stroke="#7d3ed5" />
+                    <text x="33" y="36" text-anchor="middle" font-size="10.5" fill="#4e2296" font-weight="700">통(Bin)</text>
+                    <path d="M56 32 H74" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="76" y="18" width="48" height="28" rx="5" fill="#6e35c8" />
+                    <text x="100" y="36" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">팔 로봇</text>
+                    <path d="M126 32 H142" stroke="#7d3ed5" stroke-width="2" />
+                    <rect x="144" y="16" width="56" height="32" rx="5" fill="#fff" stroke="#3b3e52" />
+                    <text x="172" y="36" text-anchor="middle" font-size="10" fill="#14151f" font-weight="700">파워존</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>작업 흐름 · 작업대</strong>통에 담아 로봇이 운반, 팔 로봇이 정리, 사람은 허리~가슴 높이에서만 집음</div>
+                <div class="rg-metric"><div class="rg-metric-val">최대 75%</div><div class="rg-metric-sub">입고 · 보관 속도↑ (Sequoia)</div></div>
+                <div class="rg-bottleneck">건물은 기존 그대로 — 끼워 넣는 한계</div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="rg-col step-3 reveal" style="--d:200ms">
+                <div class="rg-step-head"><span class="yr">’24</span> 건물을 처음부터 다시 짠다</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">로봇을 전제로 한 새 건물 (5층)</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="16" y="28" width="54" height="26" rx="4" fill="#eceef5" stroke="#989ab0" />
+                    <text x="43" y="45" text-anchor="middle" font-size="9.5" fill="#52566b" font-weight="700">기존 센터</text>
+                    <path d="M78 36 H104" stroke="#7d3ed5" stroke-width="2" />
+                    <polygon points="104,31 112,36 104,41" fill="#7d3ed5" />
+                    <rect x="118" y="8" width="76" height="46" rx="5" fill="#6e35c8" />
+                    <line x1="124" y1="18" x2="188" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                    <line x1="124" y1="27" x2="188" y2="27" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                    <line x1="124" y1="36" x2="188" y2="36" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                    <text x="156" y="49" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="800">신축 · 5층</text>
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>건물</strong>로봇을 전제로 새 센터를 설계(Shreveport), ’26 신규 미국 대형 센터는 모두 최신 세대 적용</div>
+                <div class="rg-metric"><div class="rg-metric-val">약 10배</div><div class="rg-metric-sub">일반 센터 대비 로봇 수 · 5층</div></div>
+                <div class="rg-bottleneck">로봇이 늘수록 통로가 붐벼 이동이 느려짐</div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="rg-col step-4 reveal" style="--d:260ms">
+                <div class="rg-step-head"><span class="yr">’25~’26</span> 손끝과 관제를 AI로</div>
+                <div class="rg-diagram">
+                  <div class="rg-diag-cap">AI가 전체를 조율 (DeepFleet)</div>
+                  <svg width="210" height="62" viewBox="0 0 210 62">
+                    <rect x="64" y="6" width="82" height="22" rx="11" fill="#181926" />
+                    <text x="105" y="21" text-anchor="middle" font-size="10.5" fill="#c4b5f5" font-weight="800">AI 관제</text>
+                    <line x1="82" y1="28" x2="40" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
+                    <line x1="105" y1="28" x2="105" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
+                    <line x1="128" y1="28" x2="170" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
+                    <circle cx="40" cy="48" r="8" fill="#7d3ed5" />
+                    <circle cx="105" cy="48" r="8" fill="#7d3ed5" />
+                    <circle cx="170" cy="48" r="8" fill="#7d3ed5" />
+                  </svg>
+                </div>
+                <div class="rg-change"><strong>전체 관제 · 손끝</strong>재고 이동 데이터로 학습한 AI가 로봇 경로를 조율, 촉각 팔이 집고, 말로 지시</div>
+                <div class="rg-metric"><div class="rg-metric-val">10%</div><div class="rg-metric-sub">로봇 이동 시간 개선 · 100만 대</div></div>
+                <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">Vulcan은 약 75% 품목만 — 나머지는 사람 몫</div>
+              </div>
+            </div>
+
+            <!-- Know-how Blueprint -->
+            <div class="blueprint-bar reveal" style="--d:320ms">
+              <div class="bp-title">
+                <h4>우리가 노하우를<br />쌓을 자리</h4>
+                <span>팀 정리</span>
+              </div>
+              <div>
+                <div class="bp-block-label">선택한 데이터 · 3-1 기준 (값 × 비공개)</div>
+                <div class="bp-data-main">우리 라인에서 로봇이 실패해 사람이 개입한 순간과 그 동작</div>
+                <div class="bp-data-crit">① 값: 성공률 · 가동률이 생산량과 인건비를 가름 &nbsp;|&nbsp; ② 비공개: 우리 제품 · 라인에서만 생기는 장면</div>
+              </div>
+              <div class="bp-arrow">→</div>
+              <div>
+                <div class="bp-block-label">어떻게 자동화하나 · 3-2 기준 (사람 손 없이 도는 네 고리)</div>
+                <div class="bp-loop-list">
+                  <div><b>① 저절로 쌓임</b> 로봇 카메라 · 센서가 작업과 개입 장면을 자동 기록</div>
+                  <div><b>② AI가 고름</b> 사람이 손을 댄 순간만 자동으로 잘라 학습 후보로</div>
+                  <div><b>③ 현실이 채점</b> 집었나, 놓쳤나 — 성공 · 실패가 바로 채점</div>
+                  <div><b>④ 다시 돌아감</b> 재학습한 새 버전을 라인에 다시 배포</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">16 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 17 — Chapter 5 Divider
+           ================================================================= -->
+      <section class="slide slide--dark" data-slide="17" data-theme="dark" data-chapter="5" data-title="5장 · 개인은 무엇을 준비할 것인가?">
+        <div class="cover-ambient"></div>
+        <div class="chapter-grid">
+          <div>
+            <div class="chapter-kicker reveal" style="--d:60ms">5장 &nbsp;·&nbsp; 개인의 준비</div>
+            <h2 class="chapter-title reveal" style="--d:140ms">
+              개인은 무엇을<br />준비할 것인가?
+            </h2>
+            <div class="chapter-divider-line reveal" style="--d:220ms"></div>
+            <div class="reveal" style="--d:280ms">
+              <span class="chapter-hyp-label">가설</span>
+              <p class="chapter-hyp-text">
+                일은 Skill로 회사에 넘기고, 나만의 Create로 깊이를 쌓아,<br />
+                기여를 나누는 구조로 회사와 다시 만난다
+              </p>
+            </div>
+          </div>
+          <div class="chapter-compass reveal-scale" style="--d:180ms" data-compass="5"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 18 — 5-1 Personal Know-how & LG SkillHub
+           ================================================================= -->
+      <section class="slide" data-slide="18" data-theme="light" data-title="5-1. 내 노하우부터 쌓는다 — 연결은 빌리고, Skill은 쌓는다">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>5-1. 내 노하우부터 쌓는다 — 연결은 빌리고, Skill은 쌓는다</span>
+            </div>
+            <h2 class="slide-headline">
+              메일 · 채팅 · 화상회의 · 녹음 · 파일이 이미 AI에 연결돼 연결하고 실행하는 일은 누구나 빌려 쓰게 됐고,<br />
+              <span class="em">그 위에 내 판단 기준을 Skill로 적고, 고친 이유를 남기는 사람만 노하우가 쌓임</span>
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s18-top-legend">
+              <span>HOW &nbsp;·&nbsp; 개인이 오늘 해 볼 수 있는 4단계 — 예: 해외 AI 파트너사 A사와의 계약서 작성</span>
+              <div style="display:flex;gap:10px">
+                <span class="pill pill--borrow">빌림 · 누구나 · 곧 평균</span>
+                <span class="pill pill--accent">쌓음 · 나만 · 쓸수록 커짐</span>
+              </div>
+            </div>
+
+            <div class="s18-steps">
+              <!-- Step 1 -->
+              <div class="pstep-card reveal" style="--d:80ms">
+                <div class="pstep-head">
+                  <div class="pstep-title">① 연결한다</div>
+                  <span class="pill pill--borrow">빌림</span>
+                </div>
+                <div class="pstep-lead">메일 · 회의 · 녹음 · 파일이 연결됨</div>
+                <div class="pstep-desc">업무 AI가 내 권한 안에서 일의 기록을 함께 읽음 — 별도 개발 없이</div>
+                <div class="pstep-demo">
+                  <div class="app-chip">Outlook <span>상대사 메일</span></div>
+                  <div class="app-chip">Teams <span>법무 · 연구소 채팅</span></div>
+                  <div class="app-chip">Teams <span>화상회의 녹화</span></div>
+                  <div class="app-chip">협의 녹음 <span>→ 녹취록</span></div>
+                  <div class="app-chip">OneDrive <span>LOI · 계약 초안</span></div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="pstep-card reveal" style="--d:140ms">
+                <div class="pstep-head">
+                  <div class="pstep-title">② 맡긴다</div>
+                  <span class="pill pill--borrow">빌림</span>
+                </div>
+                <div class="pstep-lead">일이 들어오면 저절로 돈다</div>
+                <div class="pstep-desc">보낸 사람 · 키워드 · @멘션을 조건으로 작업이 실행 — 보내기 전엔 내가 승인</div>
+                <div class="pstep-demo">
+                  <div class="trigger-box"><strong>조건</strong>A사 수정본 메일 도착</div>
+                  <div style="text-align:center;color:var(--ink-muted);font-size:12px">↓</div>
+                  <div class="trigger-box"><strong>실행</strong>LOI · 화상회의 녹취와 대조해 쟁점표 · 회신 초안 작성</div>
+                  <div style="text-align:center;color:var(--ink-muted);font-size:12px">↓</div>
+                  <div class="trigger-box" style="border-color:var(--accent-tint);background:#fbf9ff"><strong style="background:var(--accent)">승인</strong>내가 확인 후 법무 · 상대사에</div>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="pstep-card is-build reveal" style="--d:200ms">
+                <div class="pstep-head">
+                  <div class="pstep-title">③ 적는다</div>
+                  <span class="pill pill--accent">쌓음</span>
+                </div>
+                <div class="pstep-lead">내 판단 기준을 Skill 한 장으로</div>
+                <div class="pstep-desc">OneDrive 폴더에 SKILL.md로 말하듯 적으면 다음부터 AI가 그 기준대로 일함</div>
+                <div class="skill-md-card">
+                  <div class="skill-md-path">OneDrive › skills › 파트너계약 / SKILL.md</div>
+                  <div style="color:#c4b5f5;font-weight:700"># 해외 파트너 계약 — 내 기준</div>
+                  <div>· 배경 IP는 각자, 공동 개발분만 공동 소유</div>
+                  <div>· 데이터 조항은 DPA와 충돌부터 확인</div>
+                  <div>· 단계(Phase)별 범위 · 비용은 따로 적기</div>
+                  <div class="skill-md-new">+ 책임 · 면책 조항은 법무 검토 필수</div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="pstep-card is-build reveal" style="--d:260ms">
+                <div class="pstep-head">
+                  <div class="pstep-title">④ 남긴다</div>
+                  <span class="pill pill--accent">쌓음</span>
+                </div>
+                <div class="pstep-lead">고친 이유를 Skill에 한 줄 더</div>
+                <div class="pstep-desc">AI 초안을 고칠 때마다 왜 고쳤는지를 Skill에 추가 — 내 기준이 두꺼워짐</div>
+                <div class="pstep-demo">
+                  <div class="diff-card del"><b>AI 초안</b> 상대 수정 조항 그대로 수용</div>
+                  <div class="diff-card add"><b>내 수정</b> 책임 한도는 법무 확인 후 회신</div>
+                  <div class="diff-card save">+ Skill에 한 줄<br />책임 · 면책 조항은 법무 검토 필수</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align:center;font-size:12.5px;font-weight:700;color:var(--accent-deep)">
+              ↺ 고친 기준이 다음 실행부터 반영 — 같은 도구를 써도 결과가 나만의 것이 됨
+            </div>
+
+            <!-- LG SkillHub Bar -->
+            <div class="skillhub-bar reveal" style="--d:340ms">
+              <div>
+                <div style="font-size:11.5px;color:var(--accent-on-dark);font-weight:700">회사 단위로 모으면</div>
+                <div style="font-size:19px;font-weight:800;margin:2px 0">LG전자 SkillHub</div>
+                <div style="font-size:11.5px;color:var(--ink-dark-muted)">가동 중 · ’26.11.30</div>
+              </div>
+              <div style="font-size:13px;line-height:1.5;color:#e0e2f0">
+                개인이 적은 Skill을 전사 도서관에 모으면 다른 사람이 검색해 그대로 다시 씀<br />
+                <span style="color:var(--accent-on-dark);font-weight:700">Skill은 회사의 자산 · 작성자 이름과 기여는 내 경력으로 남음</span>
+              </div>
+              <div class="sh-stat">
+                <div class="sh-num" data-count="889" data-suffix="개">889개</div>
+                <div class="sh-lbl">활성 Skill</div>
+              </div>
+              <div class="sh-stat">
+                <div class="sh-num" data-count="2039" data-suffix="회">2,039회</div>
+                <div class="sh-lbl">누적 활용</div>
+              </div>
+              <div class="sh-stat">
+                <div class="sh-num" data-count="24468" data-suffix="시간">24,468시간</div>
+                <div class="sh-lbl">누적 절감</div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">18 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 19 — 5-2 Beyond Time Constraints
+           ================================================================= -->
+      <section class="slide" data-slide="19" data-theme="light" data-title="5-2. 시간의 제약을 벗어나 — 더 넓게, 더 깊게 일한다">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>5-2. 시간의 제약을 벗어나 — 더 넓게, 더 깊게 일한다</span>
+            </div>
+            <h2 class="slide-headline">
+              AI가 내 Skill을 대신 실행하면 시간에 갇혀 있던 일의 범위가 풀려 <span class="em">전문 분야 밖의 일까지 넓게 맡고</span>,<br />
+              아낀 시간을 더 깊은 판단과 고객에 쓰는 사람이 노하우를 더 쌓음
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s19-cols">
+              <!-- Col 1 -->
+              <div class="s19-card reveal" style="--d:80ms">
+                <div class="section-bar neutral">① 시간이 가두던 일이 풀림</div>
+                <div style="font-size:13px;color:var(--ink-secondary);background:var(--bg-muted);padding:9px 12px;border-radius:7px;line-height:1.45">
+                  <b>전</b> 하루가 반복 업무로 차서 내 직무 안에서, 얕게만 일함
+                </div>
+                <div style="font-size:12px;font-weight:700;color:var(--accent)">SkillHub — 내 노하우를 AI가 대신 실행</div>
+
+                <div class="time-bar-item">
+                  <div class="tb-head"><span>선적계획 확정</span><span class="arrow-val">1.5일 → 0.5일</span></div>
+                  <div class="tb-bars"><div class="tb-before"></div><div class="tb-after" style="--w:33%"></div></div>
+                </div>
+                <div class="time-bar-item">
+                  <div class="tb-head"><span>광고 카피 검수</span><span class="arrow-val">27일 → 3일</span></div>
+                  <div class="tb-bars"><div class="tb-before"></div><div class="tb-after" style="--w:11%"></div></div>
+                </div>
+                <div class="time-bar-item">
+                  <div class="tb-head"><span>BSP 요구사항 리뷰</span><span class="arrow-val">30시간 → 10분</span></div>
+                  <div class="tb-bars"><div class="tb-before"></div><div class="tb-after" style="--w:3%"></div></div>
+                </div>
+
+                <div class="s6-card-foot" style="margin-top:auto">889개 Skill · 누적 24,468시간 절감 (5-1)</div>
+              </div>
+
+              <!-- Col 2 -->
+              <div class="s19-card reveal" style="--d:160ms">
+                <div class="section-bar">② 넓게 — 전문 분야 밖으로</div>
+                <div>
+                  <div class="s6-big-num accent">27%</div>
+                  <div class="s6-sub" style="margin-top:4px"><b>AI와 한 일 중 AI가 없었다면 하지 않았을 일</b><br />시간 대비 수지가 안 맞아 미뤄 둔 탐색 · 도구 만들기</div>
+                </div>
+                <div class="interp-box" style="background:var(--bg-subtle)">
+                  <h4>모두가 더 ‘풀스택’이 됨</h4>
+                  <p>평소 전문 분야 밖의 일도 해냄 —<br /><i>“전에는 손대기 겁나던 영역도 맡게 됐다”</i></p>
+                </div>
+                <div class="interp-box" style="background:#fbf9ff;border-color:var(--accent-tint);margin-top:auto">
+                  <h4 style="color:var(--accent-deep)">분업의 되감기</h4>
+                  <p>일을 쪼개 나누던 방식에서 처음부터 끝까지 맡는 사람이 돌아옴</p>
+                  <p style="font-weight:800;color:var(--accent)">일하는 단위: 조직 → 업무</p>
+                </div>
+              </div>
+
+              <!-- Col 3 -->
+              <div class="s19-card reveal" style="--d:240ms">
+                <div class="section-bar">③ 깊게 — 판단과 고객으로</div>
+                <div style="background:var(--accent-soft);border-radius:10px;padding:15px 16px;font-size:17px;font-weight:800;line-height:1.42;color:var(--accent-deep)">
+                  아낀 시간을 ‘더 많이, 더 빨리’가 아니라<br />
+                  <span style="color:var(--accent)">더 깊게 판단하는 데</span> 다시 씀
+                </div>
+                <div class="interp-box" style="background:var(--bg-subtle)">
+                  <h4>AI를 부리는 높은 수준의 일로</h4>
+                  <p>엔지니어들은 AI 시스템을 관리하는 더 높은 수준의 일로 옮겨 간다고 답함</p>
+                </div>
+                <div class="interp-box" style="background:#fbf9ff;border-color:var(--accent-tint);margin-top:auto">
+                  <h4 style="color:var(--accent-deep)">평가의 기준이 바뀜</h4>
+                  <p>상사의 지시가 아니라 <b>진짜 고객과 연결된 성과</b>로 증명</p>
+                  <p style="font-weight:800;color:var(--accent)">깊게 판단한 결과가 다시 노하우로 쌓임</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Strip -->
+            <div class="action-strip reveal" style="--d:320ms">
+              <div>
+                <div style="font-size:11.5px;color:var(--accent-on-dark);font-weight:700">개인이 할 일</div>
+                <div style="font-size:16px;font-weight:800;line-height:1.35;margin-top:3px">넓고 깊게 일한 것을<br />내 것으로 남기기</div>
+              </div>
+              <div class="act-step">
+                <div class="act-num">01</div>
+                <div><h4>Skill로 쓰기</h4><p>반복 업무는 내 절차를 Skill로 써서 AI에게 맡김</p></div>
+              </div>
+              <div class="act-step">
+                <div class="act-num">02</div>
+                <div><h4>직접 끝까지 하기</h4><p>지시가 아니라 내 손으로 처음부터 끝까지</p></div>
+              </div>
+              <div class="act-step">
+                <div class="act-num">03</div>
+                <div><h4>발행하고 이름 걸기</h4><p>결과물을 공개하고 내가 기여한 것을 말함</p></div>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">19 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 20 — 5-3 Decision to Leave, Ready to Reconnect
+           ================================================================= -->
+      <section class="slide" data-slide="20" data-theme="light" data-title="5-3. 헤어질 결심, 다시 만날 준비">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>5-3. 헤어질 결심, 다시 만날 준비 — 일은 Skill로 넘기고, 나만의 Create로 다시 만난다</span>
+            </div>
+            <h2 class="slide-headline">
+              AI로 일이 Skill이 되면 노하우를 쥐고 자리를 지키던 옛 계약은 끝나므로,<br />
+              <span class="em">개인은 나만의 Create로 깊이를 쌓고, 회사는 그 기여를 나누는 구조로 다시 만나야 함</span>
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <div class="s20-cols">
+              <!-- Col 1 -->
+              <div class="s19-card reveal" style="--d:80ms">
+                <div class="section-bar neutral">① 헤어질 결심 — 인정한다</div>
+                <div style="font-size:14.5px;font-weight:800;line-height:1.45;color:var(--ink-primary)">
+                  헤어지는 것은 사람이 아니라<br />노하우를 쥐고 자리를 지키던 옛 계약
+                </div>
+                <div class="leak-row">
+                  <span class="leak-who">회사</span>
+                  <span class="leak-desc">일과 판단 기준을 Skill로 보관 — 사람이 바뀌어도 일은 돈다 (5-1)</span>
+                </div>
+                <div class="leak-row">
+                  <span class="leak-who">개인</span>
+                  <span class="leak-desc">R&amp;R 평가와 연봉에 묶인 관계 — 내 노하우가 자리를 지켜 주던 시대의 끝</span>
+                </div>
+                <div style="margin-top:auto;background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:9px;padding:12px 14px">
+                  <div style="font-size:11px;font-weight:800;color:var(--accent);margin-bottom:3px">그래서 먼저 할 일</div>
+                  <div style="font-size:14px;font-weight:800;color:var(--accent-deep)">나의 일은 Skill로 회사에 넘긴다</div>
+                  <div style="font-size:12px;color:var(--ink-secondary);margin-top:2px">작성자 이름과 기여 기록은 내게 남김</div>
+                </div>
+              </div>
+
+              <!-- Col 2 -->
+              <div class="s19-card reveal" style="--d:160ms">
+                <div class="section-bar">② 다시 만날 준비 — 혼자서도 만들 수 있다</div>
+                <div style="display:grid;grid-template-columns:1fr 22px 1.15fr;align-items:center;gap:6px">
+                  <div style="background:var(--bg-muted);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.4">
+                    <b style="color:var(--ink-muted)">그때 · 스마트폰 카메라</b><br />누구나 사진작가가 됨 (인스타그램)
+                  </div>
+                  <div style="text-align:center;color:var(--accent);font-weight:800">→</div>
+                  <div style="background:var(--accent-soft);border:1px solid var(--accent-tint);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.4">
+                    <b style="color:var(--accent-deep)">지금 · AI</b><br />혼자서 만들고, 개발하고, 사업까지
+                  </div>
+                </div>
+
+                <div style="font-size:12px;font-weight:700;color:var(--ink-muted)">AI로 혼자서 할 수 있게 된 일</div>
+                <div class="solo-grid">
+                  <div class="solo-chip"><strong>음악 · 영상</strong><span>말로 작곡하고 편집</span></div>
+                  <div class="solo-chip"><strong>앱 개발</strong><span>설명하면 코드가 나옴</span></div>
+                  <div class="solo-chip"><strong>데이터 분석</strong><span>질문하면 분석 · 시각화</span></div>
+                  <div class="solo-chip"><strong>과학적 탐구</strong><span>문헌 · 가설 · 실험 설계</span></div>
+                  <div class="solo-chip"><strong>비즈니스 개발</strong><span>시장 조사 · 사업계획</span></div>
+                  <div class="solo-chip"><strong>디자인 · 문서</strong><span>브랜드 · 제안서 · 발표</span></div>
+                </div>
+
+                <div style="font-size:11.8px;color:var(--ink-secondary);background:var(--bg-subtle);padding:8px 11px;border-radius:7px;line-height:1.42">
+                  <b>근거</b> 미국 신규 스타트업 중 1인 창업 <b>23.7%(’19) → 36.3%(’25 상반기)</b> · Base44 — 1인 창업 6개월 만에 <b>$8,000만</b>에 매각
+                </div>
+
+                <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border-light)">
+                  <span style="font-size:12px;font-weight:800;color:var(--ink-primary)">내 영역에서 기술·비즈니스를 누구보다 깊게</span>
+                  <div style="display:flex;gap:5px;flex-shrink:0">
+                    <span class="pill pill--soft">값 · 돈을 내나</span>
+                    <span class="pill pill--soft">비공개</span>
+                    <span class="pill pill--soft">루프</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Col 3 -->
+              <div class="s19-card reveal" style="--d:240ms">
+                <div class="section-bar">③ 다시 만나는 구조 — 기여를 나눈다</div>
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:var(--ink-primary)">이미 있는 것 — 직무발명 보상</div>
+                  <div style="font-size:11.8px;color:var(--ink-muted);margin-top:2px;line-height:1.4">발명진흥법 15조: 권리는 회사가 갖고, 발명자는 정당한 보상을 받음</div>
+                </div>
+
+                <div class="val-cards">
+                  <div class="val-card" style="background:#fbf9ff;border-color:var(--accent-tint)">
+                    <div style="font-size:11px;font-weight:700;color:var(--ink-muted)">LG전자 IP 수익</div>
+                    <div class="val-num">연 3천억+</div>
+                  </div>
+                  <div class="val-card" style="background:#fbf9ff;border-color:var(--accent-tint)">
+                    <div style="font-size:11px;font-weight:700;color:var(--ink-muted)">매해 특허 보상 구성원</div>
+                    <div class="val-num">억 단위</div>
+                  </div>
+                </div>
+
+                <div style="font-size:12.5px;font-weight:800;color:var(--accent-deep);margin-top:2px">넓히자 — Skill · Create 기여 공유 (팀 제안)</div>
+                <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--ink-secondary);line-height:1.4">
+                  <div><b style="color:var(--ink-primary)">· 활용 실적 보상</b><br />내 Skill이 쓰인 횟수 · 아낀 시간만큼</div>
+                  <div><b style="color:var(--ink-primary)">· 수익 배분 · 지분</b><br />Create가 사업이 되면 수익 · 사내 창업 지분</div>
+                  <div><b style="color:var(--ink-primary)">· 기준은 처음부터 합의</b><br />사후 분쟁 대신 보상 규정을 미리 문서로</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contract Equation -->
+            <div class="contract-eq reveal" style="--d:320ms">
+              <div>
+                <div style="font-size:15px;font-weight:800">다시 만나는 계약</div>
+                <div style="font-size:12px;color:var(--accent-on-dark)">오래 함께 가는 구조</div>
+              </div>
+              <div class="eq-box">
+                <strong>R&amp;R 평가 → 연봉</strong>
+                <span>기본 역할과 실행</span>
+              </div>
+              <div class="eq-op">+</div>
+              <div class="eq-box">
+                <strong>Create 기여 → 보상 · 지분</strong>
+                <span>Skill 활용 · 사내 창업</span>
+              </div>
+              <div class="eq-op">=</div>
+              <div class="eq-box result">
+                <strong>장기 공존</strong>
+                <span>회사도 개인도 노하우가 쌓임</span>
+              </div>
+            </div>
+          </div>
+          <span class="slide-footer-meta">20 / 22</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 21 — Infinite Scrolling Question Wall + Quote Card
+           ================================================================= -->
+      <section class="slide slide--wall" data-slide="21" data-theme="wall" data-steps="2" data-title="질문의 벽 — 비야케 잉엘스">
+        <div class="qwall-wrap" id="questionWall">
+          <div class="qwall-fade-top"></div>
+          <div class="qwall-fade-bot"></div>
+          <!-- 3 columns populated dynamically via app.js for clean seamless looping -->
+          <div class="q-col"><div class="q-track" id="qCol1" style="--dur:46s"></div></div>
+          <div class="q-col"><div class="q-track" id="qCol2" style="--dur:52s"></div></div>
+          <div class="q-col"><div class="q-track" id="qCol3" style="--dur:42s"></div></div>
+
+          <div class="qwall-quote-overlay" id="quoteOverlay">
+            <div class="quote-card">
+              <blockquote>“You are where your questions take you.”</blockquote>
+              <cite>비야케 잉엘스 (건축가)</cite>
+            </div>
+          </div>
+
+          <button class="qwall-prompt" id="toggleQuoteBtn" type="button">클릭 또는 Space 키로 인용구 보기</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 22 — Closing Finale
+           ================================================================= -->
+      <section class="slide slide--dark" data-slide="22" data-theme="dark" data-title="마무리 — 지능은 빌리고, 노하우는 쌓고, 미래는 묻는다">
+        <div class="finale-wrap">
+          <div class="finale-glow"></div>
+          <div class="finale-lines">
+            <div class="finale-line reveal" style="--d:100ms">지능은 빌리고,</div>
+            <div class="finale-line reveal" style="--d:280ms">노하우는 쌓고,</div>
+            <div class="finale-line accent reveal" style="--d:460ms">미래는 묻는다</div>
+          </div>
+          <div class="finale-sub reveal" style="--d:660ms">KAIST AIC 50기 &nbsp;·&nbsp; IBE 2반 1팀</div>
+          <button class="finale-replay reveal" id="replayBtn" style="--d:820ms" type="button">↺ 처음부터 다시 보기</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Presenter HUD -->
+  <nav class="hud-bar" aria-label="프레젠테이션 컨트롤">
+    <button class="hud-btn" id="prevBtn" title="이전 (←)" type="button">←</button>
+    <span class="hud-counter" id="slideCounter">01 / 22</span>
+    <button class="hud-btn" id="nextBtn" title="다음 (→ / Space)" type="button">→</button>
+    <span class="hud-sep"></span>
+    <button class="hud-btn" id="overviewBtn" title="전체 목차 (G)" type="button">목차</button>
+    <button class="hud-btn" id="notesBtn" title="발표 노트 · 타이머 (N)" type="button">노트</button>
+    <button class="hud-btn" id="fsBtn" title="전체화면 (F)" type="button">전체화면</button>
+  </nav>
+
+  <!-- Presenter Notes & Timer Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="발표자 노트">
+    <div class="notes-head">
+      <span>발표자 노트 &amp; Q&amp;A 대비</span>
+      <div class="notes-timer">
+        <span id="timerDisplay">00:00 / 13:10</span>
+        <button class="hud-btn" id="timerToggleBtn" style="height:24px;padding:0 8px;font-size:11px" type="button">시작</button>
+        <button class="hud-btn" id="timerResetBtn" style="height:24px;padding:0 6px;font-size:11px" type="button">↺</button>
+      </div>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="overviewModal" aria-label="전체 슬라이드 목차">
+    <div class="overview-head">
+      <h2>전체 슬라이드 목차 (22장)</h2>
+      <button class="hud-btn" id="closeOverviewBtn" type="button">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
