@@ -18,11 +18,13 @@
 
   const slides = Array.from(document.querySelectorAll('.slide'));
   const totalSlides = slides.length;
+  const stageViewport = document.getElementById('stageViewport');
   const deckShell = document.getElementById('deckShell');
   const progressFill = document.getElementById('progressFill');
   const slideCounter = document.getElementById('slideCounter');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
+  const spotModeBtn = document.getElementById('spotModeBtn');
   const overviewBtn = document.getElementById('overviewBtn');
   const notesBtn = document.getElementById('notesBtn');
   const fsBtn = document.getElementById('fsBtn');
@@ -36,6 +38,8 @@
   let currentIdx = 0; // 0-based
   let s12Stage = 0;   // 0, 1, 2
   let s21QuoteOpen = false;
+  let spotlightMode = true; // Sequential center-highlight -> dock mode (default ON)
+  let currentSpotStep = 0;  // 1..N = spotlighting item k, N+1 = all docked full view
 
   /* ------------------------------------------------------------------------
      Complete Presenter Notes Extracted from IBE_2-1_발표자료.pptx
@@ -439,17 +443,222 @@
   });
 
   /* ------------------------------------------------------------------------
+     Sequential Center-Spotlight -> Smooth Dock FLIP Engine
+     (Applies to all content slides with [data-spot]; excludes dividers/cover)
+     ------------------------------------------------------------------------ */
+  function getSpotItems(slide) {
+    return Array.from(slide.querySelectorAll('[data-spot]'))
+      .sort((a, b) => parseInt(a.dataset.spot, 10) - parseInt(b.dataset.spot, 10));
+  }
+
+  // Inject backdrop & step indicator pill into every spotlight-capable content slide
+  slides.forEach(slide => {
+    const items = getSpotItems(slide);
+    if (!items.length) return;
+    const inner = slide.querySelector('.slide-inner');
+    if (!inner) return;
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'spot-backdrop';
+    backdrop.title = '클릭하여 현재 항목을 제자리에 배치하고 다음 단계로 이동';
+    backdrop.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextAction(false);
+    });
+    inner.appendChild(backdrop);
+
+    const pill = document.createElement('div');
+    pill.className = 'spot-step-pill';
+    pill.innerHTML = '<span class="dot"></span><span class="txt"></span>';
+    inner.appendChild(pill);
+
+    items.forEach((el, idx) => {
+      el.addEventListener('click', (e) => {
+        if (!spotlightMode || !slide.classList.contains('is-active')) return;
+        // Let interactive links/buttons inside a spotlighted card still behave normally
+        if (e.target.closest('button, a')) return;
+        e.stopPropagation();
+        if (el.classList.contains('spot-active')) {
+          nextAction(false);
+        } else if (el.classList.contains('spot-docked')) {
+          // Allow clicking any docked card to re-highlight it in center (great for Q&A)
+          applySpotStep(slide, idx + 1, { fromDocked: true });
+        }
+      });
+    });
+  });
+
+  function computeSpotGeometry(slide, items) {
+    const slideRect = slide.getBoundingClientRect();
+    if (!slideRect.width) return;
+    const effScale = slideRect.width / STAGE_W;
+
+    const header = slide.querySelector('.slide-header');
+    const headerBottom = header
+      ? (header.getBoundingClientRect().bottom - slideRect.top) / effScale
+      : 120;
+
+    const topBound = headerBottom + 12;
+    const bottomBound = 794; // Clear above floating HUD (starts at ~808 in stage coords)
+    const targetCX = STAGE_W / 2;
+    const targetCY = (topBound + bottomBound) / 2;
+    const maxW = 1360;
+    const maxH = Math.max(300, bottomBound - topBound - 12);
+
+    // Measure untransformed natural boxes synchronously (override stylesheet !important cleanly)
+    items.forEach(el => {
+      el.style.setProperty('transition', 'none', 'important');
+      el.style.setProperty('transform', 'none', 'important');
+      const r = el.getBoundingClientRect();
+      el.style.removeProperty('transform');
+      el.style.removeProperty('transition');
+
+      const x = (r.left - slideRect.left) / effScale;
+      const y = (r.top - slideRect.top) / effScale;
+      const w = r.width / effScale;
+      const h = r.height / effScale;
+      if (w < 4 || h < 4) return;
+
+      const padMargin = el.classList.contains('spot-surface') ? 32 : 8;
+      const fitW = (maxW - padMargin) / w;
+      const fitH = (maxH - padMargin) / h;
+      const scale = Math.max(1.0, Math.min(1.48, fitW, fitH));
+
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const dx = targetCX - cx;
+      const dy = targetCY - cy;
+
+      el.style.setProperty('--spot-tx', `${dx.toFixed(1)}px`);
+      el.style.setProperty('--spot-ty', `${dy.toFixed(1)}px`);
+      el.style.setProperty('--spot-scale', scale.toFixed(3));
+    });
+  }
+
+  function clearSpotClasses(slide) {
+    slide.classList.remove('spot-enabled', 'has-spot-active');
+    getSpotItems(slide).forEach(el => {
+      el.classList.remove('spot-pending', 'spot-pre-enter', 'spot-active', 'spot-docked', 'spot-docking');
+    });
+  }
+
+  function applySpotStep(slide, step, { immediate = false, fromDocked = false } = {}) {
+    const items = getSpotItems(slide);
+    if (!items.length || !spotlightMode) {
+      clearSpotClasses(slide);
+      currentSpotStep = 0;
+      updateCounter();
+      return;
+    }
+
+    const total = items.length;
+    const clampedStep = Math.max(1, Math.min(total + 1, step));
+    currentSpotStep = clampedStep;
+
+    slide.classList.add('spot-enabled');
+    const isHighlighting = clampedStep <= total;
+    slide.classList.toggle('has-spot-active', isHighlighting);
+
+    const pillTxt = slide.querySelector('.spot-step-pill .txt');
+    if (pillTxt && isHighlighting) {
+      pillTxt.textContent = `단계 ${clampedStep} / ${total} · 클릭 또는 Space로 제자리 배치`;
+    }
+
+    // Recompute exact center-to-slot geometry before moving
+    computeSpotGeometry(slide, items);
+
+    items.forEach((el, idx) => {
+      const order = idx + 1;
+      const wasActive = el.classList.contains('spot-active');
+      const wasPending = el.classList.contains('spot-pending') || (!wasActive && !el.classList.contains('spot-docked'));
+
+      el.classList.remove('spot-pending', 'spot-pre-enter', 'spot-active', 'spot-docked');
+
+      if (order < clampedStep) {
+        // Docked cleanly in its natural slot
+        el.classList.add('spot-docked');
+        if (wasActive && !immediate) {
+          el.classList.add('spot-docking');
+          clearTimeout(el._dockTimer);
+          el._dockTimer = setTimeout(() => el.classList.remove('spot-docking'), 660);
+        }
+      } else if (order === clampedStep) {
+        // Highlighted large in center
+        if (wasPending && !fromDocked && !immediate) {
+          // Bloom smoothly right at the center rather than flying from an invisible slot
+          el.classList.add('spot-pre-enter');
+          void el.offsetWidth;
+          requestAnimationFrame(() => {
+            if (currentSpotStep === order && slide.classList.contains('is-active')) {
+              el.classList.remove('spot-pre-enter');
+              el.classList.add('spot-active');
+            }
+          });
+        } else {
+          el.classList.add('spot-active');
+        }
+      } else {
+        // Pending future step
+        el.classList.add('spot-pending');
+      }
+    });
+
+    // Trigger SkillHub live counter animation right when Step 5 spotlights on Slide 18
+    if (parseInt(slide.dataset.slide, 10) === 18 && clampedStep === 5) {
+      animateSkillHubCounters();
+    }
+
+    updateCounter();
+  }
+
+  function toggleSpotlightMode(force) {
+    spotlightMode = typeof force === 'boolean' ? force : !spotlightMode;
+    spotModeBtn?.classList.toggle('is-active', spotlightMode);
+    const activeSlide = slides[currentIdx];
+    const items = getSpotItems(activeSlide);
+    if (!spotlightMode) {
+      slides.forEach(clearSpotClasses);
+      currentSpotStep = 0;
+      if (currentIdx + 1 === 18) animateSkillHubCounters();
+      updateCounter();
+    } else if (items.length) {
+      applySpotStep(activeSlide, 1, { immediate: false });
+    }
+  }
+
+  spotModeBtn?.addEventListener('click', () => toggleSpotlightMode());
+
+  // Keep spotlight geometry accurate on window resize
+  window.addEventListener('resize', () => {
+    const activeSlide = slides[currentIdx];
+    if (spotlightMode && activeSlide && activeSlide.classList.contains('has-spot-active')) {
+      const items = getSpotItems(activeSlide);
+      if (items.length) computeSpotGeometry(activeSlide, items);
+    }
+  });
+
+  /* ------------------------------------------------------------------------
      Core Navigation Engine
      ------------------------------------------------------------------------ */
   function updateCounter() {
     const slideNum = currentIdx + 1;
+    const activeSlide = slides[currentIdx];
+    const spotItems = activeSlide ? getSpotItems(activeSlide) : [];
     let extra = '';
-    if (slideNum === 12) extra = ` · ${s12Stage + 1}/3`;
-    if (slideNum === 21) extra = ` · ${s21QuoteOpen ? 2 : 1}/2`;
+
+    if (slideNum === 12) {
+      extra = ` · ${s12Stage + 1}/3`;
+    } else if (slideNum === 21) {
+      extra = ` · ${s21QuoteOpen ? 2 : 1}/2`;
+    } else if (spotlightMode && spotItems.length) {
+      extra = currentSpotStep <= spotItems.length
+        ? ` · ${currentSpotStep}/${spotItems.length}`
+        : ' · 전체';
+    }
     slideCounter.textContent = `${String(slideNum).padStart(2, '0')} / ${totalSlides}${extra}`;
   }
 
-  function goToSlide(targetIdx, { resetSteps = true } = {}) {
+  function goToSlide(targetIdx, { resetSteps = true, startFull = false } = {}) {
     const clamped = Math.max(0, Math.min(totalSlides - 1, targetIdx));
     currentIdx = clamped;
 
@@ -457,6 +666,7 @@
       s.classList.remove('is-active', 'is-prev');
       if (i < currentIdx) s.classList.add('is-prev');
       if (i === currentIdx) s.classList.add('is-active');
+      if (i !== currentIdx) clearSpotClasses(s);
     });
 
     const activeSlide = slides[currentIdx];
@@ -480,18 +690,33 @@
     if (slideNum === 12 && resetSteps) {
       setSlide12Stage(0);
     }
-    if (slideNum === 18) {
-      animateSkillHubCounters();
-    }
     if (slideNum === 21 && resetSteps) {
       setSlide21Quote(false);
+    }
+
+    // Spotlight sequential highlight initialization on content slides
+    const spotItems = getSpotItems(activeSlide);
+    if (spotlightMode && spotItems.length) {
+      const startStep = startFull ? spotItems.length + 1 : 1;
+      applySpotStep(activeSlide, startStep, { immediate: startFull });
+    } else {
+      currentSpotStep = 0;
+      if (slideNum === 18) animateSkillHubCounters();
     }
     updateCounter();
   }
 
   function nextAction(skipSteps = false) {
     const slideNum = currentIdx + 1;
+    const activeSlide = slides[currentIdx];
+    const spotItems = getSpotItems(activeSlide);
+
     if (!skipSteps) {
+      // Sequential Center-Spotlight -> Dock steps on content slides
+      if (spotlightMode && spotItems.length && currentSpotStep <= spotItems.length) {
+        applySpotStep(activeSlide, currentSpotStep + 1);
+        return;
+      }
       // Slide 12 multi-step filter: 63 -> 18 -> 7 before moving to Slide 13
       if (slideNum === 12 && s12Stage < 2) {
         setSlide12Stage(s12Stage + 1);
@@ -512,7 +737,14 @@
 
   function prevAction(skipSteps = false) {
     const slideNum = currentIdx + 1;
+    const activeSlide = slides[currentIdx];
+    const spotItems = getSpotItems(activeSlide);
+
     if (!skipSteps) {
+      if (spotlightMode && spotItems.length && currentSpotStep > 1) {
+        applySpotStep(activeSlide, currentSpotStep - 1, { fromDocked: true });
+        return;
+      }
       if (slideNum === 12 && s12Stage > 0) {
         setSlide12Stage(s12Stage - 1);
         updateCounter();
@@ -525,7 +757,7 @@
       }
     }
     if (currentIdx > 0) {
-      goToSlide(currentIdx - 1);
+      goToSlide(currentIdx - 1, { startFull: !skipSteps });
     }
   }
 
@@ -593,6 +825,10 @@
       case 'End':
         e.preventDefault();
         goToSlide(totalSlides - 1);
+        break;
+      case 's':
+      case 'S':
+        toggleSpotlightMode();
         break;
       case 'n':
       case 'N':

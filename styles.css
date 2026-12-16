@@ -164,7 +164,7 @@ html, body {
 
 .slide.is-active .reveal {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 .slide .reveal-scale {
@@ -176,7 +176,7 @@ html, body {
 
 .slide.is-active .reveal-scale {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 
 /* ==========================================================================
@@ -3633,10 +3633,192 @@ html, body {
   line-height: 1.38;
 }
 
+/* ==========================================================================
+   Sequential Center-Spotlight -> Smooth Dock FLIP Choreography
+   ========================================================================== */
+
+.spot-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.s3-stairs-wrap {
+  flex: 1;
+}
+
+.slide.spot-enabled .slide-header {
+  position: relative;
+  z-index: 28;
+}
+
+.spot-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: rgba(244, 245, 250, 0.8);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ease-out);
+}
+
+.slide.spot-enabled.has-spot-active .spot-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Liberate any ancestor container holding an active or docking spotlight */
+.slide.spot-enabled .slide-body:has(.spot-active),
+.slide.spot-enabled .slide-body:has(.spot-docking) {
+  position: relative;
+  z-index: 30;
+}
+
+.slide.spot-enabled .slide-body *:has(> .spot-active),
+.slide.spot-enabled .slide-body *:has(.spot-active) {
+  z-index: 36 !important;
+  transform: none !important;
+}
+
+.slide.spot-enabled [data-spot].reveal {
+  transition-delay: 0ms !important;
+}
+
+/* State 1: Not yet shown — invisible in exact home slot for accurate measurement */
+.slide.spot-enabled [data-spot].spot-pending {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* State 2: Pre-enter — positioned at center slightly scaled down before bloom */
+.slide.spot-enabled [data-spot].spot-pre-enter {
+  opacity: 0 !important;
+  position: relative;
+  z-index: 42 !important;
+  transform: translate3d(var(--spot-tx, 0px), var(--spot-ty, 0px), 0) scale(calc(var(--spot-scale, 1.2) * 0.9)) !important;
+  transition: none !important;
+}
+
+/* State 3: Active Center Spotlight — magnified & highlighted at slide center */
+.slide.spot-enabled [data-spot].spot-active {
+  opacity: 1 !important;
+  position: relative;
+  z-index: 42 !important;
+  transform: translate3d(var(--spot-tx, 0px), var(--spot-ty, 0px), 0) scale(var(--spot-scale, 1.2)) !important;
+  border-radius: 14px;
+  box-shadow: 0 32px 84px rgba(20, 21, 31, 0.28), 0 0 0 2.5px var(--accent) !important;
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s var(--ease-out),
+    box-shadow 0.42s var(--ease-out) !important;
+  cursor: pointer;
+}
+
+/* Give transparent structural wrappers a crisp white matte frame during spotlight (zero layout shift!) */
+.slide.spot-enabled [data-spot].spot-surface.spot-active {
+  background: #ffffff !important;
+  box-shadow:
+    0 0 0 12px #ffffff,
+    0 0 0 14.5px var(--accent),
+    0 34px 88px rgba(20, 21, 31, 0.28) !important;
+}
+
+/* State 4: Docked — smoothly flies back into its exact home position on the slide */
+.slide.spot-enabled [data-spot].spot-docked {
+  opacity: 1 !important;
+  position: relative;
+  z-index: 20;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    background-color 0.45s var(--ease-out) !important;
+  cursor: pointer;
+}
+
+/* Stay visibly elevated while gliding home so the dock flight is unmistakable */
+.slide.spot-enabled [data-spot].spot-docking {
+  z-index: 34 !important;
+}
+
+.slide.spot-enabled.has-spot-active [data-spot].spot-docked:not(.spot-docking),
+.slide.spot-enabled.has-spot-active .slide-body > :not([data-spot]):not(:has(.spot-active)):not(:has(.spot-docking)),
+.slide.spot-enabled.has-spot-active .s10-right-col > .section-bar,
+.slide.spot-enabled.has-spot-active .s3-now-label,
+.slide.spot-enabled.has-spot-active .rg-row-labels,
+.slide.spot-enabled.has-spot-active .s18-top-legend {
+  opacity: 0.16 !important;
+  filter: blur(2px);
+  transition: opacity 0.38s var(--ease-out), filter 0.38s var(--ease-out);
+}
+
+.slide.spot-enabled [data-spot].spot-docked:hover {
+  opacity: 0.85 !important;
+  filter: none;
+  box-shadow: 0 8px 24px rgba(110, 53, 200, 0.16);
+}
+
+/* Keep animated chart bars paused inside pending cards until they enter center spotlight */
+.slide.spot-enabled .spot-pending .stair-bar {
+  transform: scaleY(0) !important;
+  transition: none !important;
+}
+.slide.spot-enabled .spot-pending .hbar-fill,
+.slide.spot-enabled .spot-pending .tb-after {
+  width: 0 !important;
+  transition: none !important;
+}
+.slide.spot-enabled .spot-pending .div-bar-up,
+.slide.spot-enabled .spot-pending .div-bar-down,
+.slide.spot-enabled .spot-pending .vbar-rect {
+  height: 0 !important;
+  transition: none !important;
+}
+
+/* Subtle step progress badge in top-right of active spotlight slide */
+.spot-step-pill {
+  position: absolute;
+  right: 34px;
+  top: 16px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-tint);
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.slide.spot-enabled.has-spot-active .spot-step-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.spot-step-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 /* Print Fallback */
 @media print {
   html, body { overflow: visible; height: auto; }
-  .hud-bar, .top-progress, .notes-drawer, .overview-modal { display: none !important; }
+  .hud-bar, .top-progress, .notes-drawer, .overview-modal, .spot-backdrop, .spot-step-pill { display: none !important; }
   .deck-shell { display: block; height: auto; background: #fff; }
   .stage-viewport { transform: none !important; width: 100%; height: auto; }
   .slide {
@@ -3647,5 +3829,10 @@ html, body {
     width: 1440px;
     height: 810px;
     page-break-after: always;
+  }
+  .slide [data-spot] {
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
   }
 }
