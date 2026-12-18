@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LG그룹 연쇄 사이버 침해 분석 — 경과 · AI 원인 진단 · 구조적/조직적 대안 (2장)</title>
+  <meta name="description" content="IBE 발표자료 디자인 기반 LG그룹 연쇄 사이버 침해 경과 시뮬레이션 및 AI 기반 원인(직접·구조적·조직적)과 대안(구조적·조직적) 2장 동적 프레젠테이션" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181926'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c4b5f5' stroke-width='2.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%237d3ed5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" />
+  <style>
+/* ==========================================================================
+   LG그룹 사이버 침해 분석 & 재설계 (2장 요약 동적 프레젠테이션)
+   IBE 2-1 발표자료 디자인 시스템 계승 (#FFFFFF / #F6F6FA / #181926 / #6E35C8)
+   ========================================================================== */
+
+:root {
+  /* IBE Editorial Light Surface Tokens */
+  --bg-light: #ffffff;
+  --bg-subtle: #f6f6fa;
+  --bg-muted: #efeff5;
+  --border-light: #e4e4ee;
+  --border-strong: #cfcfe0;
+
+  /* Ink Tokens */
+  --ink-primary: #14151f;
+  --ink-secondary: #3f4152;
+  --ink-muted: #6e7085;
+  --ink-faint: #989ab0;
+
+  /* Dark Executive Bar Tokens */
+  --bg-dark: #181926;
+  --bg-dark-2: #222437;
+  --ink-dark-primary: #f8f9fc;
+  --ink-dark-secondary: #c5c8da;
+
+  /* IBE Royal Violet Accent + Semantic Risk / Solution Accents */
+  --accent: #6e35c8;
+  --accent-bright: #7d3ed5;
+  --accent-deep: #4e2296;
+  --accent-soft: #f2ecfc;
+  --accent-tint: #e2d5fa;
+  --accent-on-dark: #c4b5f5;
+
+  --risk: #be123c;
+  --risk-bright: #ef4444;
+  --risk-soft: #fff1f2;
+  --risk-border: #fecdd3;
+
+  --warn: #b45309;
+  --warn-bright: #f59e0b;
+  --warn-soft: #fffbeb;
+  --warn-border: #fde68a;
+
+  --teal: #0f766e;
+  --teal-bright: #10b981;
+  --teal-soft: #ecfdf5;
+  --teal-border: #a7f3d0;
+
+  /* Typography */
+  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 16:9 Stage */
+  --stage-w: 1440px;
+  --stage-h: 810px;
+  --stage-scale: 1;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: #f2f2f7;
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.deck-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f7;
+  overflow: hidden;
+}
+
+.stage-viewport {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform: scale(var(--stage-scale));
+  transform-origin: center center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Slide Frame & Transitions (IBE Exact Style)
+   ========================================================================== */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-light);
+  color: var(--ink-primary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(34px, 0, 0) scale(0.992);
+  transition: opacity 0.42s var(--ease-out), transform 0.48s var(--ease-out), visibility 0.42s;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  word-break: keep-all;
+}
+
+.slide.is-prev { transform: translate3d(-34px, 0, 0) scale(0.992); }
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 2;
+}
+
+.slide .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.48s var(--ease-out), transform 0.52s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.slide.is-active .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.slide-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 18px 36px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-header {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+
+.slide-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  margin-bottom: 5px;
+}
+
+.ch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.slide-headline {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--border-light);
+}
+
+.slide-headline .em { color: var(--accent); }
+.slide-headline .em-risk { color: var(--risk); }
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slide-footer-meta {
+  position: absolute;
+  right: 36px;
+  bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+/* Reusable IBE Badges & Bars */
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-subtle);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.section-bar.risk { border-left-color: var(--risk); }
+.section-bar.neutral { border-left-color: #474a5e; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill--accent { background: var(--accent); color: #ffffff; }
+.pill--soft { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--accent-tint); }
+.pill--risk { background: var(--risk-soft); color: var(--risk); border: 1px solid var(--risk-border); }
+.pill--warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+.pill--teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+.pill--dark { background: #2b2d3f; color: #ffffff; }
+
+.takeaway-bar {
+  padding: 10px 18px;
+  border-radius: 9px;
+  background: var(--bg-dark);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.takeaway-bar strong { color: var(--accent-on-dark); }
+
+/* ==========================================================================
+   SLIDE 1 — Cyberattack Progression Simulation + Affiliate Impact
+   ========================================================================== */
+
+.s1-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.46fr 0.94fr;
+  gap: 16px;
+}
+
+.s1-sim-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.sim-canvas-card {
+  flex: 1;
+  min-height: 0;
+  background: var(--bg-dark);
+  border: 1.5px solid #2b2e44;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.sim-ctrl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(196, 181, 245, 0.14);
+}
+
+.sim-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dark-secondary);
+}
+
+.ldot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.sim-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.sim-btn {
+  appearance: none;
+  border: 1px solid rgba(196, 181, 245, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f2f8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sim-btn:hover { background: rgba(125, 62, 213, 0.35); border-color: var(--accent-on-dark); }
+.sim-btn.is-active { background: var(--accent); border-color: var(--accent-on-dark); color: #ffffff; }
+
+/* 3D / 2D Isometric Stage inside Slide 1 */
+.iso-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  overflow: hidden;
+}
+
+.iso-world {
+  position: relative;
+  width: 760px;
+  height: 368px;
+  transform-style: preserve-3d;
+  transform: rotateX(40deg) rotateZ(-22deg) scale(0.92);
+  transition: transform 0.68s var(--ease-out);
+}
+
+.iso-world.view-flat {
+  transform: rotateX(0deg) rotateZ(0deg) scale(1);
+}
+
+.iso-world.view-flat .iso-layer,
+.iso-world.view-flat .snode,
+.iso-world.view-flat .iso-svg {
+  transform: translateZ(0px) !important;
+}
+
+.iso-layer {
+  position: absolute;
+  border-radius: 12px;
+  border: 1.5px solid rgba(196, 181, 245, 0.24);
+  background: rgba(30, 32, 52, 0.85);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.iso-layer-lbl {
+  position: absolute;
+  top: 7px;
+  left: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-on-dark);
+  letter-spacing: 0.03em;
+}
+
+.layer-ext {
+  left: 14px;
+  top: 6px;
+  width: 214px;
+  height: 132px;
+  transform: translateZ(60px);
+  border-color: rgba(245, 158, 11, 0.48);
+  background: rgba(48, 28, 20, 0.82);
+}
+
+.layer-cns {
+  left: 254px;
+  top: 6px;
+  width: 274px;
+  height: 170px;
+  transform: translateZ(34px);
+  border-color: rgba(196, 181, 245, 0.55);
+  background: rgba(34, 26, 62, 0.88);
+}
+
+.layer-aff {
+  left: 14px;
+  top: 210px;
+  width: 732px;
+  height: 150px;
+  transform: translateZ(0px);
+  border-color: rgba(196, 181, 245, 0.3);
+  background: rgba(24, 26, 44, 0.9);
+}
+
+.snode {
+  position: absolute;
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: rgba(38, 40, 62, 0.95);
+  border: 2px solid rgba(196, 181, 245, 0.35);
+  color: #ffffff;
+  cursor: pointer;
+  transform: translateZ(14px);
+  transition: all 0.35s var(--ease-out);
+}
+
+.snode:hover { transform: translateZ(22px) scale(1.03); }
+.snode-t { font-size: 13px; font-weight: 800; line-height: 1.25; }
+.snode-s { font-size: 11px; color: var(--ink-dark-secondary); margin-top: 2px; line-height: 1.28; }
+.snode-b {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(196, 181, 245, 0.2);
+  color: #f1f2f8;
+}
+
+.snode[data-state="warn"] {
+  border-color: var(--warn-bright);
+  background: rgba(74, 42, 12, 0.95);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+}
+.snode[data-state="warn"] .snode-b { background: var(--warn-bright); color: #1f1103; }
+
+.snode[data-state="breach"] {
+  border-color: var(--risk-bright);
+  background: rgba(82, 14, 30, 0.96);
+  box-shadow: 0 0 26px rgba(239, 68, 68, 0.58);
+  animation: pulseRisk 1.7s ease-in-out infinite;
+}
+.snode[data-state="breach"] .snode-b { background: var(--risk-bright); color: #ffffff; }
+
+.snode[data-state="safe"] {
+  border-color: var(--teal-bright);
+  background: rgba(10, 50, 44, 0.95);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.36);
+}
+.snode[data-state="safe"] .snode-b { background: var(--teal-bright); color: #052e16; }
+
+@keyframes pulseRisk {
+  0%, 100% { box-shadow: 0 0 18px rgba(239, 68, 68, 0.45); }
+  50% { box-shadow: 0 0 34px rgba(239, 68, 68, 0.88); }
+}
+
+.iso-svg {
+  position: absolute;
+  inset: 0;
+  width: 760px;
+  height: 368px;
+  pointer-events: none;
+  transform: translateZ(34px);
+}
+
+.sbeam {
+  fill: none;
+  stroke: rgba(196, 181, 245, 0.22);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+  transition: stroke 0.3s, stroke-width 0.3s;
+}
+
+.sbeam.atk {
+  stroke: var(--risk-bright);
+  stroke-width: 3.8;
+  stroke-dasharray: 10 7;
+  animation: dashMove 0.85s linear infinite;
+  filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.8));
+}
+
+.sbeam.hyp {
+  stroke: var(--warn-bright);
+  stroke-width: 3.2;
+  stroke-dasharray: 7 7;
+  animation: dashMove 1.15s linear infinite;
+}
+
+.sbeam.blk {
+  stroke: var(--teal-bright);
+  stroke-width: 2.8;
+  stroke-dasharray: 4 4;
+}
+
+@keyframes dashMove {
+  to { stroke-dashoffset: -34; }
+}
+
+/* Timeline Step Strip (6 Steps) */
+.tl-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.tl-btn {
+  appearance: none;
+  border: 1.5px solid var(--border-light);
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 7px 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+  transition: all 0.22s var(--ease-out);
+}
+
+.tl-btn small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.tl-btn:hover { border-color: var(--accent-tint); color: var(--accent-deep); }
+.tl-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(110, 53, 200, 0.28);
+}
+.tl-btn.is-active small { color: #e9dfff; }
+
+/* Right Column: Live Step Detail + Affiliate Impact Cards */
+.s1-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.step-brief-card {
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--accent-tint);
+  border-radius: 11px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sb-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.sb-fact {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+
+.sb-hyp {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  border-left: 3.5px solid var(--warn);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12.8px;
+  color: #78350f;
+  line-height: 1.4;
+}
+
+.sb-fact b, .sb-hyp b { font-weight: 800; }
+
+.impact-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.imp-card {
+  flex: 1;
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: 10px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.imp-card:hover {
+  border-color: var(--accent-tint);
+  box-shadow: 0 6px 16px rgba(20, 21, 31, 0.06);
+}
+
+.imp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.imp-head strong { font-size: 15px; font-weight: 800; color: var(--ink-primary); }
+.imp-stat { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; color: var(--risk); }
+
+.imp-desc {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   SLIDE 2 — AI Cause Analysis (Direct/Structural/Org) <-> Solutions (Structural/Org)
+   ========================================================================== */
+
+.s2-causes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.c-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 11px;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+}
+
+.c-card[data-cause="direct"] { border-top-color: var(--risk); }
+.c-card[data-cause="struct"] { border-top-color: var(--accent); }
+.c-card[data-cause="org"] { border-top-color: #2b2d3f; }
+
+.c-card:hover,
+.c-card.is-linked {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(110, 53, 200, 0.14);
+  border-color: var(--accent);
+}
+
+.c-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.c-card-head h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.c-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.3px;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+
+.c-list li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.c-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.c-foot {
+  margin-top: auto;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  font-size: 12.6px;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+.c-card[data-cause="direct"] .c-foot { background: var(--risk-soft); color: var(--risk); }
+
+/* Flow Bridge Strip */
+.bridge-arrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-tint);
+  border-radius: 8px;
+  padding: 5px 14px;
+}
+
+/* Bottom 2 Solution Panels (Structural vs Organizational Redesign) */
+.s2-solutions {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sol-panel {
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: all 0.25s var(--ease-out);
+}
+
+.sol-panel.is-linked {
+  border-color: var(--accent);
+  background: #fdfcff;
+  box-shadow: 0 10px 26px rgba(110, 53, 200, 0.14);
+}
+
+.sol-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 7px;
+  border-bottom: 1.5px solid var(--border-light);
+}
+
+.sol-head h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+.sol-panel.org-sol .sol-head h3 { color: var(--ink-primary); }
+
+.sol-items {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sol-item {
+  flex: 1;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 13.3px;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sol-panel.org-sol .sol-item { border-left-color: #2b2d3f; }
+
+.sol-item strong {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+
+.sol-item .ai-chip {
+  color: var(--accent-deep);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Floating Presenter HUD & Notes Drawer (IBE Exact Style)
+   ========================================================================== */
+
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: rgba(125, 62, 213, 0.14);
+  z-index: 50;
+}
+
+.top-progress-fill {
+  height: 100%;
+  background: var(--accent-bright);
+  width: 50%;
+  transition: width 0.4s var(--ease-out);
+}
+
+.hud-bar {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(20, 21, 31, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+}
+
+.hud-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #e2e4f0;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hud-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.hud-btn.is-active { background: var(--accent); color: #ffffff; }
+
+.hud-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-on-dark);
+  padding: 0 8px;
+  min-width: 78px;
+  text-align: center;
+}
+
+.hud-sep {
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.notes-drawer {
+  position: fixed;
+  right: 18px;
+  bottom: 58px;
+  width: 460px;
+  max-width: calc(100vw - 36px);
+  max-height: 44vh;
+  background: rgba(20, 21, 31, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  color: #f1f2f8;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: all 0.28s var(--ease-out);
+}
+
+.notes-drawer.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.notes-head {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-on-dark);
+}
+
+.notes-body {
+  padding: 13px 16px;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #d8dae8;
+  user-select: text;
+}
+
+@media print {
+  html, body { overflow: visible; height: auto; }
+  .hud-bar, .top-progress, .notes-drawer { display: none !important; }
+  .deck-shell { display: block; height: auto; background: #fff; }
+  .stage-viewport { transform: none !important; width: 100%; height: auto; }
+  .slide {
+    position: relative;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    width: 1440px;
+    height: 810px;
+    page-break-after: always;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress-fill" id="progressFill"></div>
+  </div>
+
+  <main class="deck-shell" id="deckShell">
+    <div class="stage-viewport" id="stageViewport">
+
+      <!-- =================================================================
+           SLIDE 1 / 2 — LG그룹 연쇄 사이버 침해 경과 & 입체 확산 시뮬레이션
+           ================================================================= -->
+      <section class="slide is-active" data-slide="1" data-title="1. LG그룹 연쇄 사이버 침해 경과 및 피해 현황">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>사례 분석 1 · LG그룹 연쇄 사이버 침해 경과 (’26.11.27 ~ 12.16 보도 기준)</span>
+              <div style="display:flex;gap:7px">
+                <span class="pill pill--soft">확인된 사실 · 추정 구분</span>
+                <span class="pill pill--warn">민관합동조사 진행 중</span>
+              </div>
+            </div>
+            <h1 class="slide-headline">
+              LG CNS 공용 클라우드PC(VDI) 관리 권한 탈취를 기점으로 <span class="em-risk">LG엔솔 글로벌 15개 공장 중단 · LG전자 사내 서버 및 백업 감염</span>으로 번진 연쇄 사고
+            </h1>
+          </header>
+
+          <div class="slide-body">
+            <div class="s1-grid">
+              <!-- Left: Interactive 3D/2D Attack Chain Simulation + 6-Step Timeline -->
+              <div class="s1-sim-col reveal" style="--d:60ms">
+                <div class="sim-canvas-card">
+                  <div class="sim-ctrl-bar">
+                    <div class="sim-legend">
+                      <span><i class="ldot" style="background:#c4b5f5"></i>정상</span>
+                      <span><i class="ldot" style="background:#f59e0b"></i>전조/추정</span>
+                      <span><i class="ldot" style="background:#ef4444"></i>침해/감염</span>
+                      <span><i class="ldot" style="background:#10b981"></i>격리/방어</span>
+                    </div>
+                    <div class="sim-actions">
+                      <button class="sim-btn" id="playBtn" type="button">▶ 자동 재생</button>
+                      <button class="sim-btn is-active" id="v3dBtn" type="button">3D 입체</button>
+                      <button class="sim-btn" id="v2dBtn" type="button">2D 평면</button>
+                    </div>
+                  </div>
+
+                  <div class="iso-stage">
+                    <div class="iso-world" id="isoWorld">
+                      <!-- L1: External -->
+                      <div class="iso-layer layer-ext">
+                        <span class="iso-layer-lbl">L1 · EXTERNAL THREAT</span>
+                        <div class="snode" id="n-ext" data-node="ext" data-state="normal" style="left:12px;top:28px;width:190px">
+                          <div class="snode-t">외부 공격자</div>
+                          <div class="snode-s">API 조작 · 금전 목적 랜섬웨어 추정</div>
+                          <span class="snode-b" id="b-ext">대기</span>
+                        </div>
+                      </div>
+
+                      <!-- L2: LG CNS Shared VDI -->
+                      <div class="iso-layer layer-cns">
+                        <span class="iso-layer-lbl">L2 · LG CNS 공용 VDI 허브 (SPOF)</span>
+                        <div class="snode" id="n-mgmt" data-node="mgmt" data-state="normal" style="left:12px;top:26px;width:248px">
+                          <div class="snode-t">VDI 관리서버 · 스토리지</div>
+                          <div class="snode-s">통합 관리 (전자·U+·D·화학 공용)</div>
+                          <span class="snode-b" id="b-mgmt">정상 운영</span>
+                        </div>
+                        <div class="snode" id="n-gate" data-node="gate" data-state="normal" style="left:12px;top:100px;width:248px">
+                          <div class="snode-t">계열사 VDI 접속 게이트</div>
+                          <div class="snode-s">공용 인증 · 그룹망 암묵 신뢰</div>
+                          <span class="snode-b" id="b-gate">개방 상태</span>
+                        </div>
+                      </div>
+
+                      <!-- L3: Affiliates -->
+                      <div class="iso-layer layer-aff">
+                        <span class="iso-layer-lbl">L3 · 계열사 내부망 · 글로벌 공장 OT · 복구 백업</span>
+                        <div class="snode" id="n-ensol" data-node="ensol" data-state="normal" style="left:12px;top:28px;width:220px">
+                          <div class="snode-t">LG에너지솔루션</div>
+                          <div class="snode-s">VARS · 6개국 15공장 (IT↔OT 연동)</div>
+                          <span class="snode-b" id="b-ensol">정상 가동</span>
+                        </div>
+                        <div class="snode" id="n-lge" data-node="lge" data-state="normal" style="left:244px;top:28px;width:246px">
+                          <div class="snode-t">LG전자 사내서버 · 백업</div>
+                          <div class="snode-s">사내 VDI · 서버 · 미분리 복구 백업</div>
+                          <span class="snode-b" id="b-lge">정상 운영</span>
+                        </div>
+                        <div class="snode" id="n-etc" data-node="etc" data-state="normal" style="left:502px;top:28px;width:216px">
+                          <div class="snode-t">LGD · LG이노텍</div>
+                          <div class="snode-s">침입 차단 · VDI 중단·로컬 전환</div>
+                          <span class="snode-b" id="b-etc">정상 운영</span>
+                        </div>
+                      </div>
+
+                      <!-- Animated SVG Flow Beams -->
+                      <svg class="iso-svg" viewBox="0 0 760 368">
+                        <defs>
+                          <marker id="mRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef4444" /></marker>
+                          <marker id="mAmb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b" /></marker>
+                          <marker id="mTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10b981" /></marker>
+                        </defs>
+                        <path id="bm-ext-ensol" class="sbeam" d="M 118 138 L 118 234" />
+                        <path id="bm-ext-cns" class="sbeam" d="M 226 70 L 260 70" />
+                        <path id="bm-cns-ensol" class="sbeam" d="M 320 176 C 276 196, 224 200, 180 234" />
+                        <path id="bm-cns-lge" class="sbeam" d="M 388 176 L 388 234" />
+                        <path id="bm-cns-etc" class="sbeam" d="M 458 176 C 510 196, 562 200, 610 234" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6-Stage Clickable Timeline Strip -->
+                <div class="tl-strip" id="tlStrip">
+                  <button class="tl-btn is-active" data-step="0" type="button"><small>11/27</small>VARS 전조</button>
+                  <button class="tl-btn" data-step="1" type="button"><small>12/06 새벽</small>엔솔 망 차단</button>
+                  <button class="tl-btn" data-step="2" type="button"><small>12/06 11:42</small>CNS PW 변조</button>
+                  <button class="tl-btn" data-step="3" type="button"><small>12/07 오전</small>일부 재개(33h)</button>
+                  <button class="tl-btn" data-step="4" type="button"><small>12/07 20:43</small>전자·백업 감염</button>
+                  <button class="tl-btn" data-step="5" type="button"><small>12/09~16</small>노트·합동조사</button>
+                </div>
+              </div>
+
+              <!-- Right: Live Step Detail + Affiliate Impact Summary -->
+              <div class="s1-info-col reveal" style="--d:140ms">
+                <div class="step-brief-card">
+                  <div class="sb-top">
+                    <span class="pill pill--accent" id="sbDate">STEP 1 · 11월 27일</span>
+                    <span class="pill pill--warn" id="sbTag">확인 사실 + 전조 추정</span>
+                  </div>
+                  <div class="sb-title" id="sbTitle">전조 사고: LG엔솔 VARS 임직원 정보 유출</div>
+                  <div class="sb-fact" id="sbFact"></div>
+                  <div class="sb-hyp" id="sbHyp"></div>
+                </div>
+
+                <div class="section-bar risk">계열사별 확인 피해 요약</div>
+                <div class="impact-stack">
+                  <div class="imp-card">
+                    <div class="imp-head">
+                      <strong>LG에너지솔루션</strong>
+                      <span class="imp-stat">6개국 15공장 중단 · 일 650억 추산</span>
+                    </div>
+                    <div class="imp-desc">공시 7.66조는 전년 국내 매출액(손실액 아님) · 12/9 재가동 · 1년 내 3번째 침해(’25.11 Akira 포함)</div>
+                  </div>
+
+                  <div class="imp-card">
+                    <div class="imp-head">
+                      <strong>LG전자</strong>
+                      <span class="imp-stat">사내 서버 · 복구 백업 감염</span>
+                    </div>
+                    <div class="imp-desc">국회 공개 신고서 확인(전파 경로: 계열사 VDI) · 1h 11m 만에 인지 · 사후 IP 차단 및 로컬 PC 전환</div>
+                  </div>
+
+                  <div class="imp-card">
+                    <div class="imp-head">
+                      <strong>LG CNS · 기타 계열사</strong>
+                      <span class="imp-stat">관리서버 장악 · 3,475억 위탁 신뢰 타격</span>
+                    </div>
+                    <div class="imp-desc">랜섬노트 발견 · 금융권 등 대외 MSSP 재점검 우려 (LGD 침입 차단 · 이노텍 로컬 전환 · 12/8 삼성화재 VDI 경보)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="takeaway-bar reveal" style="--d:220ms">
+              <span><strong>핵심 쟁점 (33시간 공백)</strong> — 12/6 전면 차단 → 12/7 오전 일부 재개 → 12/7 20:43 LG전자 감염의 인과관계와 최초 침투 지점은 민관합동조사단(12/11 출범) 조사 중</span>
+              <span class="pill pill--accent">2장: AI 원인 진단 &amp; 대안 →</span>
+            </div>
+          </div>
+          <span class="slide-footer-meta">1 / 2</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2 / 2 — AI 기반 원인 분석 (직접·구조적·조직적) & 대안 (구조적·조직적)
+           ================================================================= -->
+      <section class="slide" data-slide="2" data-title="2. AI 기반 원인 분석(직접·구조적·조직적)과 실행 대안(구조적·조직적)">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div class="slide-kicker">
+              <span class="ch-tag"><span class="ch-dot"></span>사례 분석 2 · AI 기반 3단계 원인 진단 및 구조적 · 조직적 재설계 대안</span>
+              <span style="font-size:12.5px;color:var(--ink-muted);font-weight:600">상단 원인 카드에 마우스를 올리면 대응 대안이 연동 하이라이트됩니다</span>
+            </div>
+            <h2 class="slide-headline">
+              CISO 권력지수 공동 2위(8.5점)·투자 확대에도 방어에 실패한 원인은 <span class="em-risk">‘단일 인프라 × 분절 조직’</span>의 충돌이며,<br />
+              해법은 <span class="em">인프라·업무 격리(구조적 대안)</span>와 <span class="em">경계 주인·역량 재배치(조직적 대안)</span>의 동시 재설계
+            </h2>
+          </header>
+
+          <div class="slide-body">
+            <!-- Top Row: 3-Layer AI Root-Cause Analysis -->
+            <div class="s2-causes reveal" style="--d:70ms">
+              <div class="c-card" data-cause="direct" data-target="struct-sol">
+                <div class="c-card-head">
+                  <h3>① 직접 원인 — 관리 권한 탈취</h3>
+                  <span class="pill pill--risk">확인됨</span>
+                </div>
+                <ul class="c-list">
+                  <li><b>최상위 관리자 PW 변조</b>: VDI 메인 관리서버·스토리지 비밀번호 변경 권한 계정 탈취 추정</li>
+                  <li><b>공용 VDI 경유 확산</b>: 계열사 VDI 타고 LG전자 사내 서버·복구 백업 동시 감염</li>
+                  <li><b>전조 단서(추정)</b>: 11/27 엔솔 VARS 유출 정보의 스피어피싱·계정 탈취 연계 여부 조사 중</li>
+                </ul>
+                <div class="c-foot">권한 1개 탈취 → 전체 암호화·삭제 노출</div>
+              </div>
+
+              <div class="c-card" data-cause="struct" data-target="struct-sol">
+                <div class="c-card-head">
+                  <h3>② 구조적 원인 — 단일 장애점(SPOF)</h3>
+                  <span class="pill pill--soft">AI 구조 분석</span>
+                </div>
+                <ul class="c-list">
+                  <li><b>통합 공용 VDI</b>: 전자·U+·D·화학이 대형 금고 하나 공유 → 뚫리면 전사 연쇄 마비</li>
+                  <li><b>신뢰 경계·백업 미분리</b>: 사고 후 계열사 IP 차단(사전 개방) · 운영망 연동 백업 동반 감염</li>
+                  <li><b>IT↔OT 강결합</b>: 엔솔 15공장이 중앙 인증과 묶여 망 차단만으로 글로벌 생산 전면 중단</li>
+                </ul>
+                <div class="c-foot">효율 극대화 설계가 피해 반경(Blast Radius) 극대화</div>
+              </div>
+
+              <div class="c-card" data-cause="org" data-target="org-sol">
+                <div class="c-card-head">
+                  <h3>③ 조직적 원인 — ‘8.5점의 역설’</h3>
+                  <span class="pill pill--dark">AI 조직 진단</span>
+                </div>
+                <ul class="c-list">
+                  <li><b>경계 주인 부재</b>: 인프라는 하나인데 CISO 책임은 사별 분절 · 33시간 재개 승인 공백</li>
+                  <li><b>역량 편중</b>: CNS 퍼플랩(외부 MSSP)·전자 CTO(제품보안)에 집중, 정작 자사 IT 방어 미투입</li>
+                  <li><b>투입 지표 착시</b>: 8.5점·투자 확대(302억/448억)에도 ’24년 경고한 AD 위협을 운영 미적용</li>
+                </ul>
+                <div class="c-foot">탐지·신고는 작동(1h 11m), 예방·격리·거버넌스 실패</div>
+              </div>
+            </div>
+
+            <!-- Middle AI Bridge -->
+            <div class="bridge-arrow-row reveal" style="--d:140ms">
+              <span>AI 진단(Cross-Entity 상관분석 · 자율 레드팀 BAS · Blast Radius 계량화)</span>
+              <span>▼</span>
+              <span>실제 구조적 격리(업무·인프라) × 조직적 재설계(거버넌스·KPI)로 전환</span>
+            </div>
+
+            <!-- Bottom Row: 2 Redesign Solution Panels (Structural vs Organizational) -->
+            <div class="s2-solutions reveal" style="--d:200ms">
+              <!-- A. Structural Solutions -->
+              <div class="sol-panel struct-sol" id="struct-sol">
+                <div class="sol-head">
+                  <h3>A. 구조적 대안 — 인프라 격리 · 업무구조 변경</h3>
+                  <span class="pill pill--accent">직접 · 구조 원인 해소</span>
+                </div>
+                <div class="sol-items">
+                  <div class="sol-item">
+                    <strong>1. 최상위 계정 격리 (PAW + JIT + FIDO2)</strong>
+                    <p>VDI·스토리지·AD 관리자 계정은 전용 관리 단말(PAW) 분리, 필요 시 한시 권한(JIT)·피싱 방지 MFA 적용 · <span class="ai-chip">AI UEBA 비밀번호 변조 실시간 자동 차단</span></p>
+                  </div>
+                  <div class="sol-item">
+                    <strong>2. 공용 VDI 계열사 분리 &amp; 상시 ZTNA</strong>
+                    <p>관리서버·스토리지·인증 도메인 계열사별 격리, 계열사 망도 외부망 취급해 상시 ZTNA 최소 권한 허용 · LG전자 자체 EDR·SIEM 이중 수집 &amp; 엔솔 IT↔OT 분리</p>
+                  </div>
+                  <div class="sol-item">
+                    <strong>3. 불변 백업(3-2-1-1-0) &amp; CISO 재개 승인 게이트</strong>
+                    <p>운영망·인증 완전 분리 WORM/에어갭 백업 표준화·분기 실복구 훈련 · <span class="ai-chip">AI IoC 전수 스캔 + 계열사 CISO 합동 승인</span> 전 접속 재개 금지(33h 공백 차단)</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- B. Organizational Solutions -->
+              <div class="sol-panel org-sol" id="org-sol">
+                <div class="sol-head">
+                  <h3>B. 조직적 대안 — 거버넌스 · 역량 재배치 · KPI 전환</h3>
+                  <span class="pill pill--dark">조직 원인 · 8.5점 역설 해소</span>
+                </div>
+                <div class="sol-items">
+                  <div class="sol-item">
+                    <strong>1. 그룹 보안 컨트롤타워 신설 (경계 주인 확립)</strong>
+                    <p>계열사 CISO 상위에서 공용 인프라 최소 보안 기준·상호 레드팀·공동 IR 플레이북 강제 · <span class="ai-chip">Cross-Entity AI 로그 상관분석</span>으로 회사 간 확산 선제 차단</p>
+                  </div>
+                  <div class="sol-item">
+                    <strong>2. ‘파는 기술’을 ‘지키는 조직’으로 재배치 &amp; 위상 격상</strong>
+                    <p>CNS <b>퍼플랩(20여 명)</b>을 그룹 인프라 1순위 상시 모의해킹(AI BAS)에 투입+외부 제3자 감사 / LG전자 <b>CISO CEO 직속 격상</b>+CTO 보안 역량 내부 레드팀 통합</p>
+                  </div>
+                  <div class="sol-item">
+                    <strong>3. 3,475억 위탁 SLA 개편 &amp; 투입 → 결과 KPI 전환</strong>
+                    <p>위탁 계약에 통지 시한·로그 공유·직접 포렌식·페널티 명문화 · 8.5점/투자액(투입) 대신 <span class="ai-chip">AI 자동 측정 결과 KPI(피해 반경 · PAW 100% · 에어갭 실복구 100%)</span>로 이사회 보고</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="takeaway-bar reveal" style="--d:280ms">
+              <span><strong>핵심 결론</strong> — 이번 사고는 조직 위상이나 투자액보다 <strong>‘신뢰 경계의 구조적 격리’</strong>와 <strong>‘지키는 쪽으로의 조직·역량 재배치’</strong>가 실제 방어력을 결정함을 증명</span>
+              <span class="pill pill--soft" style="background:rgba(196,181,245,0.16);color:#c4b5f5;border-color:rgba(196,181,245,0.3)">30일 봉쇄 → 90일 격리·SLA → 180일 컨트롤타워</span>
+            </div>
+          </div>
+          <span class="slide-footer-meta">2 / 2</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Presenter HUD (IBE Exact Style) -->
+  <nav class="hud-bar" aria-label="프레젠테이션 컨트롤">
+    <button class="hud-btn" id="prevBtn" title="이전 (←)" type="button">←</button>
+    <span class="hud-counter" id="slideCounter">1 / 2 · 1/6</span>
+    <button class="hud-btn" id="nextBtn" title="다음 (→ / Space)" type="button">→</button>
+    <span class="hud-sep"></span>
+    <button class="hud-btn" id="notesBtn" title="발표 노트 (N)" type="button">노트</button>
+    <button class="hud-btn" id="fsBtn" title="전체화면 (F)" type="button">전체화면</button>
+  </nav>
+
+  <!-- Presenter Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="발표자 노트">
+    <div class="notes-head">
+      <span>발표자 브리핑 노트 (2장 요약본)</span>
+      <button class="hud-btn" id="closeNotesBtn" type="button">✕</button>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <script>
+/* ==========================================================================
+   LG그룹 사이버 침해 2장 동적 프레젠테이션 Engine (IBE 디자인 계승)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const STAGE_W = 1440;
+  const STAGE_H = 810;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides = slides.length;
+  const progressFill = document.getElementById('progressFill');
+  const slideCounter = document.getElementById('slideCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const notesBtn = document.getElementById('notesBtn');
+  const closeNotesBtn = document.getElementById('closeNotesBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesBody = document.getElementById('notesBody');
+
+  let currentIdx = 0;
+  let simStep = 0;
+  let playTimer = null;
+
+  /* ------------------------------------------------------------------------
+     Responsive 16:9 Stage Auto-Scaling
+     ------------------------------------------------------------------------ */
+  function updateScale() {
+    const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    document.documentElement.style.setProperty('--stage-scale', scale.toFixed(4));
+  }
+  window.addEventListener('resize', updateScale);
+  updateScale();
+
+  /* ------------------------------------------------------------------------
+     Slide 1: 6-Stage Cyberattack Progression Data (11/27 ~ 12/16)
+     ------------------------------------------------------------------------ */
+  const STEPS = [
+    {
+      date: 'STEP 1 · 11월 27일',
+      tag: '확인 사실 + 전조 추정',
+      tagCls: 'pill--warn',
+      title: '전조 사고: LG엔솔 VARS 임직원 정보 유출',
+      fact: '<b>확인 사실:</b> 외부 공격자가 API 호출을 조작해 LG엔솔 VARS에서 임직원 이름·사번·부서·이메일·내선번호 유출 → 12/3 통지 및 비밀번호 변경 조치.',
+      hyp: '<b>추정 시나리오:</b> 유출 정보가 내부 관계도 파악·스피어피싱·관리자 계정 탈취로 연결됐을 가능성 제기(합동조사 확인 필요).',
+      nodes: {
+        ext: { s: 'warn', b: 'API 호출 조작' },
+        mgmt: { s: 'normal', b: '정상 운영' },
+        gate: { s: 'normal', b: '개방 상태' },
+        ensol: { s: 'warn', b: 'VARS 정보 유출' },
+        lge: { s: 'normal', b: '정상 운영' },
+        etc: { s: 'normal', b: '정상 운영' }
+      },
+      beams: { 'ext-ensol': 'hyp', 'ext-cns': '', 'cns-ensol': '', 'cns-lge': '', 'cns-etc': '' }
+    },
+    {
+      date: 'STEP 2 · 12월 6일 새벽',
+      tag: '확인된 사실',
+      tagCls: 'pill--soft',
+      title: 'LG엔솔 랜섬웨어 징후 포착 & 글로벌 15공장 망 차단',
+      fact: '<b>확인 사실:</b> 이상 징후 약 2시간 30분 뒤(07시경) 국내외 네트워크 전면 차단·KISA 신고. 6개국 12개 법인 15개 공장 가동 중단(일 추산 650억 원).',
+      hyp: '<b>쟁점:</b> LG엔솔이 CNS보다 먼저 이상을 발견했으나 발견 순서=최초 침입 순서는 아니어서 최초 진입점은 조사 중.',
+      nodes: {
+        ext: { s: 'breach', b: '랜섬웨어 개시' },
+        mgmt: { s: 'warn', b: '침투 의심 구간' },
+        gate: { s: 'warn', b: '경계 미통제' },
+        ensol: { s: 'breach', b: '15공장 중단·차단' },
+        lge: { s: 'normal', b: '정상 운영' },
+        etc: { s: 'normal', b: '정상 운영' }
+      },
+      beams: { 'ext-ensol': 'atk', 'ext-cns': 'hyp', 'cns-ensol': 'hyp', 'cns-lge': '', 'cns-etc': '' }
+    },
+    {
+      date: 'STEP 3 · 12월 6일 11:42',
+      tag: '확인된 사실',
+      tagCls: 'pill--risk',
+      title: 'LG CNS VDI 관리서버·스토리지 관리자 PW 변조 확인',
+      fact: '<b>확인 사실:</b> 계열사 VDI 관리서버·스토리지 관리자 비밀번호가 이미 변경된 상태 확인 → 관리서버 중지, 스토리지 격리, 전 계열사 VDI 전면 차단.',
+      hyp: '<b>전문가 분석(곽진 교수):</b> PW 변경 권한 계정이 탈취돼 데이터 전체 암호화·삭제가 가능했던 최상위 권한 침해.',
+      nodes: {
+        ext: { s: 'breach', b: '관리 권한 장악' },
+        mgmt: { s: 'breach', b: '관리자 PW 변조' },
+        gate: { s: 'safe', b: '전면 접속 차단' },
+        ensol: { s: 'safe', b: '망 격리 유지' },
+        lge: { s: 'normal', b: 'VDI 접속 차단' },
+        etc: { s: 'safe', b: 'VDI 접속 차단' }
+      },
+      beams: { 'ext-ensol': '', 'ext-cns': 'atk', 'cns-ensol': 'blk', 'cns-lge': 'blk', 'cns-etc': 'blk' }
+    },
+    {
+      date: 'STEP 4 · 12월 7일 오전',
+      tag: '핵심 쟁점 (33h 공백)',
+      tagCls: 'pill--warn',
+      title: '일부 계열사 VDI 접속 재개 — 봉쇄·재개 판단 쟁점',
+      fact: '<b>확인 사실:</b> 12/6 전면 차단 다음 날 오전 일부 계열사만 VDI 접속 재개. LG전자는 당일 오전까지 “침해 정황 미확인·선제 점검”으로 설명.',
+      hyp: '<b>33시간 공백 쟁점:</b> 재개된 계열사 환경이 저녁 감염의 전파 경로였는지, 기잠복 악성코드의 예약 실행인지가 핵심 책임 분기점.',
+      nodes: {
+        ext: { s: 'breach', b: '확산·지속성 대기' },
+        mgmt: { s: 'warn', b: '스토리지 격리' },
+        gate: { s: 'warn', b: '일부 계열사 재개' },
+        ensol: { s: 'safe', b: '복구 점검 중' },
+        lge: { s: 'warn', b: '신뢰 경계 노출' },
+        etc: { s: 'safe', b: '로컬 PC 전환' }
+      },
+      beams: { 'ext-ensol': '', 'ext-cns': 'hyp', 'cns-ensol': '', 'cns-lge': 'hyp', 'cns-etc': 'blk' }
+    },
+    {
+      date: 'STEP 5 · 12월 7일 20:43',
+      tag: '확인된 사실 (국회 신고서)',
+      tagCls: 'pill--risk',
+      title: 'LG전자 사내 서버 · 클라우드PC · 복구 백업 연쇄 감염',
+      fact: '<b>확인 사실:</b> 20:43 발생 → 1시간 11분 만(21:54) 인지(12/8 신고). 국회 공개 신고서에 “계열사 VDI 통해 사내 서버·백업 감염”, 대응으로 계열사 IP 차단 명시.',
+      hyp: '<b>구조적 시사점:</b> 사고 뒤에야 계열사 VDI IP를 막고 백업까지 감염 → 사전 신뢰 경계 부재 및 운영망-백업 미분리 노출.',
+      nodes: {
+        ext: { s: 'breach', b: '횡적 확산 성공' },
+        mgmt: { s: 'breach', b: '전파 발판 지목' },
+        gate: { s: 'breach', b: '계열사 VDI 경유' },
+        ensol: { s: 'safe', b: '복구 진행 중' },
+        lge: { s: 'breach', b: '서버·백업 감염' },
+        etc: { s: 'safe', b: 'LGD차단·이노텍로컬' }
+      },
+      beams: { 'ext-ensol': '', 'ext-cns': '', 'cns-ensol': '', 'cns-lge': 'atk', 'cns-etc': 'blk' }
+    },
+    {
+      date: 'STEP 6 · 12월 9~16일',
+      tag: '확인된 사실',
+      tagCls: 'pill--soft',
+      title: '랜섬노트 발견 · 엔솔 공장 재가동 · 민관합동조사단 출범',
+      fact: '<b>확인 사실:</b> 12/9 CNS 내부 서버 해커 메모 발견·엔솔 15공장 재가동 / 12/11 과기정통부·산업부·KISA 합동조사단 출범 / 12/15~16 국회서 LG전자 감염 공개.',
+      hyp: '<b>후속 리스크:</b> 다크웹 이중 갈취 공개 여부, 배터리 R&D·파트너 NDA 유출 여부 및 대외 MSSP·금융권 신뢰 회복 과제.',
+      nodes: {
+        ext: { s: 'warn', b: '이중 갈취 모니터링' },
+        mgmt: { s: 'safe', b: '랜섬노트·포렌식' },
+        gate: { s: 'safe', b: '계열사 격리 착수' },
+        ensol: { s: 'safe', b: '15공장 재가동 완료' },
+        lge: { s: 'warn', b: 'VDI 차단·백업 복구' },
+        etc: { s: 'safe', b: '업계 VDI 경보' }
+      },
+      beams: { 'ext-ensol': '', 'ext-cns': '', 'cns-ensol': 'blk', 'cns-lge': 'blk', 'cns-etc': 'blk' }
+    }
+  ];
+
+  const sbDate = document.getElementById('sbDate');
+  const sbTag = document.getElementById('sbTag');
+  const sbTitle = document.getElementById('sbTitle');
+  const sbFact = document.getElementById('sbFact');
+  const sbHyp = document.getElementById('sbHyp');
+  const tlBtns = Array.from(document.querySelectorAll('#tlStrip .tl-btn'));
+  const playBtn = document.getElementById('playBtn');
+  const v3dBtn = document.getElementById('v3dBtn');
+  const v2dBtn = document.getElementById('v2dBtn');
+  const isoWorld = document.getElementById('isoWorld');
+
+  function renderStep(idx) {
+    simStep = Math.max(0, Math.min(STEPS.length - 1, idx));
+    const st = STEPS[simStep];
+
+    sbDate.textContent = st.date;
+    sbTag.textContent = st.tag;
+    sbTag.className = `pill ${st.tagCls}`;
+    sbTitle.textContent = st.title;
+    sbFact.innerHTML = st.fact;
+    sbHyp.innerHTML = st.hyp;
+
+    Object.entries(st.nodes).forEach(([k, v]) => {
+      const n = document.getElementById(`n-${k}`);
+      const b = document.getElementById(`b-${k}`);
+      if (n) n.setAttribute('data-state', v.s);
+      if (b) b.textContent = v.b;
+    });
+
+    Object.entries(st.beams).forEach(([k, cls]) => {
+      const p = document.getElementById(`bm-${k}`);
+      if (!p) return;
+      p.className.baseVal = `sbeam ${cls}`.trim();
+      if (cls === 'atk') p.setAttribute('marker-end', 'url(#mRed)');
+      else if (cls === 'hyp') p.setAttribute('marker-end', 'url(#mAmb)');
+      else if (cls === 'blk') p.setAttribute('marker-end', 'url(#mTeal)');
+      else p.removeAttribute('marker-end');
+    });
+
+    tlBtns.forEach((b, i) => b.classList.toggle('is-active', i === simStep));
+    updateCounter();
+  }
+
+  function stopAutoplay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      playBtn.textContent = '▶ 자동 재생';
+      playBtn.classList.remove('is-active');
+    }
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playTimer) { stopAutoplay(); return; }
+    if (simStep === STEPS.length - 1) renderStep(0);
+    playBtn.textContent = '❚❚ 정지';
+    playBtn.classList.add('is-active');
+    playTimer = setInterval(() => {
+      if (simStep < STEPS.length - 1) renderStep(simStep + 1);
+      else stopAutoplay();
+    }, 2600);
+  });
+
+  tlBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopAutoplay();
+      renderStep(parseInt(btn.dataset.step, 10));
+    });
+  });
+
+  v3dBtn.addEventListener('click', () => {
+    isoWorld.classList.remove('view-flat');
+    v3dBtn.classList.add('is-active');
+    v2dBtn.classList.remove('is-active');
+  });
+
+  v2dBtn.addEventListener('click', () => {
+    isoWorld.classList.add('view-flat');
+    v2dBtn.classList.add('is-active');
+    v3dBtn.classList.remove('is-active');
+  });
+
+  const NODE_MAP = { ext: 0, ensol: 1, mgmt: 2, gate: 3, lge: 4, etc: 4 };
+  document.querySelectorAll('.snode').forEach(el => {
+    el.addEventListener('click', () => {
+      stopAutoplay();
+      const t = NODE_MAP[el.dataset.node];
+      if (typeof t === 'number') renderStep(t);
+    });
+  });
+
+  renderStep(0);
+
+  /* ------------------------------------------------------------------------
+     Slide 2: Interactive Cause <-> Solution Cross-Highlight
+     ------------------------------------------------------------------------ */
+  const causeCards = Array.from(document.querySelectorAll('.c-card[data-target]'));
+  const solPanels = Array.from(document.querySelectorAll('.sol-panel'));
+
+  function setLinked(targetId, activeCard) {
+    causeCards.forEach(c => c.classList.toggle('is-linked', c === activeCard));
+    solPanels.forEach(p => p.classList.toggle('is-linked', p.id === targetId));
+  }
+
+  causeCards.forEach(card => {
+    card.addEventListener('mouseenter', () => setLinked(card.dataset.target, card));
+    card.addEventListener('mouseleave', () => setLinked(null, null));
+    card.addEventListener('click', () => {
+      const isAlready = card.classList.contains('is-linked');
+      setLinked(isAlready ? null : card.dataset.target, isAlready ? null : card);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Speaker Notes (N Key)
+     ------------------------------------------------------------------------ */
+  const NOTES = {
+    1: '<b>[1장 · 침해 경과 시뮬레이션]</b> 2026년 11/27 LG엔솔 VARS 전조 → 12/6 새벽 엔솔 15공장 망 차단(일 추산 650억) → 12/6 11:42 LG CNS VDI 관리서버·스토리지 관리자 PW 변조 확인 및 전면 차단 → 12/7 오전 일부 계열사 재개(33시간 공백) → 12/7 20:43 LG전자 사내 서버·백업 감염(1시간 11분 만에 인지) → 12/9 랜섬노트 발견·공장 재가동 → 12/11 민관합동조사단 출범 흐름을 6단계로 시연합니다. 확인된 사실과 추정을 명확히 구분해 설명하세요.',
+    2: '<b>[2장 · AI 원인 진단과 구조적·조직적 대안]</b> LG CNS(302억/256명)와 LG전자(448억/277.1명)는 모두 CISO 권력지수 공동 2위(8.5점)였지만, 단일 공용 VDI(구조적 원인)와 사별 분절 책임·역량 편중·투입 지표 착시(조직적 원인)로 방어에 실패했습니다. 상단 원인 카드에 마우스를 올리면 하단 구조적 대안(PAW+JIT+FIDO2, 계열사 VDI 격리+ZTNA, 3-2-1-1-0+CISO 재개 게이트)과 조직적 대안(그룹 컨트롤타워, 퍼플랩 최우선 배치+제3자 감사, LG전자 CISO CEO 직속+CTO 내부 레드팀, 3,475억 위탁 SLA·AI 결과 KPI 전환)이 연동 강조됩니다.'
+  };
+
+  /* ------------------------------------------------------------------------
+     Navigation Engine
+     ------------------------------------------------------------------------ */
+  function updateCounter() {
+    const n = currentIdx + 1;
+    const extra = n === 1 ? ` · ${simStep + 1}/${STEPS.length}` : '';
+    slideCounter.textContent = `${n} / ${totalSlides}${extra}`;
+  }
+
+  function goToSlide(idx) {
+    stopAutoplay();
+    currentIdx = Math.max(0, Math.min(totalSlides - 1, idx));
+    slides.forEach((s, i) => {
+      s.classList.remove('is-active', 'is-prev');
+      if (i < currentIdx) s.classList.add('is-prev');
+      if (i === currentIdx) s.classList.add('is-active');
+    });
+    const n = currentIdx + 1;
+    progressFill.style.width = `${(n / totalSlides) * 100}%`;
+    notesBody.innerHTML = NOTES[n] || '';
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', `#slide-${n}`);
+    }
+    updateCounter();
+  }
+
+  function nextAction(skipSub = false) {
+    if (!skipSub && currentIdx === 0 && simStep < STEPS.length - 1) {
+      stopAutoplay();
+      renderStep(simStep + 1);
+      return;
+    }
+    if (currentIdx < totalSlides - 1) goToSlide(currentIdx + 1);
+  }
+
+  function prevAction(skipSub = false) {
+    if (!skipSub && currentIdx === 0 && simStep > 0) {
+      stopAutoplay();
+      renderStep(simStep - 1);
+      return;
+    }
+    if (currentIdx > 0) goToSlide(currentIdx - 1);
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('is-open');
+    notesDrawer.classList.toggle('is-open', open);
+    notesBtn.classList.toggle('is-active', open);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  }
+
+  prevBtn.addEventListener('click', () => prevAction(false));
+  nextBtn.addEventListener('click', () => nextAction(false));
+  notesBtn.addEventListener('click', () => toggleNotes());
+  closeNotesBtn.addEventListener('click', () => toggleNotes(false));
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+      case 'PageDown':
+      case ' ':
+      case 'Enter':
+        e.preventDefault();
+        nextAction(e.shiftKey);
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+      case 'PageUp':
+      case 'Backspace':
+        e.preventDefault();
+        prevAction(e.shiftKey);
+        break;
+      case 'n':
+      case 'N':
+        toggleNotes();
+        break;
+      case 'f':
+      case 'F':
+        toggleFullscreen();
+        break;
+      case 'Escape':
+        toggleNotes(false);
+        break;
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hm = window.location.hash.match(/^#slide-(\d+)$/);
+    if (hm) {
+      const idx = parseInt(hm[1], 10) - 1;
+      if (idx !== currentIdx) goToSlide(idx);
+    }
+  });
+
+  const m = window.location.hash.match(/^#slide-(\d+)$/);
+  goToSlide(m ? parseInt(m[1], 10) - 1 : 0);
+})();
+
+</script>
+</body>
+</html>
