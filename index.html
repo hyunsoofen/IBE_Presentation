@@ -985,26 +985,30 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 11 — 3-2 Tesla Data Engine Flywheel
+           SLIDE 11 — 3-2 Tesla Data Engine Flywheel (Fleet Learning)
            ================================================================= -->
-      <section class="slide" data-slide="11" data-theme="light" data-title="3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진">
+      <section class="slide" data-slide="11" data-theme="light" data-title="3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진 (Fleet Learning)">
         <div class="slide-inner">
           <header class="slide-header">
             <div class="slide-kicker">
-              <span class="ch-tag"><span class="ch-dot"></span>3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진</span>
+              <span class="ch-tag"><span class="ch-dot"></span>3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진 (Fleet Learning)</span>
+              <span class="pill pill--soft">무조건 수집 X · 트리거 기반 선별 수집</span>
             </div>
             <h2 class="slide-headline">
-              테슬라는 <span class="em">AI가 틀린 순간을 스스로 골라 모으고, 현실이 채점하고, 고친 모델이 다시 도는 루프</span>로<br />
-              사람 손 없이도 고객이 운전할수록 남이 가질 수 없는 운전 노하우가 쌓임
+              테슬라는 통신·스토리지 한계를 넘기 위해 <span class="em">5가지 트리거로 AI가 틀린 순간만 30초~1분 클립으로 선별·Wi-Fi 전송</span>하고,<br />
+              자동 라벨링·재학습·OTA 배포까지 사람 손 없이 도는 저비용 데이터 엔진을 구축함
             </h2>
           </header>
 
           <div class="slide-body">
             <div class="s11-grid">
-              <!-- Left Animated Flywheel -->
-              <div class="spot-group spot-surface" data-spot="1" style="display:flex;flex-direction:column;gap:10px;min-height:0">
-                <div class="section-bar reveal" style="--d:60ms">Tesla 데이터 엔진 — 고객이 운전할수록 사람 손 없이 도는 네 단계</div>
-                <div class="flywheel-stage reveal" style="--d:140ms" id="teslaFlywheel">
+              <!-- Left Animated Flywheel + Fleet Transfer Strip -->
+              <div class="spot-group spot-surface" data-spot="1" style="display:flex;flex-direction:column;gap:8px;min-height:0">
+                <div class="section-bar reveal" style="--d:60ms">
+                  <span>Tesla 데이터 엔진 — 선별 수집(5 트리거) · 저비용 전송 · 자동 라벨링 루프</span>
+                  <span class="pill pill--accent">Fleet Learning</span>
+                </div>
+                <div class="flywheel-stage s11-stage-v2 reveal" style="--d:140ms" id="teslaFlywheel">
                   <!-- Animated SVG Loop Arrows -->
                   <svg class="flywheel-svg" viewBox="0 0 800 420" preserveAspectRatio="none">
                     <defs>
@@ -1013,106 +1017,121 @@
                       </marker>
                     </defs>
                     <!-- 1 -> 2 (Top) -->
-                    <path d="M 355 95 L 445 95" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    <path d="M 362 95 L 438 95" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
                     <!-- 2 -> 3 (Right) -->
-                    <path d="M 610 192 L 610 232" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    <path d="M 610 198 L 610 226" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
                     <!-- 3 -> 4 (Bottom) -->
-                    <path d="M 445 325 L 355 325" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    <path d="M 438 325 L 362 325" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
                     <!-- 4 -> 1 (Left) -->
-                    <path d="M 190 232 L 190 192" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    <path d="M 190 226 L 190 198" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
                   </svg>
 
-                  <div class="flywheel-hub">쓸수록<br />똑똑해짐</div>
-                  <div class="fw-redesign-tag">①·④ = 재설계<br />일·제품을 다시 짜야 생김</div>
+                  <div class="flywheel-hub">Fleet<br />Learning</div>
+                  <div class="fw-redesign-tag">①·④ = 재설계<br />제품·일을 다시 짜야 생김</div>
 
                   <!-- Step 1 -->
                   <div class="fw-node" data-fw="1">
                     <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">1</span>저절로 쌓임</div>
-                      <span class="pill pill--soft">자동</span>
+                      <div class="fw-node-title"><span class="pipe-num">1</span>저절로 쌓임 (로컬 버퍼)</div>
+                      <span class="pill pill--soft">상시 기록</span>
                     </div>
-                    <div class="fw-node-lead">고객이 운전하는 것 자체가 데이터</div>
-                    <div class="fw-node-body">차량 수백만 대 · 하루 2,900만 마일<br />FSD 누적 100억 마일 · 수집 비용 ≈ 0</div>
+                    <div class="fw-node-lead">8개 카메라 · 센서(GPS·IMU·조향) 상시 덮어쓰기</div>
+                    <div class="fw-node-body">차량 수백만 대 · FSD 누적 100억 마일<br />트리거 시 <b>전후 30초~1분 클립</b>만 추출 보관</div>
                   </div>
 
-                  <!-- Step 2 -->
+                  <!-- Step 2: 5 Triggers -->
                   <div class="fw-node" data-fw="2">
                     <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">2</span>AI가 고름</div>
-                      <span class="pill pill--soft">자동</span>
+                      <div class="fw-node-title"><span class="pipe-num">2</span>AI가 고름 (5대 트리거)</div>
+                      <span class="pill pill--accent">선별 추출</span>
                     </div>
-                    <div class="fw-node-lead">AI가 틀린 순간만 자동으로 골라 올림</div>
-                    <div class="fw-node-body">운전자가 핸들을 넘겨받은 순간 · AI 판단이 사람과 다른 순간(섀도 모드) = 트리거</div>
+                    <div class="trigger-chips">
+                      <span class="t-chip" title="FSD 주행 중 핸들·브레이크 강제 해제 (가장 값진 Edge Case)"><b>① 운전자 개입</b> · 핸들/브레이크 해제</span>
+                      <span class="t-chip" title="수동 운전 시 백그라운드 AI 가상 판단과 실제 조작 불일치"><b>② 쉐도우 모드</b> · 가상판단 불일치</span>
+                      <span class="t-chip" title="엔지니어 무선 수배령(자전거 거치 차량·쓰러진 라바콘 등)"><b>③ 캠페인 타겟팅</b> · 무선 수배령</span>
+                      <span class="t-chip" title="해제 직후 화면 버튼으로 음성 메모 남긴 구간 우선 수집"><b>④ 음성 피드백</b> · 운전자 메모</span>
+                      <span class="t-chip" title="AEB 작동·전방 충돌 경고·급회피·에어백 전개 전후 기록"><b>⑤ 긴급 안전</b> · AEB/충돌경고</span>
+                    </div>
                   </div>
 
                   <!-- Step 4 (bottom-left) -->
                   <div class="fw-node" data-fw="4">
                     <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">4</span>다시 돌아감</div>
-                      <span class="pill pill--soft">자동</span>
+                      <div class="fw-node-title"><span class="pipe-num">4</span>다시 돌아감 (OTA 배포)</div>
+                      <span class="pill pill--soft">선순환</span>
                     </div>
-                    <div class="fw-node-lead">다시 학습한 모델을 OTA로 모든 차에 배포</div>
-                    <div class="fw-node-body">새 버전이 다시 달리며 다음 틀린 순간을 찾음 → ①로</div>
+                    <div class="fw-node-lead">개선된 신경망을 OTA로 전 세계 차량에 무선 배포</div>
+                    <div class="fw-node-body">새 버전이 다시 달리며 다음 희귀 상황(Long-tail) 트리거를 탐지 → ①로 반복</div>
                   </div>
 
                   <!-- Step 3 (bottom-right) -->
                   <div class="fw-node" data-fw="3">
                     <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">3</span>현실이 채점</div>
-                      <span class="pill pill--soft">자동</span>
+                      <div class="fw-node-title"><span class="pipe-num">3</span>전송 &amp; 자동 라벨링</div>
+                      <span class="pill pill--soft">저비용·자동</span>
                     </div>
-                    <div class="fw-node-lead">운전자의 실제 행동이 곧 정답 라벨</div>
-                    <div class="fw-node-body">사람이 따로 라벨을 달지 않음 —<br />고친 운전 = AI가 배울 답</div>
+                    <div class="fw-node-lead">주차 중 Wi-Fi 백그라운드 업로드 → Auto-Labeling</div>
+                    <div class="fw-node-body">동의 차량만 <b>VIN 분리 익명화</b> 전송 · 운전자 실제 조작 + 자동 라벨링으로 재학습 투입</div>
                   </div>
+                </div>
+
+                <!-- Concise How-it-transfers strip -->
+                <div class="fleet-transfer-bar reveal" style="--d:200ms">
+                  <span class="ft-label">어떻게 전송하나</span>
+                  <span><b>로컬 버퍼</b> 전후 30초~1분 클립 추출</span>
+                  <span class="ft-arr">→</span>
+                  <span><b>Wi-Fi 업로드</b> 주차 시 대용량 전송 (LTE는 소용량·긴급만)</span>
+                  <span class="ft-arr">→</span>
+                  <span><b>익명화</b> 공유 동의 차량 · VIN 분리</span>
                 </div>
               </div>
 
               <!-- Right: 4 Diagnostic Questions -->
-              <div class="spot-group spot-surface" data-spot="2" style="display:flex;flex-direction:column;gap:10px;min-height:0">
+              <div class="spot-group spot-surface" data-spot="2" style="display:flex;flex-direction:column;gap:8px;min-height:0">
                 <div class="section-bar reveal" style="--d:100ms">인사이트 — 우리 일에 옮기면</div>
-                <div style="font-size:14.7px;color:var(--ink-muted)">AI가 노하우를 자동으로 쌓으려면 네 가지를 물어야 함 (항목에 마우스를 올리면 좌측 루프와 연결됨)</div>
+                <div style="font-size:14px;color:var(--ink-muted)">전부 모으지 않고 저비용으로 노하우를 쌓으려면 네 가지를 물어야 함 (항목 호버 시 좌측 연동)</div>
 
                 <div class="diag-list reveal" style="--d:180ms">
                   <div class="diag-item" data-fw="1">
                     <span class="pipe-num">1</span>
                     <div>
                       <div class="diag-q">일하면 기록이 저절로 남는가</div>
-                      <div class="diag-sub">따로 입력하는 기록은 쌓이다 멈춤</div>
+                      <div class="diag-sub">따로 입력은 중단됨 · 로컬 버퍼처럼 업무 중 자동 기록</div>
                     </div>
                   </div>
                   <div class="diag-item" data-fw="2">
                     <span class="pipe-num">2</span>
                     <div>
-                      <div class="diag-q">AI가 틀린 곳을 골라 모으는가</div>
-                      <div class="diag-sub">사람이 AI 결과를 고친 순간이 가장 값짐</div>
+                      <div class="diag-q">AI가 틀린 ‘트리거’만 골라 모으는가</div>
+                      <div class="diag-sub">사람 개입 · 쉐도우 불일치 · 캠페인 조건으로 희귀 사례 선별</div>
                     </div>
                   </div>
                   <div class="diag-item" data-fw="3">
                     <span class="pipe-num">3</span>
                     <div>
-                      <div class="diag-q">현실의 결과가 채점하는가</div>
-                      <div class="diag-sub">매출 · 재주문 · 수율 · 성공률</div>
+                      <div class="diag-q">현실 결과와 자동 라벨링이 채점하는가</div>
+                      <div class="diag-sub">매출 · 재주문 · 수율 · 성공률 · 저비용 배치 전송/익명화</div>
                     </div>
                   </div>
                   <div class="diag-item" data-fw="4">
                     <span class="pipe-num">4</span>
                     <div>
                       <div class="diag-q">고친 AI가 다시 현장에 쓰이는가</div>
-                      <div class="diag-sub">한 번 정리로 끝나면 루프가 아님</div>
+                      <div class="diag-sub">OTA처럼 개선 모델이 현장 업무에 다시 배포돼야 루프 완성</div>
                     </div>
                   </div>
                 </div>
 
-                <div style="background:var(--accent-soft);border-radius:9px;padding:11px 14px;font-size:14.7px;color:var(--accent-deep);font-weight:700;line-height:1.5">
-                  → ①·④는 일을 다시 짜야 생김 — 재설계가 쌓기의 통로 (2-2)<br />
+                <div style="background:var(--accent-soft);border-radius:9px;padding:9px 13px;font-size:13.8px;color:var(--accent-deep);font-weight:700;line-height:1.46">
+                  → ①·④는 일을 다시 짜야 생김 — 재설계가 저비용 자동 쌓기의 통로 (2-2)<br />
                   → 4장 세 사례에서 이 네 기준으로 우리가 쌓을 자리를 찾음
                 </div>
               </div>
             </div>
 
             <div class="takeaway-bar reveal" data-spot="3" style="--d:280ms">
-              <span><strong>쓸수록 격차</strong> — 같은 모델을 빌려도 따라잡기 어려움</span>
-              <span style="font-size:15.2px;color:var(--ink-dark-secondary)">루프의 속도는 검증이 정함 — 사무 즉시 → 영업 몇 주 → R&amp;D·생산 가장 느림, 노하우가 가장 오래 남음</span>
+              <span><strong>저비용 · 고가치 선별(Fleet Learning)</strong> — 전부 모으지 않고 트리거 구간만 Wi-Fi로 모아 자동 라벨링하므로 수집 비용 ≈ 0</span>
+              <span style="font-size:14.2px;color:var(--ink-dark-secondary)">루프 속도: 사무 즉시 → 영업 몇 주 → R&amp;D·생산 가장 오래 남음</span>
             </div>
           </div>
           <span class="slide-footer-meta">11 / 22</span>

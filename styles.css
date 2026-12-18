@@ -2185,21 +2185,23 @@ html, body {
 .s11-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: 1.62fr 1fr;
-  gap: 22px;
+  grid-template-columns: 1.66fr 1fr;
+  gap: 18px;
   min-height: 0;
 }
 
 .flywheel-stage {
   position: relative;
+  flex: 1;
+  min-height: 0;
   background: var(--bg-subtle);
   border: 1px solid var(--border-light);
   border-radius: 14px;
-  padding: 20px;
+  padding: 14px 16px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 44px 56px;
+  gap: 28px 46px;
 }
 
 .flywheel-svg {
@@ -2224,8 +2226,8 @@ html, body {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 112px;
-  height: 112px;
+  width: 98px;
+  height: 98px;
   border-radius: 50%;
   background: var(--bg-dark);
   color: #ffffff;
@@ -2234,10 +2236,10 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 800;
-  line-height: 1.25;
-  box-shadow: 0 0 0 8px rgba(110, 53, 200, 0.14), 0 12px 28px rgba(20, 21, 31, 0.25);
+  line-height: 1.2;
+  box-shadow: 0 0 0 7px rgba(110, 53, 200, 0.14), 0 12px 26px rgba(20, 21, 31, 0.25);
   z-index: 3;
 }
 
@@ -2247,10 +2249,10 @@ html, body {
   background: #ffffff;
   border: 1.5px solid var(--border-light);
   border-radius: 12px;
-  padding: 15px 16px;
+  padding: 11px 13px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   transition: transform 0.25s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
 }
 
@@ -2264,49 +2266,106 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
 }
 
 .fw-node-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 18px;
+  gap: 7px;
+  font-size: 16.2px;
   font-weight: 800;
   color: var(--ink-primary);
 }
 
 .fw-node-lead {
-  font-size: 15.7px;
+  font-size: 14.2px;
   font-weight: 700;
   color: var(--accent-deep);
+  line-height: 1.35;
 }
 
 .fw-node-body {
-  font-size: 14.2px;
+  font-size: 13.4px;
   color: var(--ink-secondary);
-  line-height: 1.45;
+  line-height: 1.4;
+}
+
+.trigger-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  margin-top: 1px;
+}
+
+.t-chip {
+  display: block;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-tint);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12.2px;
+  color: var(--ink-primary);
+  line-height: 1.32;
+}
+
+.t-chip b {
+  color: var(--accent-deep);
+  font-weight: 800;
+}
+
+.fleet-transfer-bar {
+  background: #ffffff;
+  border: 1.5px solid var(--accent-tint);
+  border-radius: 9px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+}
+
+.fleet-transfer-bar .ft-label {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 11.8px;
+  padding: 2.5px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.fleet-transfer-bar .ft-arr {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.fleet-transfer-bar b {
+  color: var(--ink-primary);
 }
 
 .fw-redesign-tag {
   position: absolute;
-  left: 16px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 4;
   background: var(--accent);
   color: #ffffff;
-  font-size: 13.2px;
+  font-size: 12.2px;
   font-weight: 700;
-  padding: 5px 9px;
+  padding: 4px 8px;
   border-radius: 6px;
-  line-height: 1.3;
+  line-height: 1.28;
   box-shadow: 0 6px 16px rgba(110, 53, 200, 0.3);
 }
 
 .diag-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   flex: 1;
 }
 
@@ -2314,10 +2373,10 @@ html, body {
   background: #ffffff;
   border: 1.5px solid var(--border-light);
   border-radius: 10px;
-  padding: 11px 14px;
+  padding: 9px 12px;
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 10px;
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
@@ -2329,15 +2388,16 @@ html, body {
 }
 
 .diag-q {
-  font-size: 16.2px;
+  font-size: 15.2px;
   font-weight: 800;
   color: var(--ink-primary);
   margin-bottom: 2px;
 }
 
 .diag-sub {
-  font-size: 14.2px;
+  font-size: 13.4px;
   color: var(--ink-muted);
+  line-height: 1.38;
 }
 
 /* ==========================================================================
