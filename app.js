@@ -37,6 +37,7 @@
 
   let currentIdx = 0; // 0-based
   let s11View = 'fleet'; // 'fleet' | 'autolabel'
+  const ch4Views = { 14: 'case', 15: 'case', 16: 'case' }; // 'case' | 'engine'
   let s12Stage = 0;   // 0, 1, 2
   let s21QuoteOpen = false;
   let spotlightMode = true; // Sequential center-highlight -> dock mode (default ON)
@@ -113,26 +114,26 @@
     },
     13: {
       timing: '6:35–6:40 · 5초',
-      oneLiner: '4장 도입 — 먼저 쌓을 일 3가지 실행 사례',
-      body: '네 번째 질문입니다. 3장에서 고른 먼저 쌓을 일 세 가지, 실제로는 어떻게 돌리면 될까요.'
+      oneLiner: '4장 도입 — 테슬라식 저비용 루프와 자동 라벨링을 영업·R&D·생산에 이식한다',
+      body: '네 번째 질문입니다. 3장에서 본 테슬라의 선별 트리거 수집과 오프라인 자동 라벨링 원리를 영업·R&D·생산 세 사례에 이식하면, 실제로 어떻게 저비용 노하우 엔진이 돌까요.'
     },
     14: {
       timing: '6:40–7:45 · 65초',
-      oneLiner: 'Lumen은 도구에서 영업 방식, 전사 지표로 재설계의 단위를 키웠다.',
-      body: '미국 통신사 Lumen은 2023년 봄 Copilot 조기 도입으로 시작해, 수천 명의 영업사원에게 사내 데이터를 연결하자 고객 조사 4시간이 15분이 됐습니다. 아낀 시간은 고객 이해 중심 영업으로 옮겨 갔고, 그 가치는 연 5천만 달러로 추산됩니다. 다만 이 도구는 경쟁사도 살 수 있습니다. 살 수 없는 것은 고객과 쌓은 관계 기록입니다. 담당자가 AI 제안을 고친 곳과 이유, 계약·재주문 결과를 자동 수집·채점하는 루프를 돌립니다.',
-      qa: '수치는 모두 Lumen · Microsoft 발표(5천만 달러는 추산, 연 3.5억 달러는 전사 AI 프로그램 전체 절감). 단계 구분·병목·하단 쌓을 자리는 팀 정리.'
+      oneLiner: 'Lumen은 영업 재설계 단위를 키웠고, 여기에 선별 트리거·사후(Hindsight) 자동 라벨링을 얹으면 고객 관계 노하우를 저비용으로 전 조직에 복제할 수 있다.',
+      body: '미국 통신사 Lumen은 Copilot 조기 도입 후 사내 CRM을 연결해 고객 조사를 4시간에서 15분으로 줄이고 연 5천만 달러 가치를 만들었습니다. 다만 이 도구는 경쟁사도 살 수 있습니다. (저비용 노하우 엔진 탭 전환) 테슬라 원리를 영업에 옮기면 모든 미팅을 수동 정리할 필요가 없습니다. ① 업무 툴 자동 로깅 중 AI 제안서 대폭 수정·쉐도우 불일치·이탈 경보 등 5대 트리거가 걸린 상위 ~10% 딜만 선별 추출합니다. ② 30~90일 뒤 실제 계약·마진·재주문 결과를 결합해 오프라인 AI가 다중 접점 맥락과 승패 요인을 사후(Hindsight) 역산해 정답지를 만듭니다. ③ 추출된 승리 논리를 제안서·메일·브리핑에 동시 재투영하고, 확신도 낮은 사내 정치 맥락만 담당자가 10초 음성 검수(HITL)합니다. ④ 과거 실주 시나리오 수천 건에 가상 협상 리플레이 검증을 마친 모델만 전 영업망에 배포해, 분기 복기에서 주·일 단위 자동 진화로 단축합니다.',
+      qa: '수치는 모두 Lumen · Microsoft 발표(5천만 달러는 추산, 연 3.5억 달러는 전사 AI 프로그램 전체 절감). 저비용 노하우 엔진 4단계 설계는 테슬라 Fleet Learning + Auto-Labeling 원리를 영업에 적용한 팀 제안.'
     },
     15: {
       timing: '7:45–8:50 · 65초',
-      oneLiner: 'NotCo는 시행착오를 데이터와 AI 예측으로 바꾸고, 시식 평가를 다시 학습시켰다.',
-      body: '칠레 식품 기업 NotCo는 맛·식감 성분 DB 위에서 AI(Giuseppe)가 식물성 배합을 제안하고, 셰프와 훈련된 패널의 시식 평가를 다시 모델에 되먹입니다. Kraft Heinz와 합작해 맥앤치즈 개발을 24개월에서 8~10개월로 줄였습니다. 지능은 라이선스로 빌릴 수 있게 됐지만, 우리 원료·공정에서 빗나간 실패 기록과 시식 평가는 쌓은 쪽의 몫입니다.',
-      qa: '개발 기간은 회사 측 주장(외부 검증 아님). 맛의 최종 판단은 여전히 사람. 근거: The Spoon, Tech Brew(’21), Food Dive(’22.2 합작, ’25.4 라이선스).'
+      oneLiner: 'NotCo는 시식 평가를 되먹였고, 여기에 오차 트리거·다중 배치 사후 자동 라벨링을 얹으면 고비용 실물 실험·시식을 경계 후보에만 집중할 수 있다.',
+      body: '칠레 식품 기업 NotCo는 성분 DB 위에서 AI(Giuseppe)가 식물성 배합을 제안하고 시식 평가를 되먹여 Kraft Heinz 합작 제품 개발을 24개월에서 8~10개월로 줄였습니다. (저비용 노하우 엔진 탭 전환) 테슬라 원리를 R&D에 이식하면 비싼 실험을 전부 수동 기록하지 않습니다. ① 전자저울·분석기 계측치를 자동 버퍼링하다가 AI 예측과 실측 편차가 큰 실패 배합·연구원 수동 보정·공정 이상 등 5대 트리거 배합만 선별 수집합니다. ② 서로 다른 원료 로트·공정의 다중 배치를 합쳐 3D 물성 지형도를 복원하고, 4주~6개월 뒤 유통기한·산화·재구매 결과를 사후(Hindsight) 역추적해 4D 정답지를 자동 부여합니다. ③ 성분-관능 라벨을 동시 재투영하고, 기기가 못 재는 미묘한 풍미·식감 경계만 셰프·훈련 패널이 검수(HITL)합니다. ④ 수만 개 조합을 가상 배합 시뮬레이션으로 먼저 검증한 뒤 상위 후보만 실물 실험으로 돌려 시행착오 비용을 대폭 줄입니다.',
+      qa: '개발 기간은 회사 측 주장(외부 검증 아님). 맛의 최종 판단은 여전히 사람. 근거: The Spoon, Tech Brew(’21), Food Dive(’22.2 합작, ’25.4 라이선스). R&D 저비용 엔진 4단계는 테슬라 Auto-Labeling 원리 적용안.'
     },
     16: {
       timing: '8:50–10:00 · 70초',
-      oneLiner: '아마존은 로봇을 더하는 데서 시작해 작업 흐름, 건물, 전체 관제로 재설계 범위를 넓히며 현장 데이터를 쌓았다.',
-      body: '아마존은 2012년 Kiva 로봇에서 시작해 작업 흐름(Sequoia, 최대 75% 속도↑), 로봇 전제 5층 신축 건물(Shreveport, 로봇 10배), 그리고 100만 대를 조율하는 AI 관제(DeepFleet, 이동 시간 10% 개선)로 확장했습니다. 로봇은 살 수 있어도 10년 넘게 쌓은 현장 기록은 살 수 없습니다. 우리 라인에서 로봇이 실패해 사람이 개입한 순간과 동작을 카메라·센서로 자동 기록해 재학습합니다.',
-      qa: '수치는 아마존 자체 발표. Vulcan 75%는 품목 유형 보도 기준. 근거: Amazon(Sequoia ’23, DeepFleet ’25.7, 차세대 Proteus ’26.6), TechCrunch(’24).'
+      oneLiner: '아마존은 로봇·흐름·건물·관제로 확장했고, 여기에 엣지 30초 클립 추출·3D/4D 자동 라벨링을 적용하면 1대 라인의 실패 해결을 전 공장 플릿에 저비용 복제한다.',
+      body: '아마존은 Kiva 로봇에서 작업 흐름(Sequoia, 75% 속도↑), 로봇 전용 5층 건물(Shreveport, 10배), 100만 대 AI 관제(DeepFleet, 이동시간 10% 개선)로 확장했습니다. 여전히 약 25% 품목은 사람이 개입하는 예외 구간입니다. (저비용 노하우 엔진 탭 전환) 테슬라 원리를 생산·물류에 이식하면 수만 시간 CCTV를 저장·라벨링할 필요가 없습니다. ① 로봇 카메라·촉각 센서를 엣지에 상시 덮어쓰다 작업자 개입·미스그립·신규 SKU 캠페인 등 5대 트리거 시 전후 30초 클립만 야간 유휴 사내망으로 전송해 저장·통신비를 95% 줄입니다. ② 오버헤드·손목 카메라와 촉각 데이터를 서버에서 정합해 3D Voxel을 복원하고 전후 프레임 사후 분석(Hindsight)으로 파지 실패 4D 궤적을 역산합니다. ③ 3D 파지 라벨을 다각도·관절 좌표에 동시 재투영하고, 미등록 포장 파손·이물질만 엔지니어가 클릭 검수(HITL)합니다. ④ 디지털 트윈에서 수만 회 리플레이 검증을 통과한 모델만 전 라인 플릿에 OTA 동시 배포해 수개월 걸리던 현장 튜닝을 며칠 단위로 압축합니다.',
+      qa: '수치는 아마존 자체 발표. Vulcan 75%는 품목 유형 보도 기준. 근거: Amazon(Sequoia ’23, DeepFleet ’25.7, 차세대 Proteus ’26.6), TechCrunch(’24). 생산/물류 저비용 엔진 4단계는 테슬라 Fleet Learning + Auto-Labeling 원리 적용안.'
     },
     17: {
       timing: '10:00–10:05 · 5초',
@@ -348,6 +349,53 @@
       setSlide11View(btn.dataset.s11View);
     });
   });
+
+  /* ------------------------------------------------------------------------
+     Slides 14, 15, 16 — Chapter 4 Dual View (Redesign Case / Low-Cost Engine)
+     ------------------------------------------------------------------------ */
+  function setCh4View(slideNum, view, { resetSpot = false, silent = false } = {}) {
+    if (!(slideNum in ch4Views)) return;
+    const nextView = view === 'engine' ? 'engine' : 'case';
+    ch4Views[slideNum] = nextView;
+
+    const body = document.getElementById(`dvBody${slideNum}`);
+    if (body) body.setAttribute('data-dv-view', nextView);
+
+    const tabs = document.querySelectorAll(`[data-dv-tabs="${slideNum}"] .s11-vtab`);
+    tabs.forEach(tab => tab.classList.toggle('is-active', tab.dataset.dvSet === nextView));
+
+    if (silent) return;
+
+    const slideEl = slides[slideNum - 1];
+    if (currentIdx === slideNum - 1 && slideEl) {
+      if (nextView === 'engine') {
+        clearSpotClasses(slideEl);
+        currentSpotStep = 0;
+      } else if (spotlightMode) {
+        const items = getSpotItems(slideEl);
+        const targetStep = resetSpot ? 1 : items.length + 1;
+        applySpotStep(slideEl, targetStep, { immediate: !resetSpot });
+      } else {
+        clearSpotClasses(slideEl);
+        currentSpotStep = 0;
+      }
+    }
+    if (typeof updateCounter === 'function') updateCounter();
+  }
+
+  document.querySelectorAll('button[data-dv-target]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetNum = parseInt(btn.dataset.dvTarget, 10);
+      setCh4View(targetNum, btn.dataset.dvSet);
+    });
+  });
+
+  function isSecondaryDualView(slideNum) {
+    if (slideNum === 11) return s11View === 'autolabel';
+    if (slideNum in ch4Views) return ch4Views[slideNum] === 'engine';
+    return false;
+  }
 
   /* ------------------------------------------------------------------------
      Slide 12 — Interactive 63 -> 18 -> 7 Funnel Controls
@@ -652,12 +700,13 @@
     spotModeBtn?.classList.toggle('is-active', spotlightMode);
     const activeSlide = slides[currentIdx];
     const items = getSpotItems(activeSlide);
+    const slideNum = currentIdx + 1;
     if (!spotlightMode) {
       slides.forEach(clearSpotClasses);
       currentSpotStep = 0;
-      if (currentIdx + 1 === 18) animateSkillHubCounters();
+      if (slideNum === 18) animateSkillHubCounters();
       updateCounter();
-    } else if (items.length && !(currentIdx + 1 === 11 && s11View === 'autolabel')) {
+    } else if (items.length && !isSecondaryDualView(slideNum)) {
       applySpotStep(activeSlide, 1, { immediate: false });
     } else {
       updateCounter();
@@ -686,6 +735,8 @@
 
     if (slideNum === 11 && s11View === 'autolabel') {
       extra = ' · Auto-Labeling';
+    } else if (slideNum in ch4Views && ch4Views[slideNum] === 'engine') {
+      extra = ' · 노하우 엔진';
     } else if (slideNum === 12) {
       extra = ` · ${s12Stage + 1}/3`;
     } else if (slideNum === 21) {
@@ -730,6 +781,9 @@
     if (slideNum === 11 && resetSteps) {
       setSlide11View('fleet', { silent: true });
     }
+    if (slideNum in ch4Views && resetSteps) {
+      setCh4View(slideNum, 'case', { silent: true });
+    }
     if (slideNum === 12 && resetSteps) {
       setSlide12Stage(0);
     }
@@ -739,7 +793,7 @@
 
     // Spotlight sequential highlight initialization on content slides
     const spotItems = getSpotItems(activeSlide);
-    if (spotlightMode && spotItems.length && !(slideNum === 11 && s11View === 'autolabel')) {
+    if (spotlightMode && spotItems.length && !isSecondaryDualView(slideNum)) {
       const startStep = startFull ? spotItems.length + 1 : 1;
       applySpotStep(activeSlide, startStep, { immediate: startFull });
     } else {
@@ -755,8 +809,8 @@
     const spotItems = getSpotItems(activeSlide);
 
     if (!skipSteps) {
-      // Slide 11 Auto-Labeling view: advance directly to Slide 12
-      if (slideNum === 11 && s11View === 'autolabel') {
+      // Secondary dual-view (Slide 11 Auto-Labeling / Slides 14-16 Know-How Engine): advance to next slide
+      if (isSecondaryDualView(slideNum)) {
         if (currentIdx < totalSlides - 1) goToSlide(currentIdx + 1);
         return;
       }
@@ -768,6 +822,11 @@
       // Slide 11 Fleet full view -> switch to Auto-Labeling 4-stage deep dive before Slide 12
       if (slideNum === 11 && s11View === 'fleet') {
         setSlide11View('autolabel');
+        return;
+      }
+      // Chapter 4 case full view -> switch to Tesla-style Low-Cost Know-How Engine view before next slide
+      if (slideNum in ch4Views && ch4Views[slideNum] === 'case') {
+        setCh4View(slideNum, 'engine');
         return;
       }
       // Slide 12 multi-step filter: 63 -> 18 -> 7 before moving to Slide 13
@@ -796,6 +855,10 @@
     if (!skipSteps) {
       if (slideNum === 11 && s11View === 'autolabel') {
         setSlide11View('fleet');
+        return;
+      }
+      if (slideNum in ch4Views && ch4Views[slideNum] === 'engine') {
+        setCh4View(slideNum, 'case');
         return;
       }
       if (spotlightMode && spotItems.length && currentSpotStep > 1) {

@@ -1399,8 +1399,8 @@
             <div class="reveal" style="--d:280ms">
               <span class="chapter-hyp-label">가설</span>
               <p class="chapter-hyp-text">
-                AI로 일을 다시 짜 기록이 저절로 남게 하고,<br />
-                사람이 고친 판단을 결과와 함께 쌓으면 세 일 모두 루프가 돈다
+                테슬라의 선별 트리거 수집과 오프라인 자동 라벨링 원리를 이식하면,<br />
+                영업 · R&amp;D · 생산 세 일 모두 저비용으로 독자 노하우를 쌓는 데이터 엔진이 돈다
               </p>
             </div>
           </div>
@@ -1409,131 +1409,230 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 14 — 4-1 Sales: Lumen
+           SLIDE 14 — 4-1 Sales: Lumen + Tesla-style Low-Cost Know-How Engine
            ================================================================= -->
-      <section class="slide" data-slide="14" data-theme="light" data-title="4-1. 영업 — Lumen 영업사원의 일은 어떻게 재설계됐나">
+      <section class="slide" data-slide="14" data-theme="light" data-title="4-1. 영업 — Lumen 재설계 &amp; 저비용 노하우 엔진">
         <div class="slide-inner">
           <header class="slide-header">
             <div class="slide-kicker">
-              <span class="ch-tag"><span class="ch-dot"></span>4-1. 영업 — Lumen 영업사원의 일은 어떻게 재설계됐나</span>
+              <span class="ch-tag"><span class="ch-dot"></span>4-1. 영업 — Lumen 업무 재설계 &amp; 테슬라식 저비용 노하우 엔진</span>
+              <div class="s11-view-tabs" data-dv-tabs="14">
+                <button class="s11-vtab is-active" data-dv-target="14" data-dv-set="case" type="button">① 업무 재설계 사례 (4단계)</button>
+                <button class="s11-vtab" data-dv-target="14" data-dv-set="engine" type="button">② 저비용 노하우 엔진 (자동 라벨링)</button>
+              </div>
             </div>
             <h2 class="slide-headline">
-              Lumen은 <span class="em">도구 → 영업 전용 → 영업 방식 → 전사 지표</span> 순으로 재설계의 단위를 키웠고,<br />
-              단계마다 앞의 병목을 풀며 사내 고객 데이터를 AI에 연결해 쓸모를 키움
+              Lumen은 <span class="em">도구 → 영업 전용 → 영업 방식 → 전사 지표</span> 순으로 재설계했고, 여기에 <span class="em">선별 트리거 수집 · 사후 자동 라벨링</span>을<br />
+              얹으면 모든 미팅을 수동 정리하지 않고도 고객 관계 노하우를 저비용으로 축적함
             </h2>
           </header>
 
-          <div class="slide-body">
-            <div class="redesign-grid">
-              <div class="rg-row-labels">
-                <div class="rg-label top">재설계의 단위 →</div>
-                <div class="rg-label">개념도</div>
-                <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
-                <div class="rg-label">성과 · 규모<br />(Lumen 발표)</div>
-                <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+          <div class="slide-body" id="dvBody14" data-dv-view="case">
+            <!-- VIEW 1: Lumen 4-Stage Redesign Case + Blueprint Summary -->
+            <div class="dv-panel-primary">
+              <div class="redesign-grid">
+                <div class="rg-row-labels">
+                  <div class="rg-label top">재설계의 단위 →</div>
+                  <div class="rg-label">개념도</div>
+                  <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
+                  <div class="rg-label">성과 · 규모<br />(Lumen 발표)</div>
+                  <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="rg-col spot-surface reveal" data-spot="1" style="--d:80ms">
+                  <div class="rg-step-head"><span class="yr">’23 봄</span> 전사 도구부터</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">메일 · 회의를 AI가 요약</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="8" y="14" width="60" height="34" rx="6" fill="#fff" stroke="#c8cade" />
+                      <text x="38" y="35" text-anchor="middle" font-size="12.5" fill="#3f4152" font-weight="700">메일·회의</text>
+                      <path d="M72 31 H94" stroke="#7d3ed5" stroke-width="2" />
+                      <circle cx="106" cy="31" r="14" fill="#6e35c8" />
+                      <text x="106" y="35" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">AI</text>
+                      <path d="M122 31 H142" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="144" y="14" width="58" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                      <text x="173" y="35" text-anchor="middle" font-size="12.5" fill="#4e2296" font-weight="700">AI 요약</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>사무 도구</strong>Copilot 조기 도입 — 영업 · 고객 팀이 메일 맥락을 보강하고 실행 항목을 요약</div>
+                  <div class="rg-metric"><div class="rg-metric-val">전 부서</div><div class="rg-metric-sub">엔지니어링 · 영업까지 확대</div></div>
+                  <div class="rg-bottleneck">범용 도구라 우리 고객 · 상품 정보를 모름</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="rg-col spot-surface reveal" data-spot="2" style="--d:140ms">
+                  <div class="rg-step-head"><span class="yr">’24</span> 영업 전용으로</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">고객 조사 → 후속 메일</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="6" y="12" width="56" height="38" rx="6" fill="#e9ebf5" stroke="#989ab0" />
+                      <text x="34" y="35" text-anchor="middle" font-size="12" fill="#3f4152" font-weight="700">사내 CRM</text>
+                      <path d="M64 31 H82" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="84" y="14" width="50" height="34" rx="6" fill="#6e35c8" />
+                      <text x="109" y="35" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">고객조사</text>
+                      <path d="M136 31 H150" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="152" y="14" width="52" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                      <text x="178" y="35" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">후속메일</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>영업 전 과정</strong>영업용 Copilot을 수천 명에게 도입, 사내 데이터를 연결해 고객 파악 · 미팅 요약 · 후속 메시지까지</div>
+                  <div class="rg-metric"><div class="rg-metric-val">4시간 → 15분</div><div class="rg-metric-sub">고객 조사 시간 (Lumen 발표)</div></div>
+                  <div class="rg-bottleneck">시간은 줄었지만 영업 방식은 그대로</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="rg-col step-3 spot-surface reveal" data-spot="3" style="--d:200ms">
+                  <div class="rg-step-head"><span class="yr">’24~</span> 영업 방식을 바꾼다</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">거래 중심 → 고객 이해 중심</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <circle cx="44" cy="31" r="20" fill="#eceef5" stroke="#989ab0" />
+                      <text x="44" y="35" text-anchor="middle" font-size="14" fill="#52566b" font-weight="800">$</text>
+                      <path d="M72 31 H118" stroke="#7d3ed5" stroke-width="2.5" stroke-dasharray="4 3" />
+                      <polygon points="118,26 126,31 118,36" fill="#7d3ed5" />
+                      <rect x="132" y="12" width="70" height="38" rx="19" fill="#6e35c8" />
+                      <text x="167" y="35" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">고객 이해</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>영업 방식</strong>아낀 시간으로 거래 판매 중심에서 고객 이해 중심 영업으로 전환 (Microsoft 소개)</div>
+                  <div class="rg-metric"><div class="rg-metric-val">연 $5,000만</div><div class="rg-metric-sub">회수 시간의 매출 가치 (추산)</div></div>
+                  <div class="rg-bottleneck">효과가 개인 단위 — 전사 지표로 모아야 함</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="rg-col step-4 spot-surface reveal" data-spot="4" style="--d:260ms">
+                  <div class="rg-step-head"><span class="yr">’25</span> 전사 지표로 관리</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">AI 효과를 수치로 추적</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="26" y="38" width="22" height="16" rx="3" fill="#c4b5f5" />
+                      <rect x="58" y="28" width="22" height="26" rx="3" fill="#9a7be8" />
+                      <rect x="90" y="18" width="22" height="36" rx="3" fill="#7d3ed5" />
+                      <rect x="122" y="10" width="22" height="44" rx="3" fill="#4e2296" />
+                      <rect x="154" y="14" width="42" height="22" rx="5" fill="#181926" />
+                      <text x="175" y="29" text-anchor="middle" font-size="12" fill="#c4b5f5" font-weight="800">KPI</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>전사 지표</strong>영업 밖으로 확대하고 효과를 KPI로 관리 — 장애 감소, 고객 질문 응답 시간 단축</div>
+                  <div class="rg-metric"><div class="rg-metric-val">연 $3.5억</div><div class="rg-metric-sub">’25 전사 AI 절감 · ’27 목표 $10억</div></div>
+                  <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">같은 도구는 경쟁사도 삼 — 관계 기록은 못 삼</div>
+                </div>
               </div>
 
-              <!-- Step 1 -->
-              <div class="rg-col spot-surface reveal" data-spot="1" style="--d:80ms">
-                <div class="rg-step-head"><span class="yr">’23 봄</span> 전사 도구부터</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">메일 · 회의를 AI가 요약</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="8" y="14" width="60" height="34" rx="6" fill="#fff" stroke="#c8cade" />
-                    <text x="38" y="35" text-anchor="middle" font-size="12.5" fill="#3f4152" font-weight="700">메일·회의</text>
-                    <path d="M72 31 H94" stroke="#7d3ed5" stroke-width="2" />
-                    <circle cx="106" cy="31" r="14" fill="#6e35c8" />
-                    <text x="106" y="35" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">AI</text>
-                    <path d="M122 31 H142" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="144" y="14" width="58" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
-                    <text x="173" y="35" text-anchor="middle" font-size="12.5" fill="#4e2296" font-weight="700">AI 요약</text>
-                  </svg>
+              <!-- Know-how Blueprint -->
+              <div class="blueprint-bar reveal" data-spot="5" style="--d:320ms">
+                <div class="bp-title">
+                  <h4>우리가 노하우를<br />쌓을 자리</h4>
+                  <span>Tesla 루프 · 자동 라벨링 적용</span>
+                  <button class="bp-drill-btn" data-dv-target="14" data-dv-set="engine" type="button">저비용 엔진 상세 ↗</button>
                 </div>
-                <div class="rg-change"><strong>사무 도구</strong>Copilot 조기 도입 — 영업 · 고객 팀이 메일 맥락을 보강하고 실행 항목을 요약</div>
-                <div class="rg-metric"><div class="rg-metric-val">전 부서</div><div class="rg-metric-sub">엔지니어링 · 영업까지 확대</div></div>
-                <div class="rg-bottleneck">범용 도구라 우리 고객 · 상품 정보를 모름</div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="rg-col spot-surface reveal" data-spot="2" style="--d:140ms">
-                <div class="rg-step-head"><span class="yr">’24</span> 영업 전용으로</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">고객 조사 → 후속 메일</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="6" y="12" width="56" height="38" rx="6" fill="#e9ebf5" stroke="#989ab0" />
-                    <text x="34" y="35" text-anchor="middle" font-size="12" fill="#3f4152" font-weight="700">사내 CRM</text>
-                    <path d="M64 31 H82" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="84" y="14" width="50" height="34" rx="6" fill="#6e35c8" />
-                    <text x="109" y="35" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">고객조사</text>
-                    <path d="M136 31 H150" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="152" y="14" width="52" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
-                    <text x="178" y="35" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">후속메일</text>
-                  </svg>
+                <div>
+                  <div class="bp-block-label">선택한 데이터 · 3-1 기준 (Value↑ × 독자 데이터)</div>
+                  <div class="bp-data-main">담당자가 AI 제안을 고친 순간(트리거)과, 30~90일 뒤 계약·마진·재주문 결과</div>
+                  <div class="bp-data-crit">① Value↑: 수주율·가격 방어가 매출을 가름 &nbsp;|&nbsp; ② 독자: 외부 불가 고객 의사결정·협상 맥락</div>
                 </div>
-                <div class="rg-change"><strong>영업 전 과정</strong>영업용 Copilot을 수천 명에게 도입, 사내 데이터를 연결해 고객 파악 · 미팅 요약 · 후속 메시지까지</div>
-                <div class="rg-metric"><div class="rg-metric-val">4시간 → 15분</div><div class="rg-metric-sub">고객 조사 시간 (Lumen 발표)</div></div>
-                <div class="rg-bottleneck">시간은 줄었지만 영업 방식은 그대로</div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="rg-col step-3 spot-surface reveal" data-spot="3" style="--d:200ms">
-                <div class="rg-step-head"><span class="yr">’24~</span> 영업 방식을 바꾼다</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">거래 중심 → 고객 이해 중심</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <circle cx="44" cy="31" r="20" fill="#eceef5" stroke="#989ab0" />
-                    <text x="44" y="35" text-anchor="middle" font-size="14" fill="#52566b" font-weight="800">$</text>
-                    <path d="M72 31 H118" stroke="#7d3ed5" stroke-width="2.5" stroke-dasharray="4 3" />
-                    <polygon points="118,26 126,31 118,36" fill="#7d3ed5" />
-                    <rect x="132" y="12" width="70" height="38" rx="19" fill="#6e35c8" />
-                    <text x="167" y="35" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">고객 이해</text>
-                  </svg>
+                <div class="bp-arrow">→</div>
+                <div>
+                  <div class="bp-block-label">저비용 자동 구축 · 3-2 기준 (선별 트리거 + 오프라인 자동 라벨링)</div>
+                  <div class="bp-loop-list">
+                    <div><b>① 선별 트리거</b> 전수 기록 대신 AI 초안 대폭 수정·이탈 징후 딜만 추출</div>
+                    <div><b>② 사후 자동 라벨링</b> 30~90일 뒤 계약 결과로 오프라인 AI가 승패 요인 역산</div>
+                    <div><b>③ 예외만 검수(HITL)</b> 확신도 낮은 정치적 맥락만 담당자가 10초 음성 확인</div>
+                    <div><b>④ 가상 검증·OTA</b> 과거 실주 시나리오 리플레이 후 전 영업망 브리핑 반영</div>
+                  </div>
                 </div>
-                <div class="rg-change"><strong>영업 방식</strong>아낀 시간으로 거래 판매 중심에서 고객 이해 중심 영업으로 전환 (Microsoft 소개)</div>
-                <div class="rg-metric"><div class="rg-metric-val">연 $5,000만</div><div class="rg-metric-sub">회수 시간의 매출 가치 (추산)</div></div>
-                <div class="rg-bottleneck">효과가 개인 단위 — 전사 지표로 모아야 함</div>
-              </div>
-
-              <!-- Step 4 -->
-              <div class="rg-col step-4 spot-surface reveal" data-spot="4" style="--d:260ms">
-                <div class="rg-step-head"><span class="yr">’25</span> 전사 지표로 관리</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">AI 효과를 수치로 추적</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="26" y="38" width="22" height="16" rx="3" fill="#c4b5f5" />
-                    <rect x="58" y="28" width="22" height="26" rx="3" fill="#9a7be8" />
-                    <rect x="90" y="18" width="22" height="36" rx="3" fill="#7d3ed5" />
-                    <rect x="122" y="10" width="22" height="44" rx="3" fill="#4e2296" />
-                    <rect x="154" y="14" width="42" height="22" rx="5" fill="#181926" />
-                    <text x="175" y="29" text-anchor="middle" font-size="12" fill="#c4b5f5" font-weight="800">KPI</text>
-                  </svg>
-                </div>
-                <div class="rg-change"><strong>전사 지표</strong>영업 밖으로 확대하고 효과를 KPI로 관리 — 장애 감소, 고객 질문 응답 시간 단축</div>
-                <div class="rg-metric"><div class="rg-metric-val">연 $3.5억</div><div class="rg-metric-sub">’25 전사 AI 절감 · ’27 목표 $10억</div></div>
-                <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">같은 도구는 경쟁사도 삼 — 관계 기록은 못 삼</div>
               </div>
             </div>
 
-            <!-- Know-how Blueprint -->
-            <div class="blueprint-bar reveal" data-spot="5" style="--d:320ms">
-              <div class="bp-title">
-                <h4>우리가 노하우를<br />쌓을 자리</h4>
-                <span>팀 정리</span>
+            <!-- VIEW 2: Tesla-Style Low-Cost Know-How Engine & Auto-Labeling for Sales -->
+            <div class="dv-panel-secondary">
+              <div class="al-principle-bar">
+                <span class="pill pill--accent">영업 저비용 노하우 엔진 원리</span>
+                <span>모든 영업 미팅·메일을 수동 정리하지 않는다 — <b>트리거가 걸린 고가치 딜(상위 ~10%)만 자동 추출</b>해 <b>사후(Hindsight) 계약 결과로 오프라인 AI가 자동 라벨링</b>, 영업 담당자는 <b>애매한 예외만 10초 검수(HITL)</b></span>
+                <button class="s11-back-btn" data-dv-target="14" data-dv-set="case" type="button">← 재설계 사례 보기</button>
               </div>
-              <div>
-                <div class="bp-block-label">선택한 데이터 · 3-1 기준 (값 × 비공개)</div>
-                <div class="bp-data-main">담당자가 AI 제안을 고친 곳과 그 이유, 그 제안의 계약 · 재주문 결과</div>
-                <div class="bp-data-crit">① 값: 계약 · 재주문으로 매출 차이가 바로 남 &nbsp;|&nbsp; ② 비공개: 고객 관계 기록 — 경쟁사가 볼 수 없음</div>
-              </div>
-              <div class="bp-arrow">→</div>
-              <div>
-                <div class="bp-block-label">어떻게 자동화하나 · 3-2 기준 (사람 손 없이 도는 네 고리)</div>
-                <div class="bp-loop-list">
-                  <div><b>① 저절로 쌓임</b> 미팅·통화 녹음 AI 요약 자동 저장 · 고친 이유는 음성 한마디</div>
-                  <div><b>② AI가 고름</b> AI 초안과 실제 발송본 자동 비교 → 고친 곳만 수집</div>
-                  <div><b>③ 현실이 채점</b> CRM의 계약 · 재주문 결과로 고친 제안을 자동 채점</div>
-                  <div><b>④ 다시 돌아감</b> 다음 미팅 브리핑에 이 기록이 먼저 뜨고, 매월 모델 갱신</div>
+
+              <div class="al-stages-grid">
+                <!-- Stage 1 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 01</span>
+                    <span class="pill pill--soft">로컬 버퍼 · 5 트리거</span>
+                  </div>
+                  <h3>업무 툴 자동 로깅 &amp;<br />고가치 딜 선별 추출</h3>
+                  <div class="al-block">
+                    <strong>무입력 상시 버퍼링</strong>
+                    <p>메일·CRM·화상회의 녹음·제안서 버전 이력을 업무 툴에서 자동 임시 기록 (별도 보고서 작성 0)</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>영업 5대 트리거 선별</strong>
+                    <p>① <b>담당자 개입</b>(AI 제안·견적 대폭 수정) ② <b>쉐도우 불일치</b>(AI 추천 vs 실제 제안) ③ <b>캠페인 타겟팅</b>(경쟁 방어·신규 딜) ④ <b>10초 음성 메모</b> ⑤ <b>이탈·실주 경보</b></p>
+                  </div>
+                  <div class="al-foot">전체 미팅의 ~10% 핵심 엣지 딜만 저비용 수집</div>
                 </div>
+
+                <!-- Stage 2 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 02</span>
+                    <span class="pill pill--soft">Multi-Trip · Hindsight</span>
+                  </div>
+                  <h3>다중 접점 결합 &amp;<br />‘사후 결과’ 오프라인 역산</h3>
+                  <div class="al-block">
+                    <strong>다중 접점 고객 지도 (Multi-Trip)</strong>
+                    <p>영업·프리세일즈·CS가 같은 고객과 나눈 기록을 서버에서 통합해 <b>고객별 의사결정 구조(3D 맥락)</b> 복원</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>미래 계약 결과로 사후 추적 (Hindsight)</strong>
+                    <p>미팅 당시엔 모르던 <b>30~90일 뒤 실제 수주·마진 방어·재주문 결과</b>를 CRM에서 결합해 승패를 가른 결정적 수정 지점을 오프라인 AI가 자동 역산</p>
+                  </div>
+                  <div class="al-foot">수작업 Win/Loss 분석 없이 오프라인 AI가 정답지 생성</div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="al-card is-highlight">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 03</span>
+                    <span class="pill pill--accent">Re-projection · HITL</span>
+                  </div>
+                  <h3>승리 논리 동시 재투영 &amp;<br />예외 맥락만 10초 검수</h3>
+                  <div class="al-block">
+                    <strong>1회 라벨링 → 영업 전 채널 동시 반영</strong>
+                    <p>오프라인 AI가 추출한 “승리 논리·가격 반론 대응·이탈 신호”를 <b>제안서·이메일·미팅 브리핑 템플릿 전체에 자동 투영</b></p>
+                  </div>
+                  <div class="al-block">
+                    <strong>인간 개입 (Human-in-the-Loop)</strong>
+                    <p>AI 확신도가 낮은 <b>비공식 사내 역학·핵심 임원 성향</b>만 담당자가 10초 음성·클릭 검수 → 전사 지식 베이스 즉시 수정</p>
+                  </div>
+                  <div class="al-foot">라벨링·정리 AI 90% + 베테랑 검증 10% 구조</div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 04</span>
+                    <span class="pill pill--soft">Replay · 전 영업망 OTA</span>
+                  </div>
+                  <h3>가상 협상 리플레이 &amp;<br />전 영업사원 즉시 배포</h3>
+                  <div class="al-block">
+                    <strong>리플레이 벤치마크 (사전 검증)</strong>
+                    <p>재학습된 영업 AI를 과거 실주·가격 압박 시나리오 수천 건에 <b>가상 협상 리플레이</b>해 승률·마진 방어력 사전 검증</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>전 영업망 자동 배포 (OTA)</strong>
+                    <p>검증 통과한 플레이북·코파일럿 모델을 다음 날 아침 <b>수천 명 영업사원의 미팅 브리핑·제안서 초안</b>에 동시 반영</p>
+                  </div>
+                  <div class="al-foot">베테랑 1명의 감을 전 조직에 며칠 단위로 복제</div>
+                </div>
+              </div>
+
+              <div class="al-speed-bar">
+                <div class="al-speed-badge">영업 데이터 엔진 속도 · 비용</div>
+                <div class="al-speed-flow">
+                  신규 경쟁 공세·이탈 패턴 발견 → 트리거 추출 → 사후(Hindsight) 자동 라벨링 → 가상 협상 검증 → 전 영업망 브리핑 배포:
+                </div>
+                <div class="al-speed-num">분기 복기 → 주·일 단위</div>
               </div>
             </div>
           </div>
@@ -1542,137 +1641,236 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 15 — 4-2 R&D: Kraft Heinz x NotCo
+           SLIDE 15 — 4-2 R&D: Kraft Heinz x NotCo + Tesla-style Low-Cost Know-How Engine
            ================================================================= -->
-      <section class="slide" data-slide="15" data-theme="light" data-title="4-2. R&D — Kraft Heinz × NotCo 신제품 배합 재설계">
+      <section class="slide" data-slide="15" data-theme="light" data-title="4-2. R&amp;D — NotCo 재설계 &amp; 저비용 노하우 엔진">
         <div class="slide-inner">
           <header class="slide-header">
             <div class="slide-kicker">
-              <span class="ch-tag"><span class="ch-dot"></span>4-2. R&amp;D — Kraft Heinz × NotCo 신제품 배합은 어떻게 재설계됐나</span>
+              <span class="ch-tag"><span class="ch-dot"></span>4-2. R&amp;D — Kraft Heinz × NotCo 배합 재설계 &amp; 테슬라식 저비용 노하우 엔진</span>
+              <div class="s11-view-tabs" data-dv-tabs="15">
+                <button class="s11-vtab is-active" data-dv-target="15" data-dv-set="case" type="button">① 업무 재설계 사례 (4단계)</button>
+                <button class="s11-vtab" data-dv-target="15" data-dv-set="engine" type="button">② 저비용 노하우 엔진 (자동 라벨링)</button>
+              </div>
             </div>
             <h2 class="slide-headline">
-              NotCo는 <span class="em">시행착오 → 배합 예측 → 시식 평가 되먹임 → 합작 · 개방</span> 순으로 키웠고,<br />
-              시식 결과를 다시 학습시켜 AI의 예측을 점점 실제 맛에 가깝게 다듬음
+              NotCo는 <span class="em">성분 DB → 배합 예측 → 시식 되먹임 → 합작</span>으로 확장했고, 여기에 <span class="em">오차 트리거 선별 · 오프라인 자동 라벨링</span>을<br />
+              결합하면 비싼 실물 시제품·패널 비용은 경계 후보에만 쓰며 독자 배합 노하우를 저비용 축적함
             </h2>
           </header>
 
-          <div class="slide-body">
-            <div class="redesign-grid">
-              <div class="rg-row-labels">
-                <div class="rg-label top">재설계의 단위 →</div>
-                <div class="rg-label">개념도</div>
-                <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
-                <div class="rg-label">성과 · 규모<br />(회사 측 발표)</div>
-                <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+          <div class="slide-body" id="dvBody15" data-dv-view="case">
+            <!-- VIEW 1: NotCo 4-Stage Redesign Case + Blueprint Summary -->
+            <div class="dv-panel-primary">
+              <div class="redesign-grid">
+                <div class="rg-row-labels">
+                  <div class="rg-label top">재설계의 단위 →</div>
+                  <div class="rg-label">개념도</div>
+                  <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
+                  <div class="rg-label">성과 · 규모<br />(회사 측 발표)</div>
+                  <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="rg-col spot-surface reveal" data-spot="1" style="--d:80ms">
+                  <div class="rg-step-head"><span class="yr">’15~</span> 시행착오에서 데이터로</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">성분 · 맛 요소 데이터베이스</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="12" y="14" width="64" height="34" rx="6" fill="#eceef5" stroke="#989ab0" />
+                      <text x="44" y="35" text-anchor="middle" font-size="12.5" fill="#52566b" font-weight="700">시행착오</text>
+                      <path d="M82 31 H108" stroke="#7d3ed5" stroke-width="2" />
+                      <polygon points="108,26 116,31 108,36" fill="#7d3ed5" />
+                      <rect x="120" y="12" width="80" height="38" rx="6" fill="#6e35c8" />
+                      <text x="160" y="35" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">성분·맛 DB</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>개발 방식</strong>소수 연구원의 시행착오 대신, 맛 · 식감을 만드는 성분 데이터베이스부터 구축</div>
+                  <div class="rg-metric"><div class="rg-metric-val">성분 DB</div><div class="rg-metric-sub">맛 · 식감 요소 데이터</div></div>
+                  <div class="rg-bottleneck">데이터만으론 배합이 나오지 않음</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="rg-col spot-surface reveal" data-spot="2" style="--d:140ms">
+                  <div class="rg-step-head"><span class="yr">’20</span> AI가 배합을 예측</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">목표 제품 성분 → 식물성 조합</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="6" y="14" width="60" height="34" rx="6" fill="#fff" stroke="#989ab0" />
+                      <text x="36" y="35" text-anchor="middle" font-size="11.5" fill="#3f4152" font-weight="700">동물성목표</text>
+                      <path d="M68 31 H84" stroke="#7d3ed5" stroke-width="2" />
+                      <circle cx="102" cy="31" r="16" fill="#6e35c8" />
+                      <text x="102" y="35" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">AI</text>
+                      <path d="M120 31 H136" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="138" y="14" width="66" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                      <text x="171" y="35" text-anchor="middle" font-size="11.5" fill="#4e2296" font-weight="700">식물성조합</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>배합 설계</strong>동물성 제품의 성분을 분석해 닮은 식물성 조합을 AI(Giuseppe)가 제안</div>
+                  <div class="rg-metric"><div class="rg-metric-val">NotMilk</div><div class="rg-metric-sub">’20 미국 출시 · AI가 고른 조합</div></div>
+                  <div class="rg-bottleneck">예측은 맛과 어긋나 셰프가 다듬어야 함</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="rg-col step-3 spot-surface reveal" data-spot="3" style="--d:200ms">
+                  <div class="rg-step-head"><span class="yr">’21~</span> 시식 평가를 다시 학습</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">셰프 → 패널 → 모델 (↺ 되먹임)</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="10" y="10" width="44" height="26" rx="6" fill="#6e35c8" />
+                      <text x="32" y="27" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">AI</text>
+                      <path d="M56 23 H74" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="76" y="10" width="48" height="26" rx="6" fill="#fff" stroke="#7d3ed5" />
+                      <text x="100" y="27" text-anchor="middle" font-size="12" fill="#14151f" font-weight="700">셰프</text>
+                      <path d="M126 23 H144" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="146" y="10" width="52" height="26" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                      <text x="172" y="27" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">패널평가</text>
+                      <path d="M172 38 V52 H32 V40" fill="none" stroke="#7d3ed5" stroke-width="2" stroke-dasharray="4 3" />
+                      <polygon points="28,42 32,36 36,42" fill="#7d3ed5" />
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>시험 · 평가</strong>AI 시험 주방에서 셰프가 만들고 훈련된 패널이 평가, 결과를 다시 모델에 되먹임</div>
+                  <div class="rg-metric"><div class="rg-metric-val">월 100개+</div><div class="rg-metric-sub">시험하는 레시피 (’21 보도)</div></div>
+                  <div class="rg-bottleneck">자체 제품 중심 — 대기업 생산 · 판로가 필요</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="rg-col step-4 spot-surface reveal" data-spot="4" style="--d:260ms">
+                  <div class="rg-step-head"><span class="yr">’22~</span> 합작 · 플랫폼 개방</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">합작 → 시제품 → 라이선스</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="8" y="8" width="48" height="20" rx="5" fill="#3b3e52" />
+                      <text x="32" y="22" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">대기업</text>
+                      <rect x="8" y="34" width="48" height="20" rx="5" fill="#6e35c8" />
+                      <text x="32" y="48" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">NotCo AI</text>
+                      <path d="M58 31 H78" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="80" y="14" width="52" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
+                      <text x="106" y="35" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">합작품</text>
+                      <path d="M134 31 H148" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="150" y="14" width="54" height="34" rx="6" fill="#181926" />
+                      <text x="177" y="35" text-anchor="middle" font-size="11.5" fill="#c4b5f5" font-weight="700">라이선스</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>사업 구조</strong>Kraft Heinz와 합작(’22), NotMac&amp;Cheese 출시(’23), 플랫폼 라이선스 개방(’25)</div>
+                  <div class="rg-metric"><div class="rg-metric-val">24 → 8~10개월</div><div class="rg-metric-sub">맥앤치즈 개발 기간 (회사 주장)</div></div>
+                  <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">맛의 최종 판단은 여전히 사람의 시식</div>
+                </div>
               </div>
 
-              <!-- Step 1 -->
-              <div class="rg-col spot-surface reveal" data-spot="1" style="--d:80ms">
-                <div class="rg-step-head"><span class="yr">’15~</span> 시행착오에서 데이터로</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">성분 · 맛 요소 데이터베이스</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="12" y="14" width="64" height="34" rx="6" fill="#eceef5" stroke="#989ab0" />
-                    <text x="44" y="35" text-anchor="middle" font-size="12.5" fill="#52566b" font-weight="700">시행착오</text>
-                    <path d="M82 31 H108" stroke="#7d3ed5" stroke-width="2" />
-                    <polygon points="108,26 116,31 108,36" fill="#7d3ed5" />
-                    <rect x="120" y="12" width="80" height="38" rx="6" fill="#6e35c8" />
-                    <text x="160" y="35" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">성분·맛 DB</text>
-                  </svg>
+              <!-- Know-how Blueprint -->
+              <div class="blueprint-bar reveal" data-spot="5" style="--d:320ms">
+                <div class="bp-title">
+                  <h4>우리가 노하우를<br />쌓을 자리</h4>
+                  <span>Tesla 루프 · 자동 라벨링 적용</span>
+                  <button class="bp-drill-btn" data-dv-target="15" data-dv-set="engine" type="button">저비용 엔진 상세 ↗</button>
                 </div>
-                <div class="rg-change"><strong>개발 방식</strong>소수 연구원의 시행착오 대신, 맛 · 식감을 만드는 성분 데이터베이스부터 구축</div>
-                <div class="rg-metric"><div class="rg-metric-val">성분 DB</div><div class="rg-metric-sub">맛 · 식감 요소 데이터</div></div>
-                <div class="rg-bottleneck">데이터만으론 배합이 나오지 않음</div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="rg-col spot-surface reveal" data-spot="2" style="--d:140ms">
-                <div class="rg-step-head"><span class="yr">’20</span> AI가 배합을 예측</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">목표 제품 성분 → 식물성 조합</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="6" y="14" width="60" height="34" rx="6" fill="#fff" stroke="#989ab0" />
-                    <text x="36" y="35" text-anchor="middle" font-size="11.5" fill="#3f4152" font-weight="700">동물성목표</text>
-                    <path d="M68 31 H84" stroke="#7d3ed5" stroke-width="2" />
-                    <circle cx="102" cy="31" r="16" fill="#6e35c8" />
-                    <text x="102" y="35" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">AI</text>
-                    <path d="M120 31 H136" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="138" y="14" width="66" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
-                    <text x="171" y="35" text-anchor="middle" font-size="11.5" fill="#4e2296" font-weight="700">식물성조합</text>
-                  </svg>
+                <div>
+                  <div class="bp-block-label">선택한 데이터 · 3-1 기준 (Value↑/Cost↓ × 독자 데이터)</div>
+                  <div class="bp-data-main">AI 예측이 빗나간 실패 배합·기기 계측값과 경시(유통기한)·관능 실측 결과</div>
+                  <div class="bp-data-crit">① Value↑/Cost↓: 개발 기간·원료 대체 원가 절감 &nbsp;|&nbsp; ② 독자: 우리 원료·공정만의 실패 기록</div>
                 </div>
-                <div class="rg-change"><strong>배합 설계</strong>동물성 제품의 성분을 분석해 닮은 식물성 조합을 AI(Giuseppe)가 제안</div>
-                <div class="rg-metric"><div class="rg-metric-val">NotMilk</div><div class="rg-metric-sub">’20 미국 출시 · AI가 고른 조합</div></div>
-                <div class="rg-bottleneck">예측은 맛과 어긋나 셰프가 다듬어야 함</div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="rg-col step-3 spot-surface reveal" data-spot="3" style="--d:200ms">
-                <div class="rg-step-head"><span class="yr">’21~</span> 시식 평가를 다시 학습</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">셰프 → 패널 → 모델 (↺ 되먹임)</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="10" y="10" width="44" height="26" rx="6" fill="#6e35c8" />
-                    <text x="32" y="27" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="800">AI</text>
-                    <path d="M56 23 H74" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="76" y="10" width="48" height="26" rx="6" fill="#fff" stroke="#7d3ed5" />
-                    <text x="100" y="27" text-anchor="middle" font-size="12" fill="#14151f" font-weight="700">셰프</text>
-                    <path d="M126 23 H144" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="146" y="10" width="52" height="26" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
-                    <text x="172" y="27" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">패널평가</text>
-                    <path d="M172 38 V52 H32 V40" fill="none" stroke="#7d3ed5" stroke-width="2" stroke-dasharray="4 3" />
-                    <polygon points="28,42 32,36 36,42" fill="#7d3ed5" />
-                  </svg>
+                <div class="bp-arrow">→</div>
+                <div>
+                  <div class="bp-block-label">저비용 자동 구축 · 3-2 기준 (오차 트리거 + 오프라인 자동 라벨링)</div>
+                  <div class="bp-loop-list">
+                    <div><b>① 오차 트리거</b> 분석기 자동 로깅 중 예측-실측 편차 큰 실패 배합만 선별</div>
+                    <div><b>② 사후 자동 라벨링</b> 다중 배치·유통기한 경과 결과를 오프라인 AI가 4D 라벨링</div>
+                    <div><b>③ 경계만 시식(HITL)</b> 기기가 못 재는 미묘한 풍미·식감 경계만 셰프·패널 검수</div>
+                    <div><b>④ 가상 검증·추천</b> 수만 개 배합 가상 시뮬레이션 후 상위 후보만 실물 실험</div>
+                  </div>
                 </div>
-                <div class="rg-change"><strong>시험 · 평가</strong>AI 시험 주방에서 셰프가 만들고 훈련된 패널이 평가, 결과를 다시 모델에 되먹임</div>
-                <div class="rg-metric"><div class="rg-metric-val">월 100개+</div><div class="rg-metric-sub">시험하는 레시피 (’21 보도)</div></div>
-                <div class="rg-bottleneck">자체 제품 중심 — 대기업 생산 · 판로가 필요</div>
-              </div>
-
-              <!-- Step 4 -->
-              <div class="rg-col step-4 spot-surface reveal" data-spot="4" style="--d:260ms">
-                <div class="rg-step-head"><span class="yr">’22~</span> 합작 · 플랫폼 개방</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">합작 → 시제품 → 라이선스</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="8" y="8" width="48" height="20" rx="5" fill="#3b3e52" />
-                    <text x="32" y="22" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">대기업</text>
-                    <rect x="8" y="34" width="48" height="20" rx="5" fill="#6e35c8" />
-                    <text x="32" y="48" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">NotCo AI</text>
-                    <path d="M58 31 H78" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="80" y="14" width="52" height="34" rx="6" fill="#f2ecfc" stroke="#7d3ed5" />
-                    <text x="106" y="35" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">합작품</text>
-                    <path d="M134 31 H148" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="150" y="14" width="54" height="34" rx="6" fill="#181926" />
-                    <text x="177" y="35" text-anchor="middle" font-size="11.5" fill="#c4b5f5" font-weight="700">라이선스</text>
-                  </svg>
-                </div>
-                <div class="rg-change"><strong>사업 구조</strong>Kraft Heinz와 합작(’22), NotMac&amp;Cheese 출시(’23), 플랫폼 라이선스 개방(’25)</div>
-                <div class="rg-metric"><div class="rg-metric-val">24 → 8~10개월</div><div class="rg-metric-sub">맥앤치즈 개발 기간 (회사 주장)</div></div>
-                <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">맛의 최종 판단은 여전히 사람의 시식</div>
               </div>
             </div>
 
-            <!-- Know-how Blueprint -->
-            <div class="blueprint-bar reveal" data-spot="5" style="--d:320ms">
-              <div class="bp-title">
-                <h4>우리가 노하우를<br />쌓을 자리</h4>
-                <span>팀 정리</span>
+            <!-- VIEW 2: Tesla-Style Low-Cost Know-How Engine & Auto-Labeling for R&D -->
+            <div class="dv-panel-secondary">
+              <div class="al-principle-bar">
+                <span class="pill pill--accent">R&amp;D 저비용 노하우 엔진 원리</span>
+                <span>비싼 시제품 실험을 전부 수동 기록하지 않는다 — <b>AI 예측과 실측이 빗나간 ‘실패 트리거’만 자동 선별</b>해 <b>오프라인 물성·관능 통합 AI가 자동 라벨링</b>, 셰프·연구원은 <b>애매한 맛·식감 경계만 검수(HITL)</b></span>
+                <button class="s11-back-btn" data-dv-target="15" data-dv-set="case" type="button">← 재설계 사례 보기</button>
               </div>
-              <div>
-                <div class="bp-block-label">선택한 데이터 · 3-1 기준 (값 × 비공개)</div>
-                <div class="bp-data-main">빌린 AI의 예측이 우리 제품에서 빗나간 배합과 실측값, 시식 · 관능 평가 결과</div>
-                <div class="bp-data-crit">① 값: 실험 횟수 · 개발 기간이 출시 속도와 원가를 가름 &nbsp;|&nbsp; ② 비공개: 우리 원료 · 공정에서만 나오는 실패 기록</div>
-              </div>
-              <div class="bp-arrow">→</div>
-              <div>
-                <div class="bp-block-label">어떻게 자동화하나 · 3-2 기준 (사람 손 없이 도는 네 고리)</div>
-                <div class="bp-loop-list">
-                  <div><b>① 저절로 쌓임</b> 실험 장비의 분석치를 배합 번호로 자동 저장</div>
-                  <div><b>② AI가 고름</b> 예측과 실측 차이가 큰 배합을 자동 표시해 모음</div>
-                  <div><b>③ 현실이 채점</b> 시식 · 관능 평가를 점수 양식으로 받아 채점</div>
-                  <div><b>④ 다시 돌아감</b> 묶음마다 모델 재학습 → 다음 실험 후보 추천</div>
+
+              <div class="al-stages-grid">
+                <!-- Stage 1 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 01</span>
+                    <span class="pill pill--soft">장비 버퍼 · 오차 트리거</span>
+                  </div>
+                  <h3>실험 장비 자동 버퍼링 &amp;<br />실패 배합 트리거 선별</h3>
+                  <div class="al-block">
+                    <strong>무입력 계측 버퍼링</strong>
+                    <p>전자저울·배합기·점도계·성분분석기(GC-MS/물성기) 측정값을 배합 ID에 자동 저장 (실험 노트 수기 입력 0)</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>R&amp;D 5대 트리거 선별</strong>
+                    <p>① <b>연구원 개입</b>(AI 추천 배합비 수동 보정) ② <b>쉐도우 오차</b>(예측 vs 실측 편차 초과) ③ <b>캠페인 타겟팅</b>(대체 원료·원가 절감 탐색) ④ <b>관능 메모</b> ⑤ <b>공정 이상</b>(분리·침전·열화)</p>
+                  </div>
+                  <div class="al-foot">정상 실험은 통과, 학습 가치 큰 실패·경계 배합만 수집</div>
                 </div>
+
+                <!-- Stage 2 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 02</span>
+                    <span class="pill pill--soft">Multi-Batch · Hindsight</span>
+                  </div>
+                  <h3>다중 배치 3D 공간 복원 &amp;<br />유통기한 사후(4D) 역산</h3>
+                  <div class="al-block">
+                    <strong>다중 배치 물성 지형도 (Multi-Batch)</strong>
+                    <p>서로 다른 원료 로트·온도·습도·공정 조건의 수백 개 실험을 서버에서 정렬해 <b>배합-물성 3D 공간(지형도)</b> 복원</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>시간 경과 사후 추적 (Hindsight)</strong>
+                    <p>제조 직후엔 모르던 <b>4주~6개월 뒤 유통기한·산화·이수·소비자 재구매 결과</b>를 역추적해 과거 배합에 4D 정답지 자동 부여</p>
+                  </div>
+                  <div class="al-foot">버려지던 실패 실험을 고밀도 학습 자산으로 자동 전환</div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="al-card is-highlight">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 03</span>
+                    <span class="pill pill--accent">Re-projection · HITL</span>
+                  </div>
+                  <h3>성분-관능 동시 재투영 &amp;<br />경계 시식만 전문가 검수</h3>
+                  <div class="al-block">
+                    <strong>1회 생성 → 원료·공정·관능 동시 반영</strong>
+                    <p>오프라인 AI가 분자·물성 공간에 생성한 라벨을 <b>원료군·공정 조건·관능 지표(단맛·점도·잔향) 전체로 자동 투영</b></p>
+                  </div>
+                  <div class="al-block">
+                    <strong>인간 개입 (Human-in-the-Loop)</strong>
+                    <p>기기 계측만으로 판별 불가하거나 확신도가 낮은 <b>미묘한 풍미·식감 경계</b>만 셰프·패널이 정형 점수로 검수 → 유사 배합 동시 보정</p>
+                  </div>
+                  <div class="al-foot">수천 건 탐색은 AI가, 고비용 시식 패널은 핵심 경계만</div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 04</span>
+                    <span class="pill pill--soft">Virtual Sim · 연구실 재배포</span>
+                  </div>
+                  <h3>가상 배합 시뮬레이션 &amp;<br />상위 후보만 실물 실험</h3>
+                  <div class="al-block">
+                    <strong>가상 리플레이 벤치마크</strong>
+                    <p>재학습된 배합 예측 AI가 실물 제작 전 가상 환경에서 <b>수만 개 배합·원가·열안정성 시나리오</b>를 사전 시뮬레이션</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>연구실 대시보드 자동 배포</strong>
+                    <p>가상 검증 통과한 최상위 레시피·공정 조건만 연구원 실험 큐에 자동 추천 → 최소 실물 실험으로 루프 가속</p>
+                  </div>
+                  <div class="al-foot">실물 시행착오·시식 비용 절감 · 개발 24 → 8~10개월</div>
+                </div>
+              </div>
+
+              <div class="al-speed-bar">
+                <div class="al-speed-badge">R&amp;D 데이터 엔진 속도 · 비용</div>
+                <div class="al-speed-flow">
+                  원재료 변동·신규 맛 목표 발생 → 오차 트리거 수집 → 다중 배치·유통기한 사후 자동 라벨링 → 가상 배합 검증 → 차기 실험 추천:
+                </div>
+                <div class="al-speed-num">시행착오 수개월 → 주 단위 갱신</div>
               </div>
             </div>
           </div>
@@ -1681,134 +1879,233 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 16 — 4-3 Production / Logistics: Amazon Robotics
+           SLIDE 16 — 4-3 Production / Logistics: Amazon Robotics + Tesla-style Low-Cost Know-How Engine
            ================================================================= -->
-      <section class="slide" data-slide="16" data-theme="light" data-title="4-3. 생산 / 물류 — Amazon 물류로봇 재설계">
+      <section class="slide" data-slide="16" data-theme="light" data-title="4-3. 생산 / 물류 — Amazon 재설계 &amp; 저비용 노하우 엔진">
         <div class="slide-inner">
           <header class="slide-header">
             <div class="slide-kicker">
-              <span class="ch-tag"><span class="ch-dot"></span>4-3. 생산 / 물류 — Amazon 물류로봇은 어떻게 재설계해 왔나</span>
+              <span class="ch-tag"><span class="ch-dot"></span>4-3. 생산 / 물류 — Amazon 물류로봇 재설계 &amp; 테슬라식 저비용 노하우 엔진</span>
+              <div class="s11-view-tabs" data-dv-tabs="16">
+                <button class="s11-vtab is-active" data-dv-target="16" data-dv-set="case" type="button">① 업무 재설계 사례 (4단계)</button>
+                <button class="s11-vtab" data-dv-target="16" data-dv-set="engine" type="button">② 저비용 노하우 엔진 (자동 라벨링)</button>
+              </div>
             </div>
             <h2 class="slide-headline">
-              Amazon은 2012년부터 <span class="em">로봇 → 작업 흐름 → 건물 → 전체 관제</span> 순으로 재설계의 단위를 키웠고,<br />
-              단계마다 앞의 병목을 풀며 자기 현장의 데이터를 쌓아 다음 단계의 AI를 학습시킴
+              Amazon은 <span class="em">로봇 → 작업 흐름 → 건물 → 전체 관제</span>로 키웠고, 여기에 <span class="em">엣지 30초 클립 추출 · 3D/4D 자동 라벨링</span>을<br />
+              적용하면 수만 시간 CCTV 저장 없이도 로봇 실패·사람 개입 노하우를 전 라인에 저비용 복제함
             </h2>
           </header>
 
-          <div class="slide-body">
-            <div class="redesign-grid">
-              <div class="rg-row-labels">
-                <div class="rg-label top">재설계의 단위 →</div>
-                <div class="rg-label">개념도</div>
-                <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
-                <div class="rg-label">성과 · 규모<br />(Amazon 발표)</div>
-                <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+          <div class="slide-body" id="dvBody16" data-dv-view="case">
+            <!-- VIEW 1: Amazon Robotics 4-Stage Redesign Case + Blueprint Summary -->
+            <div class="dv-panel-primary">
+              <div class="redesign-grid">
+                <div class="rg-row-labels">
+                  <div class="rg-label top">재설계의 단위 →</div>
+                  <div class="rg-label">개념도</div>
+                  <div class="rg-label">다시 짠 대상<br />· 바뀐 점</div>
+                  <div class="rg-label">성과 · 규모<br />(Amazon 발표)</div>
+                  <div class="rg-label">남은 병목 →<br />다음 단계가 해결</div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="rg-col spot-surface reveal" data-spot="1" style="--d:80ms">
+                  <div class="rg-step-head"><span class="yr">’12~</span> 선반이 사람에게 온다</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">선반이 로봇을 타고 온다</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="20" y="10" width="44" height="30" rx="4" fill="#fff" stroke="#52566b" stroke-width="1.8" />
+                      <rect x="24" y="42" width="36" height="10" rx="5" fill="#6e35c8" />
+                      <path d="M74 32 H126" stroke="#7d3ed5" stroke-width="2.5" stroke-dasharray="4 3" />
+                      <polygon points="126,27 134,32 126,37" fill="#7d3ed5" />
+                      <circle cx="164" cy="20" r="8" fill="#3b3e52" />
+                      <rect x="152" y="30" width="24" height="22" rx="6" fill="#3b3e52" />
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>이동</strong>로봇이 선반(포드)을 작업자 앞으로 운반 — 기존 흐름에 끼워 넣기</div>
+                  <div class="rg-metric"><div class="rg-metric-val">$7.75억</div><div class="rg-metric-sub">Kiva Systems 인수(’12)</div></div>
+                  <div class="rg-bottleneck">집고 쌓는 손동작은 여전히 사람이 함</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="rg-col spot-surface reveal" data-spot="2" style="--d:140ms">
+                  <div class="rg-step-head"><span class="yr">’22~’23</span> 작업 흐름을 다시 짠다</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">통 · 팔 · 작업대(파워존) 한 흐름</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="12" y="18" width="42" height="28" rx="5" fill="#f2ecfc" stroke="#7d3ed5" />
+                      <text x="33" y="36" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">통(Bin)</text>
+                      <path d="M56 32 H74" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="76" y="18" width="48" height="28" rx="5" fill="#6e35c8" />
+                      <text x="100" y="36" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">팔 로봇</text>
+                      <path d="M126 32 H142" stroke="#7d3ed5" stroke-width="2" />
+                      <rect x="144" y="16" width="56" height="32" rx="5" fill="#fff" stroke="#3b3e52" />
+                      <text x="172" y="36" text-anchor="middle" font-size="11.5" fill="#14151f" font-weight="700">파워존</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>작업 흐름 · 작업대</strong>통에 담아 로봇이 운반, 팔 로봇이 정리, 사람은 허리~가슴 높이에서만 집음</div>
+                  <div class="rg-metric"><div class="rg-metric-val">최대 75%</div><div class="rg-metric-sub">입고 · 보관 속도↑ (Sequoia)</div></div>
+                  <div class="rg-bottleneck">건물은 기존 그대로 — 끼워 넣는 한계</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="rg-col step-3 spot-surface reveal" data-spot="3" style="--d:200ms">
+                  <div class="rg-step-head"><span class="yr">’24</span> 건물을 처음부터 다시 짠다</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">로봇을 전제로 한 새 건물 (5층)</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="16" y="28" width="54" height="26" rx="4" fill="#eceef5" stroke="#989ab0" />
+                      <text x="43" y="45" text-anchor="middle" font-size="11" fill="#52566b" font-weight="700">기존 센터</text>
+                      <path d="M78 36 H104" stroke="#7d3ed5" stroke-width="2" />
+                      <polygon points="104,31 112,36 104,41" fill="#7d3ed5" />
+                      <rect x="118" y="8" width="76" height="46" rx="5" fill="#6e35c8" />
+                      <line x1="124" y1="18" x2="188" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                      <line x1="124" y1="27" x2="188" y2="27" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                      <line x1="124" y1="36" x2="188" y2="36" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                      <text x="156" y="49" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">신축 · 5층</text>
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>건물</strong>로봇을 전제로 새 센터를 설계(Shreveport), ’26 신규 미국 대형 센터는 모두 최신 세대 적용</div>
+                  <div class="rg-metric"><div class="rg-metric-val">약 10배</div><div class="rg-metric-sub">일반 센터 대비 로봇 수 · 5층</div></div>
+                  <div class="rg-bottleneck">로봇이 늘수록 통로가 붐벼 이동이 느려짐</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="rg-col step-4 spot-surface reveal" data-spot="4" style="--d:260ms">
+                  <div class="rg-step-head"><span class="yr">’25~’26</span> 손끝과 관제를 AI로</div>
+                  <div class="rg-diagram">
+                    <div class="rg-diag-cap">AI가 전체를 조율 (DeepFleet)</div>
+                    <svg width="210" height="62" viewBox="0 0 210 62">
+                      <rect x="64" y="6" width="82" height="22" rx="11" fill="#181926" />
+                      <text x="105" y="21" text-anchor="middle" font-size="12" fill="#c4b5f5" font-weight="800">AI 관제</text>
+                      <line x1="82" y1="28" x2="40" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
+                      <line x1="105" y1="28" x2="105" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
+                      <line x1="128" y1="28" x2="170" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
+                      <circle cx="40" cy="48" r="8" fill="#7d3ed5" />
+                      <circle cx="105" cy="48" r="8" fill="#7d3ed5" />
+                      <circle cx="170" cy="48" r="8" fill="#7d3ed5" />
+                    </svg>
+                  </div>
+                  <div class="rg-change"><strong>전체 관제 · 손끝</strong>재고 이동 데이터로 학습한 AI가 로봇 경로를 조율, 촉각 팔이 집고, 말로 지시</div>
+                  <div class="rg-metric"><div class="rg-metric-val">10%</div><div class="rg-metric-sub">로봇 이동 시간 개선 · 100만 대</div></div>
+                  <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">Vulcan은 약 75% 품목만 — 나머지는 사람 몫</div>
+                </div>
               </div>
 
-              <!-- Step 1 -->
-              <div class="rg-col spot-surface reveal" data-spot="1" style="--d:80ms">
-                <div class="rg-step-head"><span class="yr">’12~</span> 선반이 사람에게 온다</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">선반이 로봇을 타고 온다</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="20" y="10" width="44" height="30" rx="4" fill="#fff" stroke="#52566b" stroke-width="1.8" />
-                    <rect x="24" y="42" width="36" height="10" rx="5" fill="#6e35c8" />
-                    <path d="M74 32 H126" stroke="#7d3ed5" stroke-width="2.5" stroke-dasharray="4 3" />
-                    <polygon points="126,27 134,32 126,37" fill="#7d3ed5" />
-                    <circle cx="164" cy="20" r="8" fill="#3b3e52" />
-                    <rect x="152" y="30" width="24" height="22" rx="6" fill="#3b3e52" />
-                  </svg>
+              <!-- Know-how Blueprint -->
+              <div class="blueprint-bar reveal" data-spot="5" style="--d:320ms">
+                <div class="bp-title">
+                  <h4>우리가 노하우를<br />쌓을 자리</h4>
+                  <span>Tesla 루프 · 자동 라벨링 적용</span>
+                  <button class="bp-drill-btn" data-dv-target="16" data-dv-set="engine" type="button">저비용 엔진 상세 ↗</button>
                 </div>
-                <div class="rg-change"><strong>이동</strong>로봇이 선반(포드)을 작업자 앞으로 운반 — 기존 흐름에 끼워 넣기</div>
-                <div class="rg-metric"><div class="rg-metric-val">$7.75억</div><div class="rg-metric-sub">Kiva Systems 인수(’12)</div></div>
-                <div class="rg-bottleneck">집고 쌓는 손동작은 여전히 사람이 함</div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="rg-col spot-surface reveal" data-spot="2" style="--d:140ms">
-                <div class="rg-step-head"><span class="yr">’22~’23</span> 작업 흐름을 다시 짠다</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">통 · 팔 · 작업대(파워존) 한 흐름</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="12" y="18" width="42" height="28" rx="5" fill="#f2ecfc" stroke="#7d3ed5" />
-                    <text x="33" y="36" text-anchor="middle" font-size="12" fill="#4e2296" font-weight="700">통(Bin)</text>
-                    <path d="M56 32 H74" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="76" y="18" width="48" height="28" rx="5" fill="#6e35c8" />
-                    <text x="100" y="36" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">팔 로봇</text>
-                    <path d="M126 32 H142" stroke="#7d3ed5" stroke-width="2" />
-                    <rect x="144" y="16" width="56" height="32" rx="5" fill="#fff" stroke="#3b3e52" />
-                    <text x="172" y="36" text-anchor="middle" font-size="11.5" fill="#14151f" font-weight="700">파워존</text>
-                  </svg>
+                <div>
+                  <div class="bp-block-label">선택한 데이터 · 3-1 기준 (Cost↓ × 독자 데이터)</div>
+                  <div class="bp-data-main">우리 라인에서 로봇이 실패해 사람이 개입한 전후 30초 3D 장면과 촉각·동작 로그</div>
+                  <div class="bp-data-crit">① Cost↓: 가동률·성공률이 생산 원가를 가름 &nbsp;|&nbsp; ② 독자: 우리 제품·라인만의 비정형 예외</div>
                 </div>
-                <div class="rg-change"><strong>작업 흐름 · 작업대</strong>통에 담아 로봇이 운반, 팔 로봇이 정리, 사람은 허리~가슴 높이에서만 집음</div>
-                <div class="rg-metric"><div class="rg-metric-val">최대 75%</div><div class="rg-metric-sub">입고 · 보관 속도↑ (Sequoia)</div></div>
-                <div class="rg-bottleneck">건물은 기존 그대로 — 끼워 넣는 한계</div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="rg-col step-3 spot-surface reveal" data-spot="3" style="--d:200ms">
-                <div class="rg-step-head"><span class="yr">’24</span> 건물을 처음부터 다시 짠다</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">로봇을 전제로 한 새 건물 (5층)</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="16" y="28" width="54" height="26" rx="4" fill="#eceef5" stroke="#989ab0" />
-                    <text x="43" y="45" text-anchor="middle" font-size="11" fill="#52566b" font-weight="700">기존 센터</text>
-                    <path d="M78 36 H104" stroke="#7d3ed5" stroke-width="2" />
-                    <polygon points="104,31 112,36 104,41" fill="#7d3ed5" />
-                    <rect x="118" y="8" width="76" height="46" rx="5" fill="#6e35c8" />
-                    <line x1="124" y1="18" x2="188" y2="18" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
-                    <line x1="124" y1="27" x2="188" y2="27" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
-                    <line x1="124" y1="36" x2="188" y2="36" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
-                    <text x="156" y="49" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">신축 · 5층</text>
-                  </svg>
+                <div class="bp-arrow">→</div>
+                <div>
+                  <div class="bp-block-label">저비용 자동 구축 · 3-2 기준 (엣지 추출 + 오프라인 3D/4D 자동 라벨링)</div>
+                  <div class="bp-loop-list">
+                    <div><b>① 엣지 30초 추출</b> 상시 버퍼 중 개입·미스그립 전후 30초만 야간 유휴망 전송</div>
+                    <div><b>② 3D/4D 자동 라벨</b> 다중 카메라·촉각을 서버에서 복원해 실패 원인·궤적 역산</div>
+                    <div><b>③ 예외만 검수(HITL)</b> 미등록 파손·이물질만 엔지니어 클릭 → 전 카메라 동시 반영</div>
+                    <div><b>④ 트윈 검증·OTA</b> 디지털 트윈 수만 회 리플레이 후 전 라인 플릿 동시 배포</div>
+                  </div>
                 </div>
-                <div class="rg-change"><strong>건물</strong>로봇을 전제로 새 센터를 설계(Shreveport), ’26 신규 미국 대형 센터는 모두 최신 세대 적용</div>
-                <div class="rg-metric"><div class="rg-metric-val">약 10배</div><div class="rg-metric-sub">일반 센터 대비 로봇 수 · 5층</div></div>
-                <div class="rg-bottleneck">로봇이 늘수록 통로가 붐벼 이동이 느려짐</div>
-              </div>
-
-              <!-- Step 4 -->
-              <div class="rg-col step-4 spot-surface reveal" data-spot="4" style="--d:260ms">
-                <div class="rg-step-head"><span class="yr">’25~’26</span> 손끝과 관제를 AI로</div>
-                <div class="rg-diagram">
-                  <div class="rg-diag-cap">AI가 전체를 조율 (DeepFleet)</div>
-                  <svg width="210" height="62" viewBox="0 0 210 62">
-                    <rect x="64" y="6" width="82" height="22" rx="11" fill="#181926" />
-                    <text x="105" y="21" text-anchor="middle" font-size="12" fill="#c4b5f5" font-weight="800">AI 관제</text>
-                    <line x1="82" y1="28" x2="40" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
-                    <line x1="105" y1="28" x2="105" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
-                    <line x1="128" y1="28" x2="170" y2="46" stroke="#7d3ed5" stroke-width="1.8" />
-                    <circle cx="40" cy="48" r="8" fill="#7d3ed5" />
-                    <circle cx="105" cy="48" r="8" fill="#7d3ed5" />
-                    <circle cx="170" cy="48" r="8" fill="#7d3ed5" />
-                  </svg>
-                </div>
-                <div class="rg-change"><strong>전체 관제 · 손끝</strong>재고 이동 데이터로 학습한 AI가 로봇 경로를 조율, 촉각 팔이 집고, 말로 지시</div>
-                <div class="rg-metric"><div class="rg-metric-val">10%</div><div class="rg-metric-sub">로봇 이동 시간 개선 · 100만 대</div></div>
-                <div class="rg-bottleneck" style="border-color:var(--accent);color:var(--accent-deep);font-weight:700">Vulcan은 약 75% 품목만 — 나머지는 사람 몫</div>
               </div>
             </div>
 
-            <!-- Know-how Blueprint -->
-            <div class="blueprint-bar reveal" data-spot="5" style="--d:320ms">
-              <div class="bp-title">
-                <h4>우리가 노하우를<br />쌓을 자리</h4>
-                <span>팀 정리</span>
+            <!-- VIEW 2: Tesla-Style Low-Cost Know-How Engine & Auto-Labeling for Production/Logistics -->
+            <div class="dv-panel-secondary">
+              <div class="al-principle-bar">
+                <span class="pill pill--accent">생산·물류 저비용 노하우 엔진 원리</span>
+                <span>수만 시간 CCTV·로봇 로그를 통째로 저장·라벨링하지 않는다 — <b>로봇 실패·사람 개입 전후 30초 클립만 엣지에서 선별 전송</b>해 <b>서버 오프라인 3D/4D AI가 자동 라벨링</b>, 엔지니어는 <b>미확인 예외만 검수(HITL)</b></span>
+                <button class="s11-back-btn" data-dv-target="16" data-dv-set="case" type="button">← 재설계 사례 보기</button>
               </div>
-              <div>
-                <div class="bp-block-label">선택한 데이터 · 3-1 기준 (값 × 비공개)</div>
-                <div class="bp-data-main">우리 라인에서 로봇이 실패해 사람이 개입한 순간과 그 동작</div>
-                <div class="bp-data-crit">① 값: 성공률 · 가동률이 생산량과 인건비를 가름 &nbsp;|&nbsp; ② 비공개: 우리 제품 · 라인에서만 생기는 장면</div>
-              </div>
-              <div class="bp-arrow">→</div>
-              <div>
-                <div class="bp-block-label">어떻게 자동화하나 · 3-2 기준 (사람 손 없이 도는 네 고리)</div>
-                <div class="bp-loop-list">
-                  <div><b>① 저절로 쌓임</b> 로봇 카메라 · 센서가 작업과 개입 장면을 자동 기록</div>
-                  <div><b>② AI가 고름</b> 사람이 손을 댄 순간만 자동으로 잘라 학습 후보로</div>
-                  <div><b>③ 현실이 채점</b> 집었나, 놓쳤나 — 성공 · 실패가 바로 채점</div>
-                  <div><b>④ 다시 돌아감</b> 재학습한 새 버전을 라인에 다시 배포</div>
+
+              <div class="al-stages-grid">
+                <!-- Stage 1 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 01</span>
+                    <span class="pill pill--soft">엣지 버퍼 · 5 트리거</span>
+                  </div>
+                  <h3>로봇 엣지 버퍼링 &amp;<br />예외 30초 클립 야간 전송</h3>
+                  <div class="al-block">
+                    <strong>로컬 버퍼 &amp; 유휴망 저비용 업로드</strong>
+                    <p>로봇 팔 카메라·촉각/토크 센서·PLC 로그를 엣지에 상시 덮어쓰고, 트리거 시 <b>전후 30초만 잘라 야간 유휴 사내망으로 일괄 전송</b></p>
+                  </div>
+                  <div class="al-block">
+                    <strong>생산·물류 5대 트리거</strong>
+                    <p>① <b>작업자 개입</b>(수동 복구·직접 파지) ② <b>쉐도우 불일치</b>(AI 경로 vs 숙련공 조작) ③ <b>캠페인 타겟팅</b>(신규 SKU·비정형 포장) ④ <b>작업자 태깅</b> ⑤ <b>긴급 정지</b>(미스그립·충돌·병목)</p>
+                  </div>
+                  <div class="al-foot">저장·통신비 95%↓ · 가치 있는 예외(25% 구간)만 확보</div>
                 </div>
+
+                <!-- Stage 2 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 02</span>
+                    <span class="pill pill--soft">Multi-View 3D · Hindsight</span>
+                  </div>
+                  <h3>다각도 3D Voxel 복원 &amp;<br />실패 원인 4D 사후 역산</h3>
+                  <div class="al-block">
+                    <strong>작업대·통(Bin) 3D 공간 복원</strong>
+                    <p>고정 오버헤드 + 로봇 손목 카메라 + 촉각/힘 센서를 서버에서 정합해 작업 공간의 <b>고밀도 3D Voxel(점유 공간)</b> 복원</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>전후 프레임 사후 원인 역산 (Hindsight)</strong>
+                    <p>실시간(0.01초) 제어가 놓친 미스그립·낙하 <b>전후 프레임</b>을 거대 오프라인 AI가 분석해 파지 각도·압력·겹침의 4D 궤적 정답지 역산</p>
+                  </div>
+                  <div class="al-foot">가려짐·겹침 속 미세 실패 원인을 서버에서 정밀 복원</div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="al-card is-highlight">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 03</span>
+                    <span class="pill pill--accent">Re-projection · HITL</span>
+                  </div>
+                  <h3>3D 파지 라벨 동시 투영 &amp;<br />미확인 불량만 숙련공 검수</h3>
+                  <div class="al-block">
+                    <strong>1회 생성 → 다각도·관절 좌표 동시 반영</strong>
+                    <p>3D 공간에 생성한 최적 파지점·충돌 경계·작업자 시연 동작 라벨을 <b>모든 카메라 시점과 로봇 관절 좌표로 동시 자동 투영</b></p>
+                  </div>
+                  <div class="al-block">
+                    <strong>인간 개입 (Human-in-the-Loop)</strong>
+                    <p>AI 확신도가 낮은 <b>신규 포장 파손·미등록 이물질·특수 공정 예외</b>만 품질/라인 엔지니어가 클릭 검수 → 동일 유형 일괄 반영</p>
+                  </div>
+                  <div class="al-foot">수동 영상 라벨링 제거 · 숙련공 암묵지 자동 구조화</div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 04</span>
+                    <span class="pill pill--soft">Digital Twin · 전 라인 OTA</span>
+                  </div>
+                  <h3>디지털 트윈 가상 검증 &amp;<br />전 공장 플릿 동시 OTA</h3>
+                  <div class="al-block">
+                    <strong>디지털 트윈 리플레이 벤치마크</strong>
+                    <p>재학습된 파지·관제 AI(DeepFleet·Vulcan급)를 라인 정지 없이 <b>가상 공장(월드 모델)</b>에서 수만 회 예외 케이스 리플레이 검증</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>전 라인·전 센터 동시 배포 (OTA)</strong>
+                    <p>검증 통과 모델만 야간·교대 시간에 <b>전 세계 물류센터·공장 로봇 플릿에 동시 배포</b> → 1개 라인 학습을 전체로 즉시 복제</p>
+                  </div>
+                  <div class="al-foot">1대의 실패 해결을 전체 플릿으로 확산 · 무정지 진화</div>
+                </div>
+              </div>
+
+              <div class="al-speed-bar">
+                <div class="al-speed-badge">생산·물류 데이터 엔진 속도 · 비용</div>
+                <div class="al-speed-flow">
+                  신규 품목 미스그립·병목 발생 → 전후 30초 엣지 추출 → 오프라인 3D/4D 자동 라벨링 → 디지털 트윈 검증 → 전 라인 OTA 배포:
+                </div>
+                <div class="al-speed-num">수동 튜닝 수개월 → 며칠 내 플릿 진화</div>
               </div>
             </div>
           </div>
