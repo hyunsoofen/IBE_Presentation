@@ -2412,6 +2412,241 @@ html, body {
   line-height: 1.38;
 }
 
+/* Slide 11 Dual-View Switcher (Fleet Learning <-> Auto-Labeling 4-Stage Pipeline) */
+.s11-view-tabs {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.s11-vtab {
+  appearance: none;
+  border: 1.5px solid var(--border-light);
+  background: #ffffff;
+  color: var(--ink-secondary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-out);
+}
+
+.s11-vtab:hover {
+  border-color: var(--accent-tint);
+  color: var(--accent-deep);
+}
+
+.s11-vtab.is-active {
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(110, 53, 200, 0.25);
+}
+
+.s11-drill-btn,
+.s11-back-btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11.8px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.s11-drill-btn:hover,
+.s11-back-btn:hover {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.s11-panel-fleet,
+.s11-panel-autolabel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#s11Body[data-s11-view="fleet"] .s11-panel-autolabel {
+  display: none;
+}
+
+#s11Body[data-s11-view="autolabel"] .s11-panel-fleet {
+  display: none;
+}
+
+.al-principle-bar {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent-tint);
+  border-radius: 10px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.al-stages-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.al-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-top: 4px solid #474a5e;
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
+}
+
+.al-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-tint);
+  box-shadow: 0 12px 26px rgba(20, 21, 31, 0.08);
+}
+
+.al-card.is-highlight {
+  border-top-color: var(--accent);
+  background: #fdfcff;
+  border-color: var(--accent-tint);
+}
+
+.al-card::after {
+  content: '→';
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--accent);
+  z-index: 3;
+}
+
+.al-card:last-child::after {
+  display: none;
+}
+
+.al-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.al-step {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.al-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.al-block {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+}
+
+.al-card.is-highlight .al-block {
+  background: #ffffff;
+  border-color: var(--accent-tint);
+}
+
+.al-block strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+.al-block p {
+  font-size: 15px;
+  color: var(--ink-secondary);
+  line-height: 1.54;
+}
+
+.al-foot {
+  margin-top: auto;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--bg-muted);
+  font-size: 13.6px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+.al-card.is-highlight .al-foot {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.al-speed-bar {
+  background: var(--bg-dark);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.al-speed-badge {
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.al-speed-flow {
+  font-size: 14.8px;
+  color: var(--ink-dark-secondary);
+  flex: 1;
+}
+
+.al-speed-num {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--accent-on-dark);
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    SLIDE 12 — 3-3 Interactive 63 → 18 → 7 Funnel Matrix
    ========================================================================== */
@@ -3887,6 +4122,19 @@ html, body {
   background: var(--accent);
 }
 
+/* Keep Slide 11 top-right view tabs unobstructed & clickable during Spotlight steps */
+.slide[data-slide="11"] .spot-step-pill {
+  top: auto;
+  bottom: 14px;
+  left: 34px;
+  right: auto;
+}
+
+.slide[data-slide="11"] .s11-view-tabs {
+  position: relative;
+  z-index: 42;
+}
+
 /* Print Fallback */
 @media print {
   html, body { overflow: visible; height: auto; }
@@ -4891,147 +5139,244 @@ html, body {
         <div class="slide-inner">
           <header class="slide-header">
             <div class="slide-kicker">
-              <span class="ch-tag"><span class="ch-dot"></span>3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진 (Fleet Learning)</span>
-              <span class="pill pill--soft">무조건 수집 X · 트리거 기반 선별 수집</span>
+              <span class="ch-tag"><span class="ch-dot"></span>3-2. 노하우를 자동으로 쌓는 체계 — Tesla의 데이터 엔진 (Fleet Learning &amp; Auto-Labeling)</span>
+              <div class="s11-view-tabs" id="s11ViewTabs">
+                <button class="s11-vtab is-active" data-s11-view="fleet" type="button">① 전체 루프 (Fleet Learning)</button>
+                <button class="s11-vtab" data-s11-view="autolabel" type="button">② 자동 라벨링 4단계 (Auto-Labeling)</button>
+              </div>
             </div>
             <h2 class="slide-headline">
-              테슬라는 통신·스토리지 한계를 넘기 위해 <span class="em">5가지 트리거로 AI가 틀린 순간만 30초~1분 클립으로 선별·Wi-Fi 전송</span>하고,<br />
-              자동 라벨링·재학습·OTA 배포까지 사람 손 없이 도는 저비용 데이터 엔진을 구축함
+              테슬라는 <span class="em">5대 트리거로 30초~1분 클립만 선별·Wi-Fi 전송</span>한 뒤, 서버의 거대 오프라인 AI로 <span class="em">3D/4D 자동 라벨링·재학습·OTA 배포</span>까지<br />
+              사람 손 없이 돌려 예외 상황 대응 주기를 수개월에서 며칠 단위로 단축함
             </h2>
           </header>
 
-          <div class="slide-body">
-            <div class="s11-grid">
-              <!-- Left Animated Flywheel + Fleet Transfer Strip -->
-              <div class="spot-group spot-surface" data-spot="1" style="display:flex;flex-direction:column;gap:8px;min-height:0">
-                <div class="section-bar reveal" style="--d:60ms">
-                  <span>Tesla 데이터 엔진 — 선별 수집(5 트리거) · 저비용 전송 · 자동 라벨링 루프</span>
-                  <span class="pill pill--accent">Fleet Learning</span>
+          <div class="slide-body" id="s11Body" data-s11-view="fleet">
+            <!-- VIEW 1: Fleet Learning Flywheel + 4 Diagnostic Questions -->
+            <div class="s11-panel-fleet">
+              <div class="s11-grid">
+                <!-- Left Animated Flywheel + Fleet Transfer Strip -->
+                <div class="spot-group spot-surface" data-spot="1" style="display:flex;flex-direction:column;gap:8px;min-height:0">
+                  <div class="section-bar reveal" style="--d:60ms">
+                    <span>Tesla 데이터 엔진 — 선별 수집(5 트리거) · 저비용 전송 · 자동 라벨링 루프</span>
+                    <span class="pill pill--accent">Fleet Learning</span>
+                  </div>
+                  <div class="flywheel-stage s11-stage-v2 reveal" style="--d:140ms" id="teslaFlywheel">
+                    <!-- Animated SVG Loop Arrows -->
+                    <svg class="flywheel-svg" viewBox="0 0 800 420" preserveAspectRatio="none">
+                      <defs>
+                        <marker id="arrV" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#7d3ed5" />
+                        </marker>
+                      </defs>
+                      <!-- 1 -> 2 (Top) -->
+                      <path d="M 362 95 L 438 95" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                      <!-- 2 -> 3 (Right) -->
+                      <path d="M 610 198 L 610 226" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                      <!-- 3 -> 4 (Bottom) -->
+                      <path d="M 438 325 L 362 325" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                      <!-- 4 -> 1 (Left) -->
+                      <path d="M 190 226 L 190 198" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
+                    </svg>
+
+                    <div class="flywheel-hub">Fleet<br />Learning</div>
+                    <div class="fw-redesign-tag">①·④ = 재설계<br />제품·일을 다시 짜야 생김</div>
+
+                    <!-- Step 1 -->
+                    <div class="fw-node" data-fw="1">
+                      <div class="fw-node-head">
+                        <div class="fw-node-title"><span class="pipe-num">1</span>저절로 쌓임 (로컬 버퍼)</div>
+                        <span class="pill pill--soft">상시 기록</span>
+                      </div>
+                      <div class="fw-node-lead">8개 카메라 · 센서(GPS·IMU·조향) 상시 덮어쓰기</div>
+                      <div class="fw-node-body">차량 수백만 대 · FSD 누적 100억 마일<br />트리거 시 <b>전후 30초~1분 클립</b>만 추출 보관</div>
+                    </div>
+
+                    <!-- Step 2: 5 Triggers -->
+                    <div class="fw-node" data-fw="2">
+                      <div class="fw-node-head">
+                        <div class="fw-node-title"><span class="pipe-num">2</span>AI가 고름 (5대 트리거)</div>
+                        <span class="pill pill--accent">선별 추출</span>
+                      </div>
+                      <div class="trigger-chips">
+                        <span class="t-chip" title="FSD 주행 중 핸들·브레이크 강제 해제 (가장 값진 Edge Case)"><b>① 운전자 개입</b> · 핸들/브레이크 해제</span>
+                        <span class="t-chip" title="수동 운전 시 백그라운드 AI 가상 판단과 실제 조작 불일치"><b>② 쉐도우 모드</b> · 가상판단 불일치</span>
+                        <span class="t-chip" title="엔지니어 무선 수배령(자전거 거치 차량·쓰러진 라바콘 등)"><b>③ 캠페인 타겟팅</b> · 무선 수배령</span>
+                        <span class="t-chip" title="해제 직후 화면 버튼으로 음성 메모 남긴 구간 우선 수집"><b>④ 음성 피드백</b> · 운전자 메모</span>
+                        <span class="t-chip" title="AEB 작동·전방 충돌 경고·급회피·에어백 전개 전후 기록"><b>⑤ 긴급 안전</b> · AEB/충돌경고</span>
+                      </div>
+                    </div>
+
+                    <!-- Step 4 (bottom-left) -->
+                    <div class="fw-node" data-fw="4">
+                      <div class="fw-node-head">
+                        <div class="fw-node-title"><span class="pipe-num">4</span>다시 돌아감 (OTA 배포)</div>
+                        <span class="pill pill--soft">수개월 → 며칠</span>
+                      </div>
+                      <div class="fw-node-lead">Cortex 재학습 · 리플레이 검증 후 OTA 무선 배포</div>
+                      <div class="fw-node-body">새 버전이 다시 달리며 다음 희귀 상황(Long-tail) 트리거를 탐지 → ①로 선순환</div>
+                    </div>
+
+                    <!-- Step 3 (bottom-right) -->
+                    <div class="fw-node" data-fw="3">
+                      <div class="fw-node-head">
+                        <div class="fw-node-title"><span class="pipe-num">3</span>전송 &amp; 자동 라벨링</div>
+                        <button class="s11-drill-btn" data-s11-view="autolabel" type="button">4단계 상세 ↗</button>
+                      </div>
+                      <div class="fw-node-lead">Wi-Fi 업로드 → 서버 3D/4D 오프라인 AI 자동 라벨링</div>
+                      <div class="fw-node-body">동의 차량 <b>VIN 분리 익명화</b> · 기하/추적은 AI(NeRF·4D), 애매한 검수만 사람(HITL)</div>
+                    </div>
+                  </div>
+
+                  <!-- Concise How-it-transfers strip -->
+                  <div class="fleet-transfer-bar reveal" style="--d:200ms">
+                    <span class="ft-label">어떻게 전송하나</span>
+                    <span><b>로컬 버퍼</b> 전후 30초~1분 클립 추출</span>
+                    <span class="ft-arr">→</span>
+                    <span><b>Wi-Fi 업로드</b> 주차 시 대용량 전송 (LTE는 소용량·긴급만)</span>
+                    <span class="ft-arr">→</span>
+                    <span><b>익명화</b> 공유 동의 차량 · VIN 분리</span>
+                  </div>
                 </div>
-                <div class="flywheel-stage s11-stage-v2 reveal" style="--d:140ms" id="teslaFlywheel">
-                  <!-- Animated SVG Loop Arrows -->
-                  <svg class="flywheel-svg" viewBox="0 0 800 420" preserveAspectRatio="none">
-                    <defs>
-                      <marker id="arrV" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#7d3ed5" />
-                      </marker>
-                    </defs>
-                    <!-- 1 -> 2 (Top) -->
-                    <path d="M 362 95 L 438 95" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
-                    <!-- 2 -> 3 (Right) -->
-                    <path d="M 610 198 L 610 226" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
-                    <!-- 3 -> 4 (Bottom) -->
-                    <path d="M 438 325 L 362 325" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
-                    <!-- 4 -> 1 (Left) -->
-                    <path d="M 190 226 L 190 198" stroke="#7d3ed5" stroke-width="3" fill="none" class="fw-flow-dash" marker-end="url(#arrV)" />
-                  </svg>
 
-                  <div class="flywheel-hub">Fleet<br />Learning</div>
-                  <div class="fw-redesign-tag">①·④ = 재설계<br />제품·일을 다시 짜야 생김</div>
+                <!-- Right: 4 Diagnostic Questions -->
+                <div class="spot-group spot-surface" data-spot="2" style="display:flex;flex-direction:column;gap:8px;min-height:0">
+                  <div class="section-bar reveal" style="--d:100ms">인사이트 — 우리 일에 옮기면</div>
+                  <div style="font-size:14px;color:var(--ink-muted)">전부 모으지 않고 저비용으로 노하우를 쌓으려면 네 가지를 물어야 함 (항목 호버 시 좌측 연동)</div>
 
-                  <!-- Step 1 -->
-                  <div class="fw-node" data-fw="1">
-                    <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">1</span>저절로 쌓임 (로컬 버퍼)</div>
-                      <span class="pill pill--soft">상시 기록</span>
+                  <div class="diag-list reveal" style="--d:180ms">
+                    <div class="diag-item" data-fw="1">
+                      <span class="pipe-num">1</span>
+                      <div>
+                        <div class="diag-q">일하면 기록이 저절로 남는가</div>
+                        <div class="diag-sub">따로 입력은 중단됨 · 로컬 버퍼처럼 업무 중 자동 기록</div>
+                      </div>
                     </div>
-                    <div class="fw-node-lead">8개 카메라 · 센서(GPS·IMU·조향) 상시 덮어쓰기</div>
-                    <div class="fw-node-body">차량 수백만 대 · FSD 누적 100억 마일<br />트리거 시 <b>전후 30초~1분 클립</b>만 추출 보관</div>
-                  </div>
-
-                  <!-- Step 2: 5 Triggers -->
-                  <div class="fw-node" data-fw="2">
-                    <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">2</span>AI가 고름 (5대 트리거)</div>
-                      <span class="pill pill--accent">선별 추출</span>
+                    <div class="diag-item" data-fw="2">
+                      <span class="pipe-num">2</span>
+                      <div>
+                        <div class="diag-q">AI가 틀린 ‘트리거’만 골라 모으는가</div>
+                        <div class="diag-sub">사람 개입 · 쉐도우 불일치 · 캠페인 조건으로 희귀 사례 선별</div>
+                      </div>
                     </div>
-                    <div class="trigger-chips">
-                      <span class="t-chip" title="FSD 주행 중 핸들·브레이크 강제 해제 (가장 값진 Edge Case)"><b>① 운전자 개입</b> · 핸들/브레이크 해제</span>
-                      <span class="t-chip" title="수동 운전 시 백그라운드 AI 가상 판단과 실제 조작 불일치"><b>② 쉐도우 모드</b> · 가상판단 불일치</span>
-                      <span class="t-chip" title="엔지니어 무선 수배령(자전거 거치 차량·쓰러진 라바콘 등)"><b>③ 캠페인 타겟팅</b> · 무선 수배령</span>
-                      <span class="t-chip" title="해제 직후 화면 버튼으로 음성 메모 남긴 구간 우선 수집"><b>④ 음성 피드백</b> · 운전자 메모</span>
-                      <span class="t-chip" title="AEB 작동·전방 충돌 경고·급회피·에어백 전개 전후 기록"><b>⑤ 긴급 안전</b> · AEB/충돌경고</span>
+                    <div class="diag-item" data-fw="3">
+                      <span class="pipe-num">3</span>
+                      <div>
+                        <div class="diag-q">현실 결과와 자동 라벨링이 채점하는가</div>
+                        <div class="diag-sub">서버 오프라인 AI가 정답지 대량 생산 · 사람은 최종 검수만</div>
+                      </div>
+                    </div>
+                    <div class="diag-item" data-fw="4">
+                      <span class="pipe-num">4</span>
+                      <div>
+                        <div class="diag-q">고친 AI가 다시 현장에 쓰이는가</div>
+                        <div class="diag-sub">OTA처럼 개선 모델이 현장 업무에 다시 배포돼야 루프 완성</div>
+                      </div>
                     </div>
                   </div>
 
-                  <!-- Step 4 (bottom-left) -->
-                  <div class="fw-node" data-fw="4">
-                    <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">4</span>다시 돌아감 (OTA 배포)</div>
-                      <span class="pill pill--soft">선순환</span>
-                    </div>
-                    <div class="fw-node-lead">개선된 신경망을 OTA로 전 세계 차량에 무선 배포</div>
-                    <div class="fw-node-body">새 버전이 다시 달리며 다음 희귀 상황(Long-tail) 트리거를 탐지 → ①로 반복</div>
+                  <div style="background:var(--accent-soft);border-radius:9px;padding:9px 13px;font-size:13.8px;color:var(--accent-deep);font-weight:700;line-height:1.46">
+                    → ①·④는 일을 다시 짜야 생김 — 재설계가 저비용 자동 쌓기의 통로 (2-2)<br />
+                    → 4장 세 사례에서 이 네 기준으로 우리가 쌓을 자리를 찾음
                   </div>
-
-                  <!-- Step 3 (bottom-right) -->
-                  <div class="fw-node" data-fw="3">
-                    <div class="fw-node-head">
-                      <div class="fw-node-title"><span class="pipe-num">3</span>전송 &amp; 자동 라벨링</div>
-                      <span class="pill pill--soft">저비용·자동</span>
-                    </div>
-                    <div class="fw-node-lead">주차 중 Wi-Fi 백그라운드 업로드 → Auto-Labeling</div>
-                    <div class="fw-node-body">동의 차량만 <b>VIN 분리 익명화</b> 전송 · 운전자 실제 조작 + 자동 라벨링으로 재학습 투입</div>
-                  </div>
-                </div>
-
-                <!-- Concise How-it-transfers strip -->
-                <div class="fleet-transfer-bar reveal" style="--d:200ms">
-                  <span class="ft-label">어떻게 전송하나</span>
-                  <span><b>로컬 버퍼</b> 전후 30초~1분 클립 추출</span>
-                  <span class="ft-arr">→</span>
-                  <span><b>Wi-Fi 업로드</b> 주차 시 대용량 전송 (LTE는 소용량·긴급만)</span>
-                  <span class="ft-arr">→</span>
-                  <span><b>익명화</b> 공유 동의 차량 · VIN 분리</span>
                 </div>
               </div>
 
-              <!-- Right: 4 Diagnostic Questions -->
-              <div class="spot-group spot-surface" data-spot="2" style="display:flex;flex-direction:column;gap:8px;min-height:0">
-                <div class="section-bar reveal" style="--d:100ms">인사이트 — 우리 일에 옮기면</div>
-                <div style="font-size:14px;color:var(--ink-muted)">전부 모으지 않고 저비용으로 노하우를 쌓으려면 네 가지를 물어야 함 (항목 호버 시 좌측 연동)</div>
-
-                <div class="diag-list reveal" style="--d:180ms">
-                  <div class="diag-item" data-fw="1">
-                    <span class="pipe-num">1</span>
-                    <div>
-                      <div class="diag-q">일하면 기록이 저절로 남는가</div>
-                      <div class="diag-sub">따로 입력은 중단됨 · 로컬 버퍼처럼 업무 중 자동 기록</div>
-                    </div>
-                  </div>
-                  <div class="diag-item" data-fw="2">
-                    <span class="pipe-num">2</span>
-                    <div>
-                      <div class="diag-q">AI가 틀린 ‘트리거’만 골라 모으는가</div>
-                      <div class="diag-sub">사람 개입 · 쉐도우 불일치 · 캠페인 조건으로 희귀 사례 선별</div>
-                    </div>
-                  </div>
-                  <div class="diag-item" data-fw="3">
-                    <span class="pipe-num">3</span>
-                    <div>
-                      <div class="diag-q">현실 결과와 자동 라벨링이 채점하는가</div>
-                      <div class="diag-sub">매출 · 재주문 · 수율 · 성공률 · 저비용 배치 전송/익명화</div>
-                    </div>
-                  </div>
-                  <div class="diag-item" data-fw="4">
-                    <span class="pipe-num">4</span>
-                    <div>
-                      <div class="diag-q">고친 AI가 다시 현장에 쓰이는가</div>
-                      <div class="diag-sub">OTA처럼 개선 모델이 현장 업무에 다시 배포돼야 루프 완성</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style="background:var(--accent-soft);border-radius:9px;padding:9px 13px;font-size:13.8px;color:var(--accent-deep);font-weight:700;line-height:1.46">
-                  → ①·④는 일을 다시 짜야 생김 — 재설계가 저비용 자동 쌓기의 통로 (2-2)<br />
-                  → 4장 세 사례에서 이 네 기준으로 우리가 쌓을 자리를 찾음
-                </div>
+              <div class="takeaway-bar reveal" data-spot="3" style="--d:280ms">
+                <span><strong>저비용 · 고가치 선별(Fleet Learning)</strong> — 트리거 구간만 Wi-Fi로 모아 서버 자동 라벨링 → 예외 대응 주기 <strong>수개월 → 며칠</strong></span>
+                <span style="font-size:14.2px;color:var(--ink-dark-secondary)">루프 속도: 사무 즉시 → 영업 몇 주 → R&amp;D·생산 가장 오래 남음</span>
               </div>
             </div>
 
-            <div class="takeaway-bar reveal" data-spot="3" style="--d:280ms">
-              <span><strong>저비용 · 고가치 선별(Fleet Learning)</strong> — 전부 모으지 않고 트리거 구간만 Wi-Fi로 모아 자동 라벨링하므로 수집 비용 ≈ 0</span>
-              <span style="font-size:14.2px;color:var(--ink-dark-secondary)">루프 속도: 사무 즉시 → 영업 몇 주 → R&amp;D·생산 가장 오래 남음</span>
+            <!-- VIEW 2: Auto-Labeling 4-Stage Pipeline Deep Dive -->
+            <div class="s11-panel-autolabel">
+              <div class="al-principle-bar">
+                <span class="pill pill--accent">Auto-Labeling 핵심 원리</span>
+                <span>차량(<b>0.03초</b> 실시간)에선 못 돌리는 <b>거대 오프라인 AI 모델</b>을 서버에서 돌려 8개 카메라를 <b>3D/4D 공간</b>으로 완벽 복원·정답지 대량 생산 — <b>기하·추적은 AI, 최종 검수만 사람</b></span>
+                <button class="s11-back-btn" data-s11-view="fleet" type="button">← 전체 루프 보기</button>
+              </div>
+
+              <div class="al-stages-grid">
+                <!-- Stage 1 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 01</span>
+                    <span class="pill pill--soft">Multi-Trip 3D</span>
+                  </div>
+                  <h3>다중 주행 결합 및<br />3D 공간 복원</h3>
+                  <div class="al-block">
+                    <strong>데이터 정렬 (가려짐 극복)</strong>
+                    <p>같은 교차로·도로를 지나간 수십~수백 대 차량의 영상 클립을 서버에서 하나로 결합</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>NeRF 기반 3D 정적 환경 복원</strong>
+                    <p>8개 카메라 시점차와 <b>NeRF 계열 신경망</b>으로 도로 높낮이·연석·차선·표지판을 고밀도 <b>3D 포인트 클라우드(자체 HD맵 수준)</b>로 재구성</p>
+                  </div>
+                  <div class="al-foot">단일 차량의 가려짐(Occlusion) 한계 돌파</div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 02</span>
+                    <span class="pill pill--soft">Hindsight 4D</span>
+                  </div>
+                  <h3>오프라인 거대 AI의<br />‘사후 분석’ 추적</h3>
+                  <div class="al-block">
+                    <strong>‘미래 프레임’까지 참조 (시간 제약 無)</strong>
+                    <p>트럭 뒤에 가려졌다 2초 뒤 재출현한 차의 전후 프레임을 역산해 정확한 <b>4D(3D 공간+시간) 위치·속도·궤적</b> 복원</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>점유 공간 (Voxel Occupancy)</strong>
+                    <p>단순 “차/보행자” 분류를 넘어 3D 공간 격자(<b>Voxel</b>)가 어떤 물체로 채워졌는지 정밀 라벨링</p>
+                  </div>
+                  <div class="al-foot">실시간(0.03초) AI가 못 보는 ‘미래’로 정답 역산</div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="al-card is-highlight">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 03</span>
+                    <span class="pill pill--accent">Re-projection · HITL</span>
+                  </div>
+                  <h3>벡터 공간 라벨링 및<br />8카메라 동시 재투영</h3>
+                  <div class="al-block">
+                    <strong>1회 생성 → 8개 카메라 동시 반영</strong>
+                    <p>AI가 3D 벡터 공간에 차선·차량 라벨을 한 번만 만들면 <b>8개 2D 카메라 영상 전체로 자동 투영</b></p>
+                  </div>
+                  <div class="al-block">
+                    <strong>인간 개입 (Human-in-the-Loop)</strong>
+                    <p>확신도 낮은 구간(공사장 수신호·특이 표지판)만 라벨러가 3D에서 살짝 수정 → <b>8개 영상 즉시 동시 수정</b></p>
+                  </div>
+                  <div class="al-foot">과거 2D 수동 박싱 → AI 자동 생성 + 예외만 검수</div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="al-card">
+                  <div class="al-head">
+                    <span class="al-step">STAGE 04</span>
+                    <span class="pill pill--soft">Cortex · End-to-End</span>
+                  </div>
+                  <h3>FSD 학습 및<br />월드 모델 가상 검증</h3>
+                  <div class="al-block">
+                    <strong>End-to-End 학습 결합 (FSD v12~14)</strong>
+                    <p>초거대 GPU 클러스터(<b>Cortex</b>) 투입 · 우수 운전자의 실제 영상·조작값 자체가 <b>자기지도 정답지</b> 역할</p>
+                  </div>
+                  <div class="al-block">
+                    <strong>보조 학습 &amp; 리플레이 벤치마크</strong>
+                    <p>3D 라벨은 물리 이해 <b>보조 학습(Auxiliary)</b> + 배포 전 수만 번 엣지 케이스 가상 재현 검증에 핵심 활용</p>
+                  </div>
+                  <div class="al-foot">가상 리플레이 검증 통과 모델만 전 차량 OTA 배포</div>
+                </div>
+              </div>
+
+              <div class="al-speed-bar">
+                <div class="al-speed-badge">가장 큰 무기 · 데이터 엔진의 속도</div>
+                <div class="al-speed-flow">
+                  새 예외 상황(눈 덮인 공사장) 발견 → 클립 수집 → 자동 라벨링 → 재학습 → 리플레이 검증 → OTA 배포 주기:
+                </div>
+                <div class="al-speed-num">수개월 → 며칠 단위</div>
+              </div>
             </div>
           </div>
           <span class="slide-footer-meta">11 / 22</span>
@@ -6115,6 +6460,7 @@ html, body {
   const replayBtn = document.getElementById('replayBtn');
 
   let currentIdx = 0; // 0-based
+  let s11View = 'fleet'; // 'fleet' | 'autolabel'
   let s12Stage = 0;   // 0, 1, 2
   let s21QuoteOpen = false;
   let spotlightMode = true; // Sequential center-highlight -> dock mode (default ON)
@@ -6180,9 +6526,9 @@ html, body {
     },
     11: {
       timing: '5:10–5:55 · 45초',
-      oneLiner: '테슬라는 모든 영상을 모으지 않고 5가지 트리거로 틀린 순간만 30초~1분 선별·Wi-Fi 자동 전송해 저비용 데이터 엔진을 돌린다.',
-      body: '그럼 이렇게 고른 노하우를 어떻게 저비용으로 쌓을까요. 테슬라는 통신비와 스토리지 한계 때문에 모든 주행 영상을 모으지 않습니다. 8개 카메라와 센서를 로컬 메모리에 상시 덮어쓰다가, ① 운전자 개입(핸들·브레이크 해제) ② 쉐도우 모드 불일치 ③ 엔지니어의 무선 캠페인 타겟팅(수배령) ④ 운전자 음성 피드백 ⑤ AEB·충돌경고 등 긴급 안전 이벤트라는 5가지 트리거가 발동할 때만 전후 30초~1분 클립을 잘라 보관합니다. 그리고 주차 중 Wi-Fi에 연결됐을 때 동의 차량에서만 VIN을 분리해 익명화 업로드하고, 자동 라벨링(Auto-Labeling)과 재학습을 거쳐 OTA로 모든 차에 다시 배포합니다. 우리 일에 옮겨도 똑같은 네 가지를 물어야 합니다.',
-      qa: '셀룰러(LTE) 통신비 부담은 없나? → 대용량 다중 카메라 클립은 집·회사 주차 중 Wi-Fi 백그라운드로만 전송하고, LTE는 소용량 주행 로그와 긴급 안전 데이터에만 사용함. 개인정보는 데이터 공유 동의 차량에 한해 VIN 분리 익명화 처리.'
+      oneLiner: '테슬라는 5대 트리거로 30초~1분 클립만 Wi-Fi 수집하고, 서버 오프라인 AI 4단계 자동 라벨링으로 예외 대응 주기를 수개월에서 며칠로 단축한다.',
+      body: '그럼 노하우를 어떻게 저비용으로 쌓을까요. 테슬라는 모든 영상을 모으지 않습니다. 8개 카메라·센서를 로컬 버퍼에 덮어쓰다가 ① 운전자 개입 ② 쉐도우 모드 불일치 ③ 엔지니어 무선 캠페인(수배령) ④ 음성 피드백 ⑤ AEB·충돌경고 등 5가지 트리거 때만 전후 30초~1분 클립을 잘라, 주차 중 Wi-Fi로 동의 차량의 VIN을 분리해 익명 전송합니다. (자동 라벨링 탭 전환) 서버에서는 차량(0.03초 실시간)에서 못 돌리는 거대 오프라인 AI가 4단계로 정답지를 대량 생산합니다. ① 다중 주행 클립을 합쳐 NeRF로 3D 정적 환경을 복원하고 ② ‘미래 프레임’까지 보는 사후 분석(Hindsight)으로 4D 궤적과 Voxel 점유 공간을 역산하며 ③ 3D 벡터 라벨을 8개 카메라에 동시 재투영한 뒤 애매한 구간만 사람이 검수(HITL)합니다. ④ Cortex 클러스터의 End-to-End(FSD v12~14) 학습과 월드 모델 리플레이 검증을 거쳐 OTA로 배포하며, 새 예외 상황 대응 주기를 수개월에서 며칠 단위로 줄였습니다.',
+      qa: '셀룰러 통신비 및 라벨링 인건비는? → 대용량 클립은 주차 중 Wi-Fi 백그라운드로만 전송(LTE는 소용량·긴급만)하고 VIN 분리 익명화 처리. 라벨링도 기하·추적은 오프라인 AI가 자동 생성하고, 확신도가 낮은 공사장 수신호·특이 표지판만 사람이 3D에서 살짝 수정하면 8개 카메라에 동시 반영됨.'
     },
     12: {
       timing: '5:55–6:35 · 40초',
@@ -6378,10 +6724,13 @@ html, body {
   });
 
   /* ------------------------------------------------------------------------
-     Slide 11 — Cross-highlight Flywheel Nodes & Diagnostic Questions
+     Slide 11 — Cross-highlight Flywheel Nodes & Dual View (Fleet / Auto-Labeling)
      ------------------------------------------------------------------------ */
   const fwNodes = document.querySelectorAll('.fw-node[data-fw]');
   const diagItems = document.querySelectorAll('.diag-item[data-fw]');
+  const s11Body = document.getElementById('s11Body');
+  const s11Vtabs = document.querySelectorAll('#s11ViewTabs .s11-vtab');
+  const s11ViewBtns = document.querySelectorAll('button[data-s11-view]');
 
   function setFwHighlight(step) {
     fwNodes.forEach(n => n.classList.toggle('is-lit', n.dataset.fw === step));
@@ -6391,6 +6740,37 @@ html, body {
   [...fwNodes, ...diagItems].forEach(el => {
     el.addEventListener('mouseenter', () => setFwHighlight(el.dataset.fw));
     el.addEventListener('mouseleave', () => setFwHighlight(null));
+  });
+
+  function setSlide11View(view, { resetSpot = false, silent = false } = {}) {
+    s11View = view === 'autolabel' ? 'autolabel' : 'fleet';
+    if (s11Body) s11Body.setAttribute('data-s11-view', s11View);
+    s11Vtabs.forEach(tab => tab.classList.toggle('is-active', tab.dataset.s11View === s11View));
+
+    if (silent) return;
+
+    const slide11 = slides[10];
+    if (currentIdx === 10 && slide11) {
+      if (s11View === 'autolabel') {
+        clearSpotClasses(slide11);
+        currentSpotStep = 0;
+      } else if (spotlightMode) {
+        const items = getSpotItems(slide11);
+        const targetStep = resetSpot ? 1 : items.length + 1;
+        applySpotStep(slide11, targetStep, { immediate: !resetSpot });
+      } else {
+        clearSpotClasses(slide11);
+        currentSpotStep = 0;
+      }
+    }
+    if (typeof updateCounter === 'function') updateCounter();
+  }
+
+  s11ViewBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSlide11View(btn.dataset.s11View);
+    });
   });
 
   /* ------------------------------------------------------------------------
@@ -6701,8 +7081,10 @@ html, body {
       currentSpotStep = 0;
       if (currentIdx + 1 === 18) animateSkillHubCounters();
       updateCounter();
-    } else if (items.length) {
+    } else if (items.length && !(currentIdx + 1 === 11 && s11View === 'autolabel')) {
       applySpotStep(activeSlide, 1, { immediate: false });
+    } else {
+      updateCounter();
     }
   }
 
@@ -6726,7 +7108,9 @@ html, body {
     const spotItems = activeSlide ? getSpotItems(activeSlide) : [];
     let extra = '';
 
-    if (slideNum === 12) {
+    if (slideNum === 11 && s11View === 'autolabel') {
+      extra = ' · Auto-Labeling';
+    } else if (slideNum === 12) {
       extra = ` · ${s12Stage + 1}/3`;
     } else if (slideNum === 21) {
       extra = ` · ${s21QuoteOpen ? 2 : 1}/2`;
@@ -6767,6 +7151,9 @@ html, body {
     }
 
     // Slide-specific interactive state reset / triggers
+    if (slideNum === 11 && resetSteps) {
+      setSlide11View('fleet', { silent: true });
+    }
     if (slideNum === 12 && resetSteps) {
       setSlide12Stage(0);
     }
@@ -6776,7 +7163,7 @@ html, body {
 
     // Spotlight sequential highlight initialization on content slides
     const spotItems = getSpotItems(activeSlide);
-    if (spotlightMode && spotItems.length) {
+    if (spotlightMode && spotItems.length && !(slideNum === 11 && s11View === 'autolabel')) {
       const startStep = startFull ? spotItems.length + 1 : 1;
       applySpotStep(activeSlide, startStep, { immediate: startFull });
     } else {
@@ -6792,9 +7179,19 @@ html, body {
     const spotItems = getSpotItems(activeSlide);
 
     if (!skipSteps) {
+      // Slide 11 Auto-Labeling view: advance directly to Slide 12
+      if (slideNum === 11 && s11View === 'autolabel') {
+        if (currentIdx < totalSlides - 1) goToSlide(currentIdx + 1);
+        return;
+      }
       // Sequential Center-Spotlight -> Dock steps on content slides
       if (spotlightMode && spotItems.length && currentSpotStep <= spotItems.length) {
         applySpotStep(activeSlide, currentSpotStep + 1);
+        return;
+      }
+      // Slide 11 Fleet full view -> switch to Auto-Labeling 4-stage deep dive before Slide 12
+      if (slideNum === 11 && s11View === 'fleet') {
+        setSlide11View('autolabel');
         return;
       }
       // Slide 12 multi-step filter: 63 -> 18 -> 7 before moving to Slide 13
@@ -6821,6 +7218,10 @@ html, body {
     const spotItems = getSpotItems(activeSlide);
 
     if (!skipSteps) {
+      if (slideNum === 11 && s11View === 'autolabel') {
+        setSlide11View('fleet');
+        return;
+      }
       if (spotlightMode && spotItems.length && currentSpotStep > 1) {
         applySpotStep(activeSlide, currentSpotStep - 1, { fromDocked: true });
         return;

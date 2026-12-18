@@ -36,6 +36,7 @@
   const replayBtn = document.getElementById('replayBtn');
 
   let currentIdx = 0; // 0-based
+  let s11View = 'fleet'; // 'fleet' | 'autolabel'
   let s12Stage = 0;   // 0, 1, 2
   let s21QuoteOpen = false;
   let spotlightMode = true; // Sequential center-highlight -> dock mode (default ON)
@@ -101,9 +102,9 @@
     },
     11: {
       timing: '5:10–5:55 · 45초',
-      oneLiner: '테슬라는 모든 영상을 모으지 않고 5가지 트리거로 틀린 순간만 30초~1분 선별·Wi-Fi 자동 전송해 저비용 데이터 엔진을 돌린다.',
-      body: '그럼 이렇게 고른 노하우를 어떻게 저비용으로 쌓을까요. 테슬라는 통신비와 스토리지 한계 때문에 모든 주행 영상을 모으지 않습니다. 8개 카메라와 센서를 로컬 메모리에 상시 덮어쓰다가, ① 운전자 개입(핸들·브레이크 해제) ② 쉐도우 모드 불일치 ③ 엔지니어의 무선 캠페인 타겟팅(수배령) ④ 운전자 음성 피드백 ⑤ AEB·충돌경고 등 긴급 안전 이벤트라는 5가지 트리거가 발동할 때만 전후 30초~1분 클립을 잘라 보관합니다. 그리고 주차 중 Wi-Fi에 연결됐을 때 동의 차량에서만 VIN을 분리해 익명화 업로드하고, 자동 라벨링(Auto-Labeling)과 재학습을 거쳐 OTA로 모든 차에 다시 배포합니다. 우리 일에 옮겨도 똑같은 네 가지를 물어야 합니다.',
-      qa: '셀룰러(LTE) 통신비 부담은 없나? → 대용량 다중 카메라 클립은 집·회사 주차 중 Wi-Fi 백그라운드로만 전송하고, LTE는 소용량 주행 로그와 긴급 안전 데이터에만 사용함. 개인정보는 데이터 공유 동의 차량에 한해 VIN 분리 익명화 처리.'
+      oneLiner: '테슬라는 5대 트리거로 30초~1분 클립만 Wi-Fi 수집하고, 서버 오프라인 AI 4단계 자동 라벨링으로 예외 대응 주기를 수개월에서 며칠로 단축한다.',
+      body: '그럼 노하우를 어떻게 저비용으로 쌓을까요. 테슬라는 모든 영상을 모으지 않습니다. 8개 카메라·센서를 로컬 버퍼에 덮어쓰다가 ① 운전자 개입 ② 쉐도우 모드 불일치 ③ 엔지니어 무선 캠페인(수배령) ④ 음성 피드백 ⑤ AEB·충돌경고 등 5가지 트리거 때만 전후 30초~1분 클립을 잘라, 주차 중 Wi-Fi로 동의 차량의 VIN을 분리해 익명 전송합니다. (자동 라벨링 탭 전환) 서버에서는 차량(0.03초 실시간)에서 못 돌리는 거대 오프라인 AI가 4단계로 정답지를 대량 생산합니다. ① 다중 주행 클립을 합쳐 NeRF로 3D 정적 환경을 복원하고 ② ‘미래 프레임’까지 보는 사후 분석(Hindsight)으로 4D 궤적과 Voxel 점유 공간을 역산하며 ③ 3D 벡터 라벨을 8개 카메라에 동시 재투영한 뒤 애매한 구간만 사람이 검수(HITL)합니다. ④ Cortex 클러스터의 End-to-End(FSD v12~14) 학습과 월드 모델 리플레이 검증을 거쳐 OTA로 배포하며, 새 예외 상황 대응 주기를 수개월에서 며칠 단위로 줄였습니다.',
+      qa: '셀룰러 통신비 및 라벨링 인건비는? → 대용량 클립은 주차 중 Wi-Fi 백그라운드로만 전송(LTE는 소용량·긴급만)하고 VIN 분리 익명화 처리. 라벨링도 기하·추적은 오프라인 AI가 자동 생성하고, 확신도가 낮은 공사장 수신호·특이 표지판만 사람이 3D에서 살짝 수정하면 8개 카메라에 동시 반영됨.'
     },
     12: {
       timing: '5:55–6:35 · 40초',
@@ -299,10 +300,13 @@
   });
 
   /* ------------------------------------------------------------------------
-     Slide 11 — Cross-highlight Flywheel Nodes & Diagnostic Questions
+     Slide 11 — Cross-highlight Flywheel Nodes & Dual View (Fleet / Auto-Labeling)
      ------------------------------------------------------------------------ */
   const fwNodes = document.querySelectorAll('.fw-node[data-fw]');
   const diagItems = document.querySelectorAll('.diag-item[data-fw]');
+  const s11Body = document.getElementById('s11Body');
+  const s11Vtabs = document.querySelectorAll('#s11ViewTabs .s11-vtab');
+  const s11ViewBtns = document.querySelectorAll('button[data-s11-view]');
 
   function setFwHighlight(step) {
     fwNodes.forEach(n => n.classList.toggle('is-lit', n.dataset.fw === step));
@@ -312,6 +316,37 @@
   [...fwNodes, ...diagItems].forEach(el => {
     el.addEventListener('mouseenter', () => setFwHighlight(el.dataset.fw));
     el.addEventListener('mouseleave', () => setFwHighlight(null));
+  });
+
+  function setSlide11View(view, { resetSpot = false, silent = false } = {}) {
+    s11View = view === 'autolabel' ? 'autolabel' : 'fleet';
+    if (s11Body) s11Body.setAttribute('data-s11-view', s11View);
+    s11Vtabs.forEach(tab => tab.classList.toggle('is-active', tab.dataset.s11View === s11View));
+
+    if (silent) return;
+
+    const slide11 = slides[10];
+    if (currentIdx === 10 && slide11) {
+      if (s11View === 'autolabel') {
+        clearSpotClasses(slide11);
+        currentSpotStep = 0;
+      } else if (spotlightMode) {
+        const items = getSpotItems(slide11);
+        const targetStep = resetSpot ? 1 : items.length + 1;
+        applySpotStep(slide11, targetStep, { immediate: !resetSpot });
+      } else {
+        clearSpotClasses(slide11);
+        currentSpotStep = 0;
+      }
+    }
+    if (typeof updateCounter === 'function') updateCounter();
+  }
+
+  s11ViewBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSlide11View(btn.dataset.s11View);
+    });
   });
 
   /* ------------------------------------------------------------------------
@@ -622,8 +657,10 @@
       currentSpotStep = 0;
       if (currentIdx + 1 === 18) animateSkillHubCounters();
       updateCounter();
-    } else if (items.length) {
+    } else if (items.length && !(currentIdx + 1 === 11 && s11View === 'autolabel')) {
       applySpotStep(activeSlide, 1, { immediate: false });
+    } else {
+      updateCounter();
     }
   }
 
@@ -647,7 +684,9 @@
     const spotItems = activeSlide ? getSpotItems(activeSlide) : [];
     let extra = '';
 
-    if (slideNum === 12) {
+    if (slideNum === 11 && s11View === 'autolabel') {
+      extra = ' · Auto-Labeling';
+    } else if (slideNum === 12) {
       extra = ` · ${s12Stage + 1}/3`;
     } else if (slideNum === 21) {
       extra = ` · ${s21QuoteOpen ? 2 : 1}/2`;
@@ -688,6 +727,9 @@
     }
 
     // Slide-specific interactive state reset / triggers
+    if (slideNum === 11 && resetSteps) {
+      setSlide11View('fleet', { silent: true });
+    }
     if (slideNum === 12 && resetSteps) {
       setSlide12Stage(0);
     }
@@ -697,7 +739,7 @@
 
     // Spotlight sequential highlight initialization on content slides
     const spotItems = getSpotItems(activeSlide);
-    if (spotlightMode && spotItems.length) {
+    if (spotlightMode && spotItems.length && !(slideNum === 11 && s11View === 'autolabel')) {
       const startStep = startFull ? spotItems.length + 1 : 1;
       applySpotStep(activeSlide, startStep, { immediate: startFull });
     } else {
@@ -713,9 +755,19 @@
     const spotItems = getSpotItems(activeSlide);
 
     if (!skipSteps) {
+      // Slide 11 Auto-Labeling view: advance directly to Slide 12
+      if (slideNum === 11 && s11View === 'autolabel') {
+        if (currentIdx < totalSlides - 1) goToSlide(currentIdx + 1);
+        return;
+      }
       // Sequential Center-Spotlight -> Dock steps on content slides
       if (spotlightMode && spotItems.length && currentSpotStep <= spotItems.length) {
         applySpotStep(activeSlide, currentSpotStep + 1);
+        return;
+      }
+      // Slide 11 Fleet full view -> switch to Auto-Labeling 4-stage deep dive before Slide 12
+      if (slideNum === 11 && s11View === 'fleet') {
+        setSlide11View('autolabel');
         return;
       }
       // Slide 12 multi-step filter: 63 -> 18 -> 7 before moving to Slide 13
@@ -742,6 +794,10 @@
     const spotItems = getSpotItems(activeSlide);
 
     if (!skipSteps) {
+      if (slideNum === 11 && s11View === 'autolabel') {
+        setSlide11View('fleet');
+        return;
+      }
       if (spotlightMode && spotItems.length && currentSpotStep > 1) {
         applySpotStep(activeSlide, currentSpotStep - 1, { fromDocked: true });
         return;
